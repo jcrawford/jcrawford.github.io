@@ -77,6 +77,13 @@ jobs:
           done
           echo "::warning::another Daily deploy still in progress — proceeding"
 
+      # OptimizedImage builds <picture> srcsets from src/data/image-variants.json.
+      # If that manifest is stale, images degrade to a bare <img> with no srcset
+      # and the homepage featured cards break. Rebuild it from disk every deploy
+      # so a new post can never ship without its variants listed.
+      - name: Regenerate image variant manifest
+        run: node scripts/write-image-manifest.js
+
       - name: Build site
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
