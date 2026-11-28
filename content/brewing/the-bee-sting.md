@@ -7,7 +7,6 @@ tags:
   - brewing
   - mead
   - capsicumel
-  - metheglin
   - chile
 author: joseph-crawford
 publishedAt: '2026-11-28'
