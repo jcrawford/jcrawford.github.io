@@ -9,7 +9,7 @@ tags:
   - capsicumel
   - chile
 author: joseph-crawford
-publishedAt: '2026-11-28'
+publishedAt: '2026-11-29'
 type: brewing-recipe
 draft: false
 rating: null
