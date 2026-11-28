@@ -1,6 +1,6 @@
 ---
 slug: the-bee-sting
-title: "The Bee Sting — Batch 2"
+title: "The Bee Sting"
 excerpt: "A capsicumel brewed big — a 1.45-gallon batch on town tap water with 3.77 pounds of honey, pitched at 1.103 with Lalvin 71B. The serrano, Thai, and habanero blend goes in at secondary with brewed black tea."
 featuredImage: /images/content/brewing/the-bee-sting/featured.jpg
 tags:
