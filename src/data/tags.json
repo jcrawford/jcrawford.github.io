@@ -775,5 +775,12 @@
     "name": "Traditional",
     "description": "Posts tagged with Traditional.",
     "featured": false
+  },
+  {
+    "id": "112",
+    "slug": "metheglin",
+    "name": "Metheglin",
+    "description": "Posts tagged with Metheglin.",
+    "featured": false
   }
 ]
