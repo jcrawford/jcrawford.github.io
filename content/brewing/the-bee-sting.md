@@ -26,7 +26,7 @@ brewData:
   drinkingReadyDate: null
   batchSize: "~1.45 gallons"
   yeast: "Lalvin 71B"
-  fermentationTime: "28 days"
+  fermentationTime: "3–6 weeks"
   secondaryTime: "5 days"
   bulkConditioningTime: "180 days"
   bottleAgingTime: "30 days"
@@ -103,4 +103,4 @@ I also dropped pH testing and adjustment from this recipe by design. There's no 
 
 **On the honey and the volume.** The batch carried 3 lb 12.25 oz of honey in total, which is 3.77 pounds: 2.9 pounds of clover and 0.866 pounds of wildflower, counting the 12.25 oz top-up inside that wildflower figure. Worth writing down plainly, since 12.25 oz is 0.766 lb: 3 lb 12.25 oz comes to 3.77 lb, not 4.77.
 
-The batch size is the number I trust least on this page. I never measured the finished volume directly. 1.45 gallons is inferred from the honey load working against a 1.103 gravity, and that inference depends on how much extract the honey carried, which for clover and wildflower is usually somewhere around 32 to 40 points per pound per gallon. At the low end of that range the same gravity implies closer to 1.3 gallons; at the high end it lands on 1.45. The gravity is the measured number here. The volume is an estimate built on top of it, and I would rather say that than quote a volume to two decimal places.
+The batch size is the number I trust least on this page. I never measured the finished volume directly. 1.45 gallons is inferred from the honey load working against a 1.103 gravity, and that inference depends on how much extract the honey carried, which for clover and wildflower is usually somewhere around 36 to 40 points per pound per gallon. At the low end of that range the same gravity implies closer to 1.32 gallons; at the high end it lands just over 1.45. The gravity is the measured number here. The volume is an estimate built on top of it, and I would rather say that than quote a volume to two decimal places.
