@@ -70,6 +70,23 @@ const MUTE_KEY = 'hm-music-muted';
 const SHUFFLE_KEY = 'hm-music-shuffle';
 const REPEAT_KEY = 'hm-music-repeat';
 
+/**
+ * Resolve when `type` fires on the media element, or after `timeout` ms.
+ * Used to sequence a resume: seek first, start second — never both at once.
+ */
+const waitForMediaEvent = (el: HTMLMediaElement, type: string, timeout: number): Promise<void> =>
+  new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      el.removeEventListener(type, finish);
+      resolve();
+    };
+    el.addEventListener(type, finish, { once: true });
+    window.setTimeout(finish, timeout);
+  });
+
 export type RepeatMode = 'off' | 'all' | 'one';
 
 /** Where a play() came from, for analytics attribution. */
@@ -153,6 +170,16 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   // Set when a page cue()s an explicit track this session; a localStorage
   // restore must never override a deep-linked song.
   const didCueRef = useRef(false);
+  // Playback start is single-flight. Page button, dock, Media Session and
+  // auto-advance can all ask for audio inside the same gesture, and a mobile
+  // browser will open a SECOND media pipeline for a play() that arrives while
+  // the element is still resolving a load — that is the audible "the song
+  // started playing twice" Joseph reported on Nov 29 2026. One request in
+  // flight means one stream, always.
+  const startInFlightRef = useRef(false);
+  // Timestamp of the last start WE requested, so the hidden-tab guard can tell
+  // our own playback apart from a browser/OS thaw.
+  const lastStartRef = useRef(0);
 
   // Lyric/karaoke smoothness: `timeupdate` fires only ~4x/second, which makes
   // word-fill paint in 250ms jumps. While playing, a rAF loop samples the
@@ -409,14 +436,23 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     });
   }, [currentTrack]);
 
+  // Stable handle to the single start path for handlers defined above it.
+  const startPlaybackRef = useRef<(source: PlaySource, position?: number | null) => void>(() => undefined);
+
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
     const audio = audioRef.current;
     if (!audio) return;
     const session = navigator.mediaSession;
     try {
-      session.setActionHandler('play', () => audio.play());
-      session.setActionHandler('pause', () => audio.pause());
+      session.setActionHandler('play', () => {
+        void startPlaybackRef.current('bar', pendingSeekRef.current);
+      });
+      session.setActionHandler('pause', () => {
+        audio.pause();
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+      });
       session.setActionHandler('previoustrack', () => {
         if (audio.currentTime > 3) {
           audio.currentTime = 0;
@@ -440,9 +476,14 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   // Stable play() that handlers below can call without re-binding.
   const playRef = useRef<(slug: string) => void>(() => undefined);
 
-  const loadTrack = useCallback((track: MusicTrack) => {
+  /**
+   * Attach a track's source without starting it. Returns the listening
+   * position the element should resume at, or null when the source is already
+   * attached and the element's own clock is authoritative.
+   */
+  const loadTrack = useCallback((track: MusicTrack): number | null => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio) return null;
     if (audio.getAttribute('src') !== track.src) {
       audio.setAttribute('src', track.src);
       audio.load();
@@ -462,8 +503,68 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         setCurrentTime(0);
       }
       window.localStorage.setItem(LAST_TRACK_KEY, track.slug);
+      return pendingSeekRef.current;
+    }
+    return null;
+  }, []);
+
+  /**
+   * The ONE place that starts audio.
+   *
+   * Mobile browsers (Safari especially) will start a second media pipeline when
+   * `play()` is called on an element that is still resolving a load, and a seek
+   * issued in the same breath makes it worse: you hear the track twice, and the
+   * clock the lyrics read can belong to the other pipeline — "it played twice"
+   * and "the lyrics were out of sync after resuming" are the same fault seen
+   * from two sides. So: wait for metadata, seek, wait for the seek to land,
+   * then play exactly once. A second request while one is in flight is dropped.
+   */
+  const startPlayback = useCallback(async (source: PlaySource, position?: number | null) => {
+    const audio = audioRef.current;
+    if (!audio || !audio.getAttribute('src')) return;
+    // Already running: never layer a second start onto live playback.
+    if (!audio.paused) {
+      setIsPlaying(true);
+      isPlayingRef.current = true;
+      return;
+    }
+    if (startInFlightRef.current) return;
+    startInFlightRef.current = true;
+    lastStartRef.current = Date.now();
+    // Declare intent BEFORE play() so the restore guards (which run on
+    // pointerdown / focus / visibilitychange) cannot mistake our own start for
+    // a thawed ghost and pause it a millisecond later.
+    isPlayingRef.current = true;
+    playSourceRef.current = source;
+    try {
+      if (audio.readyState === 0) {
+        await waitForMediaEvent(audio, 'loadedmetadata', 6000);
+      }
+      const target = position === undefined ? pendingSeekRef.current : position;
+      if (target !== null && target !== undefined && Number.isFinite(target)) {
+        const max = Number.isFinite(audio.duration) ? audio.duration - 0.5 : Number.POSITIVE_INFINITY;
+        const clamped = Math.max(0, Math.min(target, max));
+        if (Math.abs(audio.currentTime - clamped) > 0.35) {
+          pendingSeekRef.current = null;
+          audio.currentTime = clamped;
+          setCurrentTime(clamped);
+          await waitForMediaEvent(audio, 'seeked', 2500);
+        }
+      }
+      pendingSeekRef.current = null;
+      await audio.play();
+      setIsPlaying(true);
+    } catch {
+      isPlayingRef.current = false;
+      setIsPlaying(false);
+    } finally {
+      startInFlightRef.current = false;
     }
   }, []);
+
+  startPlaybackRef.current = (source, position) => {
+    void startPlayback(source, position);
+  };
 
   const play = useCallback(
     (slug: string, source: PlaySource = 'bar') => {
@@ -475,13 +576,12 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       if (!audio) return;
       playSourceRef.current = source;
       setCurrentSlug(slug);
-      loadTrack(track);
-      audio.play().then(
-        () => setIsPlaying(true),
-        () => setIsPlaying(false)
-      );
+      const resume = loadTrack(track);
+      // loadTrack returns the resume position only when it just attached a
+      // source; a cued-but-unstarted track keeps its position in pendingSeek.
+      void startPlayback(source, resume === null ? pendingSeekRef.current : resume);
     },
-    [loadTrack]
+    [loadTrack, startPlayback]
   );
 
   const playFromList = useCallback(
@@ -516,16 +616,17 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const toggle = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !audio.getAttribute('src')) return;
-    if (audio.paused) {
-      audio.play().then(
-        () => setIsPlaying(true),
-        () => setIsPlaying(false)
-      );
-    } else {
+    // The ELEMENT is the source of truth here, never React state: after an app
+    // switch the two can disagree for a moment, and reading React state is what
+    // used to start a second playback on top of the one already sounding.
+    if (!audio.paused) {
       audio.pause();
+      isPlayingRef.current = false;
       setIsPlaying(false);
+      return;
     }
-  }, []);
+    void startPlayback(playSourceRef.current, pendingSeekRef.current);
+  }, [startPlayback]);
 
   // Auto-advance when a track ends, honoring repeat mode.
   const handleEnded = useCallback(() => {
@@ -545,9 +646,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       window.localStorage.removeItem(LAST_POS_KEY);
     }
     if (repeatRef.current === 'one') {
-      audio.currentTime = 0;
-      playSourceRef.current = 'auto';
-      audio.play().catch(() => setIsPlaying(false));
+      void startPlayback('auto', 0);
       return;
     }
     const q = queueRef.current;
@@ -564,7 +663,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setIsPlaying(false);
     audio.currentTime = 0;
     setCurrentTime(0);
-  }, []);
+  }, [startPlayback]);
 
   const next = useCallback(() => {
     const q = queueRef.current;
@@ -732,7 +831,11 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
           // A 'play' event while hidden is the OS resurrecting suspended media
           // after an app switch — kill it instantly per the no-autoplay rule;
           // the visibility-guard below backstops it on restore.
-          if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+          // Except when WE just asked for this playback: mobile browsers can
+          // report "hidden" for a beat while the page is back on screen, and
+          // killing the reader's own tap is how a single tap turns into two.
+          const selfStarted = Date.now() - lastStartRef.current < 2000;
+          if (typeof document !== 'undefined' && document.visibilityState === 'hidden' && !selfStarted) {
             event.currentTarget.pause();
             setIsPlaying(false);
             return;
@@ -751,6 +854,13 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         onPause={() => {
           isPlayingRef.current = false;
           setIsPlaying(false);
+        }}
+        onSeeked={(event) => {
+          // Lyrics read this state. After a resume the element may land on the
+          // saved position a beat after playback starts, so snap the playhead to
+          // the element's own clock the moment a seek settles — never let the
+          // highlighted line run on a stale value.
+          setCurrentTime(event.currentTarget.currentTime);
         }}
         onEnded={(event) => {
           const audio = event.currentTarget as HTMLAudioElement & { dataset: { hmPlayCounted?: string; hmEndedHandled?: string } };
