@@ -115,7 +115,7 @@ function formatAxisTime(ts: number, spanMs: number): string {
   return d.toLocaleString('en-US', opts);
 }
 
-const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Fermentation Gravity' }) => {
+const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity Activity' }) => {
   const [doc, setDoc] = useState<GravityDoc | null>(null);
   const [failed, setFailed] = useState(false);
 

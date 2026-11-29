@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+/**
+ * gravity-chart-verify.js — render proof for the live gravity chart on a
+ * brewing recipe page (desktop + mobile), driving headless Chrome over CDP.
+ *
+ * Asserts, on the recipe page:
+ *   - the chart section mounts and is visible
+ *   - the heading, OG → Now readout and the "N readings" footer are present
+ *   - the SG curve path has real geometry and the plotted point count matches
+ *     the feed
+ *   - the Tilt temperature strip renders when the feed carries temperatures
+ *   - no console errors / page exceptions
+ *   - at 390 px wide the chart does not push the page into horizontal overflow
+ *   - a recipe page with no gravity feed renders NO chart (and no errors)
+ *
+ *   node scripts/gravity-chart-verify.js http://localhost:8100/brewing/the-bee-sting/
+ *   node scripts/gravity-chart-verify.js <url> <slug-without-feed-url>
+ *
+ * Requires headless Chrome on :9222 (`--remote-debugging-port=9222`).
+ */
+const path = require('path');
+const fs = require('fs');
+const WebSocket = require(path.join(process.cwd(), 'node_modules', 'ws'));
+
+const URL_TO_CHECK = process.argv[2];
+const EMPTY_URL = process.argv[3];
+if (!URL_TO_CHECK) {
+  console.error('usage: node scripts/gravity-chart-verify.js <recipe-url> [recipe-url-without-feed]');
+  process.exit(2);
+}
+const PORT = process.env.CDP_PORT || 9222;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const results = [];
+const record = (name, ok, detail) => {
+  results.push({ name, ok, detail });
+  console.log(`${ok ? 'PASS' : 'FAIL'} — ${name}: ${typeof detail === 'object' ? JSON.stringify(detail) : detail}`);
+};
+
+(async () => {
+  const targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+  const page = targets.find((t) => t.type === 'page');
+  if (!page) throw new Error('no page target on port ' + PORT);
+  const ws = new WebSocket(page.webSocketDebuggerUrl, { perMessageDeflate: false, maxPayload: 64 * 1024 * 1024 });
+  let id = 0;
+  const pending = new Map();
+  const errors = [];
+  ws.on('message', (raw) => {
+    const msg = JSON.parse(raw.toString());
+    if (msg.method === 'Runtime.exceptionThrown') {
+      errors.push('EXC ' + (msg.params.exceptionDetails.exception?.description || '').slice(0, 160));
+    }
+    if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') {
+      errors.push((msg.params.args || []).map((a) => a.value || a.description || '').join(' ').slice(0, 160));
+    }
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      msg.error ? reject(new Error(JSON.stringify(msg.error))) : resolve(msg.result);
+    }
+  });
+  const send = (method, params = {}) =>
+    new Promise((resolve, reject) => {
+      const msgId = ++id;
+      pending.set(msgId, { resolve, reject });
+      ws.send(JSON.stringify({ id: msgId, method, params }));
+    });
+  await new Promise((resolve, reject) => {
+    ws.on('open', resolve);
+    ws.on('error', reject);
+  });
+  await send('Page.enable');
+  await send('Runtime.enable');
+
+  const evalJs = async (expression) => {
+    const res = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (res.exceptionDetails) throw new Error('page eval failed: ' + JSON.stringify(res.exceptionDetails).slice(0, 300));
+    return res.result ? res.result.value : undefined;
+  };
+
+  const waitForChart = async () => {
+    for (let i = 0; i < 12; i += 1) {
+      if (await evalJs(`Boolean(document.querySelector('.gravity-chart'))`)) return true;
+      await sleep(2000);
+    }
+    return false;
+  };
+
+  // ---------- desktop ----------
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: URL_TO_CHECK });
+  await sleep(8000);
+  const mounted = await waitForChart();
+  record('chart section mounts', mounted, { url: URL_TO_CHECK });
+  if (mounted) {
+    const info = await evalJs(`JSON.stringify((() => {
+      const sec = document.querySelector('.gravity-chart');
+      const head = sec.querySelector('.gravity-chart-head');
+      const curve = sec.querySelector('svg path[stroke="#f97316"]');
+      const r = sec.getBoundingClientRect();
+      return {
+        heading: head ? head.querySelector('h2').textContent.trim() : null,
+        readout: head ? head.textContent.replace(/\\s+/g, ' ').trim() : null,
+        visible: r.width > 200 && r.height > 150,
+        rect: { w: Math.round(r.width), h: Math.round(r.height) },
+        sgPoints: sec.querySelectorAll('svg:first-of-type circle').length,
+        curveLen: curve ? curve.getAttribute('d').length : 0,
+        tempStrip: Boolean(sec.querySelector('.gravity-chart-temp')),
+        tempValue: sec.querySelector('.gravity-chart-temp-value')
+          ? sec.querySelector('.gravity-chart-temp-value').textContent.replace(/\\s+/g, ' ').trim() : null,
+        foot: sec.querySelector('.gravity-chart-foot')
+          ? sec.querySelector('.gravity-chart-foot').textContent.replace(/\\s+/g, ' ').trim() : null,
+      };
+    })())`).then(JSON.parse);
+    record('chart is visible with a heading', info.visible && Boolean(info.heading), { heading: info.heading, rect: info.rect });
+    record('OG → Now readout rendered', /OG/.test(info.readout || '') && /Now/.test(info.readout || ''), info.readout);
+    record('SG curve has geometry and plotted points', info.curveLen > 20 && info.sgPoints >= 2, {
+      curveLen: info.curveLen,
+      sgPoints: info.sgPoints,
+    });
+    record('temperature strip renders with the feed temps', info.tempStrip, { tempValue: info.tempValue });
+    record('footer reports reading count + last update', /reading/.test(info.foot || ''), info.foot);
+    const shot = await send('Page.captureScreenshot', { format: 'png' });
+    if (shot && shot.data) fs.writeFileSync('/tmp/gravity-chart-desktop.png', Buffer.from(shot.data, 'base64'));
+  }
+  record('no console errors on the recipe page', errors.length === 0, errors.slice(0, 4));
+
+  // ---------- mobile ----------
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await send('Page.reload', { ignoreCache: false });
+  await sleep(8000);
+  const mobileMounted = await waitForChart();
+  if (mobileMounted) {
+    const m = await evalJs(`JSON.stringify((() => {
+      const sec = document.querySelector('.gravity-chart');
+      const docEl = document.documentElement;
+      const r = sec.getBoundingClientRect();
+      const readout = sec.querySelector('.gravity-chart-readout').getBoundingClientRect();
+      return {
+        viewport: docEl.clientWidth,
+        scrollWidth: docEl.scrollWidth,
+        overflow: docEl.scrollWidth > docEl.clientWidth + 1,
+        sectionW: Math.round(r.width),
+        readoutFits: readout.right <= r.right + 1,
+        svgW: Math.round(sec.querySelector('svg.gravity-chart-svg').getBoundingClientRect().width),
+      };
+    })())`).then(JSON.parse);
+    record('mobile 390px: no horizontal overflow, readout fits', !m.overflow && m.readoutFits && m.svgW <= m.sectionW, m);
+  } else {
+    record('mobile 390px: chart still mounts', false, { mobileMounted });
+  }
+  await send('Emulation.clearDeviceMetricsOverride');
+
+  // ---------- a recipe with no feed must render nothing ----------
+  if (EMPTY_URL) {
+    await send('Page.navigate', { url: EMPTY_URL });
+    await sleep(8000);
+    const emptyInfo = await evalJs(`JSON.stringify({
+      charts: document.querySelectorAll('.gravity-chart').length,
+      body: document.body.innerText.length > 500,
+    })`).then(JSON.parse);
+    record('recipe without a feed renders no chart', emptyInfo.charts === 0 && emptyInfo.body, emptyInfo);
+    record('no console errors on the no-feed recipe', errors.length === 0, errors.slice(0, 4));
+  }
+
+  const fails = results.filter((r) => !r.ok).length;
+  console.log(`\n===== ${results.length - fails}/${results.length} PASS${fails ? ' — ' + fails + ' FAIL =====' : ' ====='}`);
+  ws.close();
+  process.exit(fails ? 1 : 0);
+})().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

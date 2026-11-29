@@ -209,7 +209,7 @@ const BrewingRecipeTemplate: React.FC<PageProps<RecipeData, BrewingRecipePageCon
         {frontmatter.brewData && frontmatter.slug && (
           <GravityChart
             dataUrl={`/images/content/brewing/${frontmatter.slug}/gravity.json`}
-            title="Fermentation Gravity"
+            title="Gravity Activity"
           />
         )}
 
