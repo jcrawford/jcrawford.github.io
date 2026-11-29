@@ -7,6 +7,7 @@ import OptimizedImage from '../components/OptimizedImage';
 import StarRating from '../components/StarRating';
 import DraftBanner from '../components/DraftBanner';
 import FermentationProgress from '../components/FermentationProgress';
+import GravityChart from '../components/GravityChart';
 import Comments from '../components/Comments';
 import ShareButtons from '../components/ShareButtons';
 import ArticleMeta from '../components/ArticleMeta';
@@ -202,6 +203,14 @@ const BrewingRecipeTemplate: React.FC<PageProps<RecipeData, BrewingRecipePageCon
               ))}
             </div>
           </section>
+        )}
+
+        {/* Live gravity chart — reads the Tilt-fed JSON at runtime */}
+        {frontmatter.brewData && frontmatter.slug && (
+          <GravityChart
+            dataUrl={`/images/content/brewing/${frontmatter.slug}/gravity.json`}
+            title="Fermentation Gravity"
+          />
         )}
 
         {/* Ingredients */}

@@ -1,0 +1,499 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import '../styles/gravity-chart.css';
+
+/**
+ * Live specific-gravity chart for a brewing recipe page.
+ *
+ * Data comes from a static JSON file that the Tilt feed rewrites on a
+ * 4h/24h cadence, so the chart refreshes on every page load without a
+ * rebuild. Expected shape:
+ *
+ * {
+ *   "og": 1.103,
+ *   "fg_target": [1.01, 1.018],
+ *   "ferm_band": [66, 72],
+ *   "batch": 2,
+ *   "points": [{ "t": "2026-11-28T21:30:57+00:00", "sg": 1.103, "temp": 88.8 }],
+ *   "updated_at": "2026-11-29T23:04:53+00:00"
+ * }
+ *
+ * A bare array of points is also accepted so an older export still renders.
+ */
+
+interface GravityPoint {
+  t: string;
+  sg: number;
+  temp?: number;
+}
+
+interface GravityDoc {
+  og?: number;
+  fgTarget?: [number, number];
+  fermBand?: [number, number];
+  batch?: number;
+  points: GravityPoint[];
+  updatedAt?: string;
+}
+
+interface GravityChartProps {
+  dataUrl: string;
+  title?: string;
+}
+
+const WIDTH = 760;
+const HEIGHT = 300;
+const PAD = { top: 28, right: 84, bottom: 42, left: 56 };
+
+const TEMP_HEIGHT = 92;
+const TEMP_PAD = { top: 16, right: 84, bottom: 26, left: 56 };
+
+const C = {
+  curve: '#f97316',
+  grid: 'rgba(107, 114, 128, 0.18)',
+  axis: 'rgba(107, 114, 128, 0.45)',
+  label: '#6b7280',
+  fgBand: 'rgba(34, 197, 94, 0.16)',
+  fgBandEdge: 'rgba(34, 197, 94, 0.55)',
+  fermBand: 'rgba(59, 130, 246, 0.12)',
+  fermBandEdge: 'rgba(59, 130, 246, 0.5)',
+  temp: '#3b82f6',
+};
+
+function grav(v: number): string {
+  return v.toFixed(3);
+}
+
+function parseDoc(raw: unknown): GravityDoc | null {
+  if (Array.isArray(raw)) {
+    const points = (raw as GravityPoint[]).filter(p => p && typeof p.sg === 'number' && !!p.t);
+    if (!points.length) return null;
+    return { points, og: points[0].sg };
+  }
+  if (raw && typeof raw === 'object') {
+    const obj = raw as Record<string, unknown>;
+    const points = Array.isArray(obj.points)
+      ? (obj.points as GravityPoint[]).filter(p => p && typeof p.sg === 'number' && !!p.t)
+      : [];
+    if (!points.length) return null;
+    const fg = Array.isArray(obj.fg_target) && obj.fg_target.length === 2
+      ? ([Number(obj.fg_target[0]), Number(obj.fg_target[1])] as [number, number])
+      : undefined;
+    const band = Array.isArray(obj.ferm_band) && obj.ferm_band.length === 2
+      ? ([Number(obj.ferm_band[0]), Number(obj.ferm_band[1])] as [number, number])
+      : undefined;
+    return {
+      points,
+      og: typeof obj.og === 'number' ? obj.og : points[0].sg,
+      fgTarget: fg && fg.every(n => Number.isFinite(n)) ? fg : undefined,
+      fermBand: band && band.every(n => Number.isFinite(n)) ? band : undefined,
+      batch: typeof obj.batch === 'number' ? obj.batch : undefined,
+      updatedAt: typeof obj.updated_at === 'string' ? obj.updated_at : undefined,
+    };
+  }
+  return null;
+}
+
+function formatStamp(iso?: string): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return null;
+  return d.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  });
+}
+
+function formatAxisTime(ts: number, spanMs: number): string {
+  const d = new Date(ts);
+  const opts: Intl.DateTimeFormatOptions =
+    spanMs > 36 * 3600 * 1000
+      ? { month: 'short', day: 'numeric' }
+      : { month: 'short', day: 'numeric', hour: 'numeric' };
+  return d.toLocaleString('en-US', opts);
+}
+
+const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Fermentation Gravity' }) => {
+  const [doc, setDoc] = useState<GravityDoc | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const url = `${dataUrl}${dataUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+
+    fetch(url, { cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) throw new Error(`gravity feed ${res.status}`);
+        return res.json();
+      })
+      .then(json => {
+        if (cancelled) return;
+        const parsed = parseDoc(json);
+        if (parsed) setDoc(parsed);
+        else setFailed(true);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [dataUrl]);
+
+  const series = useMemo(() => {
+    if (!doc) return null;
+    const points = [...doc.points]
+      .map(p => ({ ...p, ts: new Date(p.t).getTime() }))
+      .filter(p => Number.isFinite(p.ts))
+      .sort((a, b) => a.ts - b.ts);
+    if (points.length < 2) return null;
+
+    const sgValues = points.map(p => p.sg);
+    const refs = [doc.og, ...(doc.fgTarget || [])].filter(
+      (n): n is number => typeof n === 'number' && Number.isFinite(n)
+    );
+
+    const rawMin = Math.min(...sgValues, ...refs);
+    const rawMax = Math.max(...sgValues, ...refs);
+    // Snap the y-axis to 0.005 boundaries so gridlines land on readable numbers.
+    const yMin = Math.floor((rawMin - 0.002) * 200) / 200;
+    const yMax = Math.ceil((rawMax + 0.002) * 200) / 200;
+
+    const tMin = points[0].ts;
+    const tMax = points[points.length - 1].ts;
+    const spanMs = Math.max(tMax - tMin, 6 * 3600 * 1000);
+
+    const plotW = WIDTH - PAD.left - PAD.right;
+    const plotH = HEIGHT - PAD.top - PAD.bottom;
+
+    const x = (ts: number) => PAD.left + ((ts - tMin) / spanMs) * plotW;
+    const y = (sg: number) =>
+      PAD.top + plotH - ((sg - yMin) / Math.max(yMax - yMin, 0.001)) * plotH;
+
+    const gridlines: number[] = [];
+    const step = 0.01;
+    for (let v = Math.ceil(yMin / step) * step; v <= yMax + 1e-9; v += step) {
+      gridlines.push(Number(v.toFixed(4)));
+    }
+
+    const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${y(p.sg).toFixed(1)}`).join(' ');
+    const last = points[points.length - 1];
+
+    const tsOf = (iso: string) => new Date(iso).getTime();
+    const tempPoints = points.filter(p => typeof p.temp === 'number' && Number.isFinite(p.temp));
+    let tempBlock: {
+      path: string;
+      bandTop: number;
+      bandBottom: number;
+      y: (t: number) => number;
+      lastTemp: number;
+      lastX: number;
+    } | null = null;
+
+    if (tempPoints.length >= 2 && doc.fermBand) {
+      const temps = tempPoints.map(p => p.temp as number);
+      const tLow = Math.min(...temps, doc.fermBand[0]);
+      const tHigh = Math.max(...temps, doc.fermBand[1]);
+      const tDomainMin = Math.floor(tLow - 1);
+      const tDomainMax = Math.ceil(tHigh + 1);
+      const tPlotH = TEMP_HEIGHT - TEMP_PAD.top - TEMP_PAD.bottom;
+      const ty = (v: number) =>
+        TEMP_PAD.top + tPlotH - ((v - tDomainMin) / Math.max(tDomainMax - tDomainMin, 1)) * tPlotH;
+      const tx = (ts: number) => PAD.left + ((ts - tMin) / spanMs) * plotW;
+
+      tempBlock = {
+        path: tempPoints
+          .map((p, i) => `${i === 0 ? 'M' : 'L'}${tx(tsOf(p.t)).toFixed(1)},${ty(p.temp as number).toFixed(1)}`)
+          .join(' '),
+        bandTop: ty(doc.fermBand[1]),
+        bandBottom: ty(doc.fermBand[0]),
+        y: ty,
+        lastTemp: tempPoints[tempPoints.length - 1].temp as number,
+        lastX: tx(tsOf(tempPoints[tempPoints.length - 1].t)),
+      };
+    }
+
+    return {
+      points,
+      path,
+      gridlines,
+      x,
+      y,
+      yMin,
+      yMax,
+      spanMs,
+      tMin,
+      tMax,
+      last,
+      tempBlock,
+    };
+  }, [doc]);
+
+  if (failed || !doc || !series) return null;
+
+  const stamp = formatStamp(doc.updatedAt || doc.points[doc.points.length - 1]?.t);
+  const drop = doc.og ? Math.max(0, doc.og - series.last.sg) : null;
+  const axisLabel = `${title}: original gravity ${doc.og ? grav(doc.og) : '—'}, latest ${grav(
+    series.last.sg
+  )}`;
+
+  return (
+    <section className="gravity-chart" aria-label={title}>
+      <div className="gravity-chart-head">
+        <h2>{title}</h2>
+        <div className="gravity-chart-readout">
+          <span className="gravity-chart-readout-item">
+            <span className="gravity-chart-readout-label">OG</span>
+            <span className="gravity-chart-readout-value">{doc.og ? grav(doc.og) : '—'}</span>
+          </span>
+          <span className="gravity-chart-readout-arrow" aria-hidden="true">
+            →
+          </span>
+          <span className="gravity-chart-readout-item current">
+            <span className="gravity-chart-readout-label">Now</span>
+            <span className="gravity-chart-readout-value">{grav(series.last.sg)}</span>
+          </span>
+          {drop !== null && drop > 0 && (
+            <span className="gravity-chart-drop">{(drop * 1000).toFixed(0)} pts</span>
+          )}
+        </div>
+      </div>
+
+      <svg
+        className="gravity-chart-svg"
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        role="img"
+        aria-label={axisLabel}
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* FG target band */}
+        {doc.fgTarget && (
+          <>
+            <rect
+              x={PAD.left}
+              y={series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1]))}
+              width={WIDTH - PAD.left - PAD.right}
+              height={Math.abs(
+                series.y(doc.fgTarget[0]) - series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1]))
+              )}
+              fill={C.fgBand}
+            />
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1]))}
+              y2={series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1]))}
+              stroke={C.fgBandEdge}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={series.y(Math.min(doc.fgTarget[0], doc.fgTarget[1]))}
+              y2={series.y(Math.min(doc.fgTarget[0], doc.fgTarget[1]))}
+              stroke={C.fgBandEdge}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
+            <text
+              x={WIDTH - PAD.right - 8}
+              y={
+                series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1])) +
+                Math.abs(
+                  series.y(doc.fgTarget[0]) - series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1]))
+                ) /
+                  2 +
+                4
+              }
+              textAnchor="end"
+              fontSize="11"
+              fill={C.label}
+            >
+              FG target {grav(Math.min(doc.fgTarget[0], doc.fgTarget[1]))}–
+              {grav(Math.max(doc.fgTarget[0], doc.fgTarget[1]))}
+            </text>
+          </>
+        )}
+
+        {/* Gridlines + y labels */}
+        {series.gridlines.map(v => (
+          <g key={v}>
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={series.y(v)}
+              y2={series.y(v)}
+              stroke={C.grid}
+              strokeWidth={1}
+            />
+            <text
+              x={PAD.left - 10}
+              y={series.y(v) + 4}
+              textAnchor="end"
+              fontSize="12"
+              fill={C.label}
+            >
+              {grav(v)}
+            </text>
+          </g>
+        ))}
+
+        {/* Axis lines */}
+        <line
+          x1={PAD.left}
+          x2={PAD.left}
+          y1={PAD.top}
+          y2={HEIGHT - PAD.bottom}
+          stroke={C.axis}
+          strokeWidth={1}
+        />
+        <line
+          x1={PAD.left}
+          x2={WIDTH - PAD.right}
+          y1={HEIGHT - PAD.bottom}
+          y2={HEIGHT - PAD.bottom}
+          stroke={C.axis}
+          strokeWidth={1}
+        />
+
+        {/* X labels: first and last point */}
+        <text x={PAD.left} y={HEIGHT - PAD.bottom + 18} textAnchor="start" fontSize="12" fill={C.label}>
+          {formatAxisTime(series.tMin, series.spanMs)}
+        </text>
+        <text
+          x={WIDTH - PAD.right}
+          y={HEIGHT - PAD.bottom + 18}
+          textAnchor="end"
+          fontSize="12"
+          fill={C.label}
+        >
+          {formatAxisTime(series.tMax, series.spanMs)}
+        </text>
+
+        {/* SG curve */}
+        <path d={series.path} fill="none" stroke={C.curve} strokeWidth={2.5} strokeLinejoin="round" />
+
+        {/* Points */}
+        {series.points.map((p, i) => {
+          const isLast = i === series.points.length - 1;
+          return (
+            <circle
+              key={`${p.t}-${i}`}
+              cx={series.x(p.ts)}
+              cy={series.y(p.sg)}
+              r={isLast ? 5.5 : 3}
+              fill={isLast ? C.curve : '#ffffff'}
+              stroke={C.curve}
+              strokeWidth={2}
+            />
+          );
+        })}
+
+        {/* Last point value */}
+        <text
+          x={Math.min(series.x(series.tMax) + 10, WIDTH - 6)}
+          y={series.y(series.last.sg) + 4}
+          fontSize="13"
+          fontWeight="600"
+          fill={C.curve}
+        >
+          {grav(series.last.sg)}
+        </text>
+      </svg>
+
+      {/* Temperature strip */}
+      {series.tempBlock && (
+        <div className="gravity-chart-temp">
+          <div className="gravity-chart-temp-head">
+            <span className="gravity-chart-temp-label">Tilt temperature</span>
+            <span className="gravity-chart-temp-value">
+              {series.tempBlock.lastTemp.toFixed(1)}°F
+              {doc.fermBand && (
+                <span className="gravity-chart-temp-band">
+                  {' '}
+                  · target {doc.fermBand[0]}–{doc.fermBand[1]}°F
+                </span>
+              )}
+            </span>
+          </div>
+          <svg
+            className="gravity-chart-svg"
+            viewBox={`0 0 ${WIDTH} ${TEMP_HEIGHT}`}
+            role="img"
+            aria-label={`Tilt temperature trend, latest ${series.tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit`}
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <rect
+              x={PAD.left}
+              y={Math.min(series.tempBlock.bandTop, series.tempBlock.bandBottom)}
+              width={WIDTH - PAD.left - PAD.right}
+              height={Math.abs(series.tempBlock.bandBottom - series.tempBlock.bandTop)}
+              fill={C.fermBand}
+            />
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={series.tempBlock.bandTop}
+              y2={series.tempBlock.bandTop}
+              stroke={C.fermBandEdge}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={series.tempBlock.bandBottom}
+              y2={series.tempBlock.bandBottom}
+              stroke={C.fermBandEdge}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
+            <line
+              x1={PAD.left}
+              x2={PAD.left}
+              y1={TEMP_PAD.top}
+              y2={TEMP_HEIGHT - TEMP_PAD.bottom}
+              stroke={C.axis}
+              strokeWidth={1}
+            />
+            <path
+              d={series.tempBlock.path}
+              fill="none"
+              stroke={C.temp}
+              strokeWidth={2}
+              strokeLinejoin="round"
+            />
+            <circle
+              cx={series.tempBlock.lastX}
+              cy={series.tempBlock.y(series.tempBlock.lastTemp)}
+              r={4}
+              fill={C.temp}
+            />
+            <text
+              x={PAD.left - 10}
+              y={series.tempBlock.y(series.tempBlock.lastTemp) + 4}
+              textAnchor="end"
+              fontSize="11"
+              fill={C.label}
+            >
+              {series.tempBlock.lastTemp.toFixed(0)}°
+            </text>
+          </svg>
+        </div>
+      )}
+
+      <div className="gravity-chart-foot">
+        <span className="gravity-chart-count">
+          {series.points.length} readings{doc.batch ? ` · batch ${doc.batch}` : ''}
+        </span>
+        {stamp && <span className="gravity-chart-stamp">Last updated {stamp}</span>}
+      </div>
+    </section>
+  );
+};
+
+export default GravityChart;
