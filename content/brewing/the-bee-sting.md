@@ -1,7 +1,7 @@
 ---
 slug: the-bee-sting
 title: "The Bee Sting"
-excerpt: "A capsicumel brewed big — a 1.45-gallon batch on town tap water with 3.77 pounds of honey, pitched at 1.103 with Lalvin 71B. The serrano, Thai, and habanero blend goes in at secondary with brewed black tea."
+excerpt: "A capsicumel brewed big — a 1.45-gallon batch on town tap water with 3.77 pounds of honey, pitched at 1.101 with Lalvin 71B. The serrano, Thai, and habanero blend goes in at secondary with brewed black tea."
 featuredImage: /images/content/brewing/the-bee-sting/featured.jpg
 tags:
   - brewing
@@ -15,7 +15,7 @@ draft: false
 rating: null
 
 brewData:
-  originalGravity: 1.103
+  originalGravity: 1.101
   finalGravity: null
   abv: null
   startDate: '2026-11-28'
@@ -69,7 +69,7 @@ steps:
     description: "I rehydrated a packet of Lalvin 71B in plain water at about 104°F, let it rest 15 minutes, and gave it a gentle stir. Then I didn't use it. By the time the must had cooled into the pitch window I went with a dry sprinkle instead — the slurry was ready and sitting there, and I pitched the dry yeast straight into the must anyway. 71B tolerates a sprinkle pitch, so this is a deviation from my own plan, not a problem with the batch. The leftover slurry went down the drain.\n\nPitch was at 4:23 PM on November 28 with the must at 78.8°F. I also added the first Fermaid O dose at pitch, 0.8 g, scaled for the batch size. I'd planned 68–70°F ambient for fermentation, and the must was still carrying heat from the build, so it would coast down into that range over the first day."
 
   - title: "Seal and Monitor"
-    description: "Lid and airlock went on and I checked the seal by hand before walking away. The Tilt Blue went into the fermenter at the same time, and its first reading was 1.1030 at 78.8°F. That agreed with the hydrometer's 1.104, and when two instruments land on the same number I take it — 1.103 is the original gravity of record for this batch.\n\nI also set the monitor up for this batch specifically: 1/3 sugar break alert at SG 1.072 for the final nutrient dose, plus timed reminders for the 24-hour and 48-hour Fermaid O additions. The Tilt streams straight to a sheet, so I can watch the curve without pulling samples."
+    description: "Lid and airlock went on and I checked the seal by hand before walking away. The Tilt Blue went into the fermenter at the same time, and its first reading was 1.1010 at 78.8°F. That agreed with the hydrometer's 1.102, and when two instruments land on the same number I take it — 1.101 is the original gravity of record for this batch.\n\nI also set the monitor up for this batch specifically: 1/3 sugar break alert at SG 1.072 for the final nutrient dose, plus timed reminders for the 24-hour and 48-hour Fermaid O additions. The Tilt streams straight to a sheet, so I can watch the curve without pulling samples."
 
   - title: "Primary Fermentation"
     description: "Primary is running at 68–70°F ambient and will go until 71B stalls out naturally, which I expect to take somewhere between three and six weeks. 71B is a 12–14% strain with a tendency to quit before it takes the mead all the way dry, and on this batch I'm counting on that — my target final gravity is 1.010–1.018, which leaves the mead with some body and sweetness instead of stripping it bone dry.\n\nThe Fermaid O schedule is staggered, 2.8 g total for the batch: 0.8 g at pitch, 0.8 g at 24 hours, 0.6 g at 48 hours, and 0.6 g at the 1/3 sugar break. Nothing after the sugar break. Late nitrogen past that point doesn't help the yeast and can leave the mead tasting hot and solventy.\n\nThe Tilt's internal temperature reads high compared to the must — it showed 88.8°F shortly after pitch while the must was cooling from 78.8°F — so I'm treating that number as a relative trend rather than a real must temperature. Gravity is what I'm watching."
@@ -93,14 +93,14 @@ steps:
 
 ## Notes
 
-**On the size.** This batch came out bigger than the one-gallon builds I normally run — roughly 1.45 gallons — and it started lower at 1.103 than the 1.120 I had designed around, because the extra water diluted the same honey load. That puts the ABV target at roughly 11.6% assuming the 85% apparent attenuation 71B typically delivers. Final gravity target is 1.010–1.018.
+**On the size.** This batch came out bigger than the one-gallon builds I normally run — roughly 1.45 gallons — and it started lower at 1.101 than the 1.120 I had designed around, because the extra water diluted the same honey load. That puts the ABV target at roughly 11.6% assuming the 85% apparent attenuation 71B typically delivers. Final gravity target is 1.010–1.018.
 
 **On the water.** This batch runs on untreated municipal tap — no distilled base, no calcium chloride, no Epsom salt, no Campden tablet, pitched the same day the must was built. I had Campden tablets in hand and decided against both the tablet and the 24-hour pre-pitch wait. The tradeoff is real: I haven't confirmed whether my utility uses chlorine or chloramine, and chlorophenol from tap disinfectant shows up as a band-aid or plastic note in the finished mead. If that note ever appears at tasting, the fix is a carbon filter or a Campden dose on the next batch, and the water is the first thing I'll suspect.
 
 I also dropped pH testing and adjustment from this recipe by design. There's no meter calibration, no in-must reading, no potassium bicarbonate or acid blend corrections. If fermentation looks sluggish around the 72-hour mark or the Tilt shows a stall, the pH meter becomes my first diagnostic — but it doesn't get used unless something actually looks wrong.
 
-**On the numbers.** The first reading of 1.086 was taken on a 100°F must and was wrong on two counts: hot samples read low, and the batch had more water in it than planned. Correcting for temperature got me to about 1.094, and the 12.25 oz wildflower top-up brought the retest to 1.104 on the hydrometer. The Tilt independently read 1.1030 at pitch. Both instruments agree at 1.103, so that's the original gravity of record.
+**On the numbers.** The first reading of 1.086 was taken on a 100°F must and was wrong on two counts: hot samples read low, and the batch had more water in it than planned. Correcting for temperature got me to about 1.094, and the 12.25 oz wildflower top-up brought the retest to 1.104 on the hydrometer. The Tilt independently read 1.1030 at pitch. Both instruments agree at 1.101, so that's the original gravity of record.
 
 **On the honey and the volume.** The batch carried 3 lb 12.25 oz of honey in total, which is 3.77 pounds: 2.9 pounds of clover and 0.866 pounds of wildflower, counting the 12.25 oz top-up inside that wildflower figure. Worth writing down plainly, since 12.25 oz is 0.766 lb: 3 lb 12.25 oz comes to 3.77 lb, not 4.77.
 
-The batch size is the number I trust least on this page. I never measured the finished volume directly. 1.45 gallons is inferred from the honey load working against a 1.103 gravity, and that inference depends on how much extract the honey carried, which for clover and wildflower is usually somewhere around 36 to 40 points per pound per gallon. At the low end of that range the same gravity implies closer to 1.32 gallons; at the high end it lands just over 1.45. The gravity is the measured number here. The volume is an estimate built on top of it, and I would rather say that than quote a volume to two decimal places.
+The batch size is the number I trust least on this page. I never measured the finished volume directly. 1.45 gallons is inferred from the honey load working against a 1.101 gravity, and that inference depends on how much extract the honey carried, which for clover and wildflower is usually somewhere around 36 to 40 points per pound per gallon. At the low end of that range the same gravity implies closer to 1.32 gallons; at the high end it lands just over 1.45. The gravity is the measured number here. The volume is an estimate built on top of it, and I would rather say that than quote a volume to two decimal places.
