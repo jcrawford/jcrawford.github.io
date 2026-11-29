@@ -102,49 +102,38 @@ html.hm-dark .gravity-chart-drop {
   height: auto;
 }
 
-.gravity-chart-temp {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--hybridmag-color-border, #e0e0e0);
+/* Temperature now shares the gravity plot on a right-hand axis, so the old
+   separate strip styles are gone; the current reading moved into the head. */
+.gravity-chart-readout-item.temp .gravity-chart-readout-value {
+  color: #3b82f6;
 }
 
-html.hm-dark .gravity-chart-temp {
-  border-color: var(--hybridmag-color-border, #333);
-}
-
-.gravity-chart-temp-head {
+.gravity-chart-legend {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
-.gravity-chart-temp-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--hybridmag-color-text-light, #6b7280);
+.gravity-chart-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-html.hm-dark .gravity-chart-temp-label {
-  color: var(--hybridmag-color-text-light, #9ca3af);
+.gravity-chart-swatch {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  flex: 0 0 auto;
 }
 
-.gravity-chart-temp-value {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #3b82f6;
-  font-variant-numeric: tabular-nums;
+.gravity-chart-swatch.sg {
+  background: #f97316;
 }
 
-.gravity-chart-temp-band {
-  font-weight: 400;
-  color: var(--hybridmag-color-text-light, #6b7280);
-}
-
-html.hm-dark .gravity-chart-temp-band {
-  color: var(--hybridmag-color-text-light, #9ca3af);
+.gravity-chart-swatch.temp {
+  background: #3b82f6;
 }
 
 .gravity-chart-foot {

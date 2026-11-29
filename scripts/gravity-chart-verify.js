@@ -104,9 +104,18 @@ const record = (name, ok, detail) => {
         rect: { w: Math.round(r.width), h: Math.round(r.height) },
         sgPoints: sec.querySelectorAll('svg:first-of-type circle').length,
         curveLen: curve ? curve.getAttribute('d').length : 0,
-        tempStrip: Boolean(sec.querySelector('.gravity-chart-temp')),
-        tempValue: sec.querySelector('.gravity-chart-temp-value')
-          ? sec.querySelector('.gravity-chart-temp-value').textContent.replace(/\\s+/g, ' ').trim() : null,
+        tempCurveLen: (() => {
+          const p = sec.querySelector('svg path[stroke="#3b82f6"]');
+          return p ? p.getAttribute('d').length : 0;
+        })(),
+        tempAxisLabels: [...sec.querySelectorAll('svg text')]
+          .map((t) => t.textContent.trim())
+          .filter((t) => /^\\d+°$/.test(t)),
+        separateStrip: Boolean(sec.querySelector('.gravity-chart-temp')),
+        tempValue: sec.querySelector('.gravity-chart-readout-item.temp')
+          ? sec.querySelector('.gravity-chart-readout-item.temp').textContent.replace(/\\s+/g, ' ').trim() : null,
+        legend: sec.querySelector('.gravity-chart-legend')
+          ? sec.querySelector('.gravity-chart-legend').textContent.replace(/\\s+/g, ' ').trim() : null,
         foot: sec.querySelector('.gravity-chart-foot')
           ? sec.querySelector('.gravity-chart-foot').textContent.replace(/\\s+/g, ' ').trim() : null,
       };
@@ -117,7 +126,13 @@ const record = (name, ok, detail) => {
       curveLen: info.curveLen,
       sgPoints: info.sgPoints,
     });
-    record('temperature strip renders with the feed temps', info.tempStrip, { tempValue: info.tempValue });
+    record('temperature curve shares the gravity plot (no separate strip)', info.tempCurveLen > 20 && !info.separateStrip, {
+      tempCurveLen: info.tempCurveLen,
+      separateStrip: info.separateStrip,
+    });
+    record('right-hand temperature axis is labelled in °F', info.tempAxisLabels.length >= 3, info.tempAxisLabels);
+    record('legend names both series and their axes', /Specific gravity/i.test(info.legend || '') && /Temperature/i.test(info.legend || ''), info.legend);
+    record('current temperature shown in the head', /°F/.test(info.tempValue || ''), info.tempValue);
     record('footer reports reading count + last update', /reading/.test(info.foot || ''), info.foot);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
     if (shot && shot.data) fs.writeFileSync('/tmp/gravity-chart-desktop.png', Buffer.from(shot.data, 'base64'));

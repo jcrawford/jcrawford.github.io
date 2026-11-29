@@ -18,6 +18,12 @@ import '../styles/gravity-chart.css';
  * }
  *
  * A bare array of points is also accepted so an older export still renders.
+ *
+ * Both series share ONE plot: specific gravity reads off the left axis
+ * (orange), fermentation temperature off the right axis (blue), plus the
+ * target fermentation band. Two curves on separate axes let the reader see
+ * how temperature moves the gravity — the crossover is the interesting part,
+ * which a separate temperature strip underneath hid.
  */
 
 interface GravityPoint {
@@ -41,11 +47,8 @@ interface GravityChartProps {
 }
 
 const WIDTH = 760;
-const HEIGHT = 300;
-const PAD = { top: 28, right: 84, bottom: 42, left: 56 };
-
-const TEMP_HEIGHT = 92;
-const TEMP_PAD = { top: 16, right: 84, bottom: 26, left: 56 };
+const HEIGHT = 320;
+const PAD = { top: 26, right: 92, bottom: 44, left: 58 };
 
 const C = {
   curve: '#f97316',
@@ -54,8 +57,8 @@ const C = {
   label: '#6b7280',
   fgBand: 'rgba(34, 197, 94, 0.16)',
   fgBandEdge: 'rgba(34, 197, 94, 0.55)',
-  fermBand: 'rgba(59, 130, 246, 0.12)',
-  fermBandEdge: 'rgba(59, 130, 246, 0.5)',
+  fermBand: 'rgba(59, 130, 246, 0.1)',
+  fermBandEdge: 'rgba(59, 130, 246, 0.45)',
   temp: '#3b82f6',
 };
 
@@ -65,27 +68,29 @@ function grav(v: number): string {
 
 function parseDoc(raw: unknown): GravityDoc | null {
   if (Array.isArray(raw)) {
-    const points = (raw as GravityPoint[]).filter(p => p && typeof p.sg === 'number' && !!p.t);
+    const points = (raw as GravityPoint[]).filter((p) => p && typeof p.sg === 'number' && !!p.t);
     if (!points.length) return null;
     return { points, og: points[0].sg };
   }
   if (raw && typeof raw === 'object') {
     const obj = raw as Record<string, unknown>;
     const points = Array.isArray(obj.points)
-      ? (obj.points as GravityPoint[]).filter(p => p && typeof p.sg === 'number' && !!p.t)
+      ? (obj.points as GravityPoint[]).filter((p) => p && typeof p.sg === 'number' && !!p.t)
       : [];
     if (!points.length) return null;
-    const fg = Array.isArray(obj.fg_target) && obj.fg_target.length === 2
-      ? ([Number(obj.fg_target[0]), Number(obj.fg_target[1])] as [number, number])
-      : undefined;
-    const band = Array.isArray(obj.ferm_band) && obj.ferm_band.length === 2
-      ? ([Number(obj.ferm_band[0]), Number(obj.ferm_band[1])] as [number, number])
-      : undefined;
+    const fg =
+      Array.isArray(obj.fg_target) && obj.fg_target.length === 2
+        ? ([Number(obj.fg_target[0]), Number(obj.fg_target[1])] as [number, number])
+        : undefined;
+    const band =
+      Array.isArray(obj.ferm_band) && obj.ferm_band.length === 2
+        ? ([Number(obj.ferm_band[0]), Number(obj.ferm_band[1])] as [number, number])
+        : undefined;
     return {
       points,
       og: typeof obj.og === 'number' ? obj.og : points[0].sg,
-      fgTarget: fg && fg.every(n => Number.isFinite(n)) ? fg : undefined,
-      fermBand: band && band.every(n => Number.isFinite(n)) ? band : undefined,
+      fgTarget: fg && fg.every((n) => Number.isFinite(n)) ? fg : undefined,
+      fermBand: band && band.every((n) => Number.isFinite(n)) ? band : undefined,
       batch: typeof obj.batch === 'number' ? obj.batch : undefined,
       updatedAt: typeof obj.updated_at === 'string' ? obj.updated_at : undefined,
     };
@@ -115,6 +120,14 @@ function formatAxisTime(ts: number, spanMs: number): string {
   return d.toLocaleString('en-US', opts);
 }
 
+/** Temperature tick step that keeps 3–6 labels on the axis. */
+function tempStep(range: number): number {
+  if (range <= 6) return 1;
+  if (range <= 14) return 2;
+  if (range <= 30) return 5;
+  return 10;
+}
+
 const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity Activity' }) => {
   const [doc, setDoc] = useState<GravityDoc | null>(null);
   const [failed, setFailed] = useState(false);
@@ -124,11 +137,11 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
     const url = `${dataUrl}${dataUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
 
     fetch(url, { cache: 'no-store' })
-      .then(res => {
+      .then((res) => {
         if (!res.ok) throw new Error(`gravity feed ${res.status}`);
         return res.json();
       })
-      .then(json => {
+      .then((json) => {
         if (cancelled) return;
         const parsed = parseDoc(json);
         if (parsed) setDoc(parsed);
@@ -146,12 +159,12 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
   const series = useMemo(() => {
     if (!doc) return null;
     const points = [...doc.points]
-      .map(p => ({ ...p, ts: new Date(p.t).getTime() }))
-      .filter(p => Number.isFinite(p.ts))
+      .map((p) => ({ ...p, ts: new Date(p.t).getTime() }))
+      .filter((p) => Number.isFinite(p.ts))
       .sort((a, b) => a.ts - b.ts);
     if (points.length < 2) return null;
 
-    const sgValues = points.map(p => p.sg);
+    const sgValues = points.map((p) => p.sg);
     const refs = [doc.og, ...(doc.fgTarget || [])].filter(
       (n): n is number => typeof n === 'number' && Number.isFinite(n)
     );
@@ -170,8 +183,7 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
     const plotH = HEIGHT - PAD.top - PAD.bottom;
 
     const x = (ts: number) => PAD.left + ((ts - tMin) / spanMs) * plotW;
-    const y = (sg: number) =>
-      PAD.top + plotH - ((sg - yMin) / Math.max(yMax - yMin, 0.001)) * plotH;
+    const y = (sg: number) => PAD.top + plotH - ((sg - yMin) / Math.max(yMax - yMin, 0.001)) * plotH;
 
     const gridlines: number[] = [];
     const step = 0.01;
@@ -182,37 +194,47 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
     const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${y(p.sg).toFixed(1)}`).join(' ');
     const last = points[points.length - 1];
 
-    const tsOf = (iso: string) => new Date(iso).getTime();
-    const tempPoints = points.filter(p => typeof p.temp === 'number' && Number.isFinite(p.temp));
+    // ---- temperature on the RIGHT axis, same plot ----
+    const tempPoints = points.filter((p) => typeof p.temp === 'number' && Number.isFinite(p.temp));
     let tempBlock: {
       path: string;
+      ticks: Array<{ value: number; yPos: number }>;
       bandTop: number;
       bandBottom: number;
-      y: (t: number) => number;
       lastTemp: number;
       lastX: number;
+      lastY: number;
+      domain: [number, number];
     } | null = null;
 
-    if (tempPoints.length >= 2 && doc.fermBand) {
-      const temps = tempPoints.map(p => p.temp as number);
-      const tLow = Math.min(...temps, doc.fermBand[0]);
-      const tHigh = Math.max(...temps, doc.fermBand[1]);
-      const tDomainMin = Math.floor(tLow - 1);
-      const tDomainMax = Math.ceil(tHigh + 1);
-      const tPlotH = TEMP_HEIGHT - TEMP_PAD.top - TEMP_PAD.bottom;
+    if (tempPoints.length >= 1) {
+      const temps = tempPoints.map((p) => p.temp as number);
+      const tLow = Math.min(...temps, ...(doc.fermBand ? [doc.fermBand[0]] : []));
+      const tHigh = Math.max(...temps, ...(doc.fermBand ? [doc.fermBand[1]] : []));
+      // 1°F of air above and below so the curve never rides the frame.
+      const domainMin = Math.floor(tLow - 1);
+      const domainMax = Math.ceil(tHigh + 1);
       const ty = (v: number) =>
-        TEMP_PAD.top + tPlotH - ((v - tDomainMin) / Math.max(tDomainMax - tDomainMin, 1)) * tPlotH;
-      const tx = (ts: number) => PAD.left + ((ts - tMin) / spanMs) * plotW;
+        PAD.top + plotH - ((v - domainMin) / Math.max(domainMax - domainMin, 1)) * plotH;
 
+      const tkStep = tempStep(domainMax - domainMin);
+      const ticks: Array<{ value: number; yPos: number }> = [];
+      for (let v = Math.ceil(domainMin / tkStep) * tkStep; v <= domainMax + 1e-9; v += tkStep) {
+        ticks.push({ value: v, yPos: ty(v) });
+      }
+
+      const lastTempPoint = tempPoints[tempPoints.length - 1];
       tempBlock = {
         path: tempPoints
-          .map((p, i) => `${i === 0 ? 'M' : 'L'}${tx(tsOf(p.t)).toFixed(1)},${ty(p.temp as number).toFixed(1)}`)
+          .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${ty(p.temp as number).toFixed(1)}`)
           .join(' '),
-        bandTop: ty(doc.fermBand[1]),
-        bandBottom: ty(doc.fermBand[0]),
-        y: ty,
-        lastTemp: tempPoints[tempPoints.length - 1].temp as number,
-        lastX: tx(tsOf(tempPoints[tempPoints.length - 1].t)),
+        ticks,
+        bandTop: ty(doc.fermBand ? doc.fermBand[1] : domainMax),
+        bandBottom: ty(doc.fermBand ? doc.fermBand[0] : domainMin),
+        lastTemp: lastTempPoint.temp as number,
+        lastX: x(lastTempPoint.ts),
+        lastY: ty(lastTempPoint.temp as number),
+        domain: [domainMin, domainMax],
       };
     }
 
@@ -236,9 +258,12 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
 
   const stamp = formatStamp(doc.updatedAt || doc.points[doc.points.length - 1]?.t);
   const drop = doc.og ? Math.max(0, doc.og - series.last.sg) : null;
-  const axisLabel = `${title}: original gravity ${doc.og ? grav(doc.og) : '—'}, latest ${grav(
-    series.last.sg
-  )}`;
+  const tempBlock = series.tempBlock;
+  const axisLabel = [
+    `${title}: specific gravity ${doc.og ? grav(doc.og) : '—'} to ${grav(series.last.sg)}`,
+    tempBlock ? `, temperature ${tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit` : '',
+    doc.fgTarget ? `, target final gravity ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
+  ].join('');
 
   return (
     <section className="gravity-chart" aria-label={title}>
@@ -259,6 +284,12 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
           {drop !== null && drop > 0 && (
             <span className="gravity-chart-drop">{(drop * 1000).toFixed(0)} pts</span>
           )}
+          {tempBlock && (
+            <span className="gravity-chart-readout-item temp">
+              <span className="gravity-chart-readout-label">Tilt</span>
+              <span className="gravity-chart-readout-value">{tempBlock.lastTemp.toFixed(1)}°F</span>
+            </span>
+          )}
         </div>
       </div>
 
@@ -269,7 +300,47 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
         aria-label={axisLabel}
         preserveAspectRatio="xMidYMid meet"
       >
-        {/* FG target band */}
+        {/* Fermentation temperature target band (right axis, behind everything) */}
+        {tempBlock && doc.fermBand && (
+          <>
+            <rect
+              x={PAD.left}
+              y={Math.min(tempBlock.bandTop, tempBlock.bandBottom)}
+              width={WIDTH - PAD.left - PAD.right}
+              height={Math.abs(tempBlock.bandBottom - tempBlock.bandTop)}
+              fill={C.fermBand}
+            />
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={tempBlock.bandTop}
+              y2={tempBlock.bandTop}
+              stroke={C.fermBandEdge}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
+            <line
+              x1={PAD.left}
+              x2={WIDTH - PAD.right}
+              y1={tempBlock.bandBottom}
+              y2={tempBlock.bandBottom}
+              stroke={C.fermBandEdge}
+              strokeDasharray="4 4"
+              strokeWidth={1}
+            />
+            <text
+              x={PAD.left + 8}
+              y={(tempBlock.bandTop + tempBlock.bandBottom) / 2 + 4}
+              textAnchor="start"
+              fontSize="11"
+              fill={C.label}
+            >
+              ferm {doc.fermBand[0]}–{doc.fermBand[1]}°F
+            </text>
+          </>
+        )}
+
+        {/* FG target band (left axis) */}
         {doc.fgTarget && (
           <>
             <rect
@@ -300,7 +371,7 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
               strokeWidth={1}
             />
             <text
-              x={WIDTH - PAD.right - 8}
+              x={PAD.left + 8}
               y={
                 series.y(Math.max(doc.fgTarget[0], doc.fgTarget[1])) +
                 Math.abs(
@@ -309,7 +380,7 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
                   2 +
                 4
               }
-              textAnchor="end"
+              textAnchor="start"
               fontSize="11"
               fill={C.label}
             >
@@ -319,8 +390,8 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
           </>
         )}
 
-        {/* Gridlines + y labels */}
-        {series.gridlines.map(v => (
+        {/* Gridlines + left axis (specific gravity) */}
+        {series.gridlines.map((v) => (
           <g key={v}>
             <line
               x1={PAD.left}
@@ -359,6 +430,40 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
           stroke={C.axis}
           strokeWidth={1}
         />
+        {tempBlock && (
+          <line
+            x1={WIDTH - PAD.right}
+            x2={WIDTH - PAD.right}
+            y1={PAD.top}
+            y2={HEIGHT - PAD.bottom}
+            stroke={C.axis}
+            strokeWidth={1}
+          />
+        )}
+
+        {/* Right axis: temperature ticks */}
+        {tempBlock &&
+          tempBlock.ticks.map((tick) => (
+            <g key={`t-${tick.value}`}>
+              <line
+                x1={WIDTH - PAD.right}
+                x2={WIDTH - PAD.right + 5}
+                y1={tick.yPos}
+                y2={tick.yPos}
+                stroke={C.axis}
+                strokeWidth={1}
+              />
+              <text
+                x={WIDTH - PAD.right + 9}
+                y={tick.yPos + 4}
+                textAnchor="start"
+                fontSize="11"
+                fill={C.temp}
+              >
+                {tick.value}°
+              </text>
+            </g>
+          ))}
 
         {/* X labels: first and last point */}
         <text x={PAD.left} y={HEIGHT - PAD.bottom + 18} textAnchor="start" fontSize="12" fill={C.label}>
@@ -374,10 +479,35 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
           {formatAxisTime(series.tMax, series.spanMs)}
         </text>
 
-        {/* SG curve */}
+        {/* Temperature curve (right axis) */}
+        {tempBlock && (
+          <>
+            <path
+              d={tempBlock.path}
+              fill="none"
+              stroke={C.temp}
+              strokeWidth={2}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+            <circle cx={tempBlock.lastX} cy={tempBlock.lastY} r={4.5} fill={C.temp} />
+            <text
+              x={Math.max(tempBlock.lastX - 8, PAD.left + 40)}
+              y={tempBlock.lastY - 9}
+              textAnchor="end"
+              fontSize="12"
+              fontWeight="600"
+              fill={C.temp}
+            >
+              {tempBlock.lastTemp.toFixed(1)}°F
+            </text>
+          </>
+        )}
+
+        {/* Specific-gravity curve (left axis) */}
         <path d={series.path} fill="none" stroke={C.curve} strokeWidth={2.5} strokeLinejoin="round" />
 
-        {/* Points */}
+        {/* SG points */}
         {series.points.map((p, i) => {
           const isLast = i === series.points.length - 1;
           return (
@@ -393,9 +523,9 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
           );
         })}
 
-        {/* Last point value */}
+        {/* Last SG value */}
         <text
-          x={Math.min(series.x(series.tMax) + 10, WIDTH - 6)}
+          x={Math.min(series.x(series.tMax) + 10, WIDTH - PAD.right - 6)}
           y={series.y(series.last.sg) + 4}
           fontSize="13"
           fontWeight="600"
@@ -405,92 +535,23 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
         </text>
       </svg>
 
-      {/* Temperature strip */}
-      {series.tempBlock && (
-        <div className="gravity-chart-temp">
-          <div className="gravity-chart-temp-head">
-            <span className="gravity-chart-temp-label">Tilt temperature</span>
-            <span className="gravity-chart-temp-value">
-              {series.tempBlock.lastTemp.toFixed(1)}°F
-              {doc.fermBand && (
-                <span className="gravity-chart-temp-band">
-                  {' '}
-                  · target {doc.fermBand[0]}–{doc.fermBand[1]}°F
-                </span>
-              )}
-            </span>
-          </div>
-          <svg
-            className="gravity-chart-svg"
-            viewBox={`0 0 ${WIDTH} ${TEMP_HEIGHT}`}
-            role="img"
-            aria-label={`Tilt temperature trend, latest ${series.tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit`}
-            preserveAspectRatio="xMidYMid meet"
-          >
-            <rect
-              x={PAD.left}
-              y={Math.min(series.tempBlock.bandTop, series.tempBlock.bandBottom)}
-              width={WIDTH - PAD.left - PAD.right}
-              height={Math.abs(series.tempBlock.bandBottom - series.tempBlock.bandTop)}
-              fill={C.fermBand}
-            />
-            <line
-              x1={PAD.left}
-              x2={WIDTH - PAD.right}
-              y1={series.tempBlock.bandTop}
-              y2={series.tempBlock.bandTop}
-              stroke={C.fermBandEdge}
-              strokeDasharray="4 4"
-              strokeWidth={1}
-            />
-            <line
-              x1={PAD.left}
-              x2={WIDTH - PAD.right}
-              y1={series.tempBlock.bandBottom}
-              y2={series.tempBlock.bandBottom}
-              stroke={C.fermBandEdge}
-              strokeDasharray="4 4"
-              strokeWidth={1}
-            />
-            <line
-              x1={PAD.left}
-              x2={PAD.left}
-              y1={TEMP_PAD.top}
-              y2={TEMP_HEIGHT - TEMP_PAD.bottom}
-              stroke={C.axis}
-              strokeWidth={1}
-            />
-            <path
-              d={series.tempBlock.path}
-              fill="none"
-              stroke={C.temp}
-              strokeWidth={2}
-              strokeLinejoin="round"
-            />
-            <circle
-              cx={series.tempBlock.lastX}
-              cy={series.tempBlock.y(series.tempBlock.lastTemp)}
-              r={4}
-              fill={C.temp}
-            />
-            <text
-              x={PAD.left - 10}
-              y={series.tempBlock.y(series.tempBlock.lastTemp) + 4}
-              textAnchor="end"
-              fontSize="11"
-              fill={C.label}
-            >
-              {series.tempBlock.lastTemp.toFixed(0)}°
-            </text>
-          </svg>
-        </div>
-      )}
-
       <div className="gravity-chart-foot">
+        <span className="gravity-chart-legend">
+          <span className="gravity-chart-key">
+            <span className="gravity-chart-swatch sg" aria-hidden="true" />
+            Specific gravity (left)
+          </span>
+          {tempBlock && (
+            <span className="gravity-chart-key">
+              <span className="gravity-chart-swatch temp" aria-hidden="true" />
+              Temperature (right)
+            </span>
+          )}
+        </span>
         <span className="gravity-chart-count">
           {series.points.length} readings{doc.batch ? ` · batch ${doc.batch}` : ''}
+          {stamp ? ` · last updated ${stamp}` : ''}
         </span>
-        {stamp && <span className="gravity-chart-stamp">Last updated {stamp}</span>}
       </div>
     </section>
   );
