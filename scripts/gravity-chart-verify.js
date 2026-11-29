@@ -102,7 +102,7 @@ const record = (name, ok, detail) => {
         readout: head ? head.textContent.replace(/\\s+/g, ' ').trim() : null,
         visible: r.width > 200 && r.height > 150,
         rect: { w: Math.round(r.width), h: Math.round(r.height) },
-        sgPoints: sec.querySelectorAll('svg:first-of-type circle').length,
+        circles: sec.querySelectorAll('svg:first-of-type circle').length,
         curveLen: curve ? curve.getAttribute('d').length : 0,
         tempCurveLen: (() => {
           const p = sec.querySelector('svg path[stroke="#3b82f6"]');
@@ -122,9 +122,11 @@ const record = (name, ok, detail) => {
     })())`).then(JSON.parse);
     record('chart is visible with a heading', info.visible && Boolean(info.heading), { heading: info.heading, rect: info.rect });
     record('OG → Now readout rendered', /OG/.test(info.readout || '') && /Now/.test(info.readout || ''), info.readout);
-    record('SG curve has geometry and plotted points', info.curveLen > 20 && info.sgPoints >= 2, {
+    // A dense Tilt feed must not paint a bead per reading: the curve plus the
+    // live marker (and the temperature end dot) is all that should render.
+    record('SG curve has geometry; dense series keeps no bead markers', info.curveLen > 20 && info.circles <= 3, {
       curveLen: info.curveLen,
-      sgPoints: info.sgPoints,
+      circles: info.circles,
     });
     record('temperature curve shares the gravity plot (no separate strip)', info.tempCurveLen > 20 && !info.separateStrip, {
       tempCurveLen: info.tempCurveLen,

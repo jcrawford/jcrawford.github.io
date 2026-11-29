@@ -508,20 +508,36 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
         <path d={series.path} fill="none" stroke={C.curve} strokeWidth={2.5} strokeLinejoin="round" />
 
         {/* SG points */}
-        {series.points.map((p, i) => {
-          const isLast = i === series.points.length - 1;
-          return (
-            <circle
-              key={`${p.t}-${i}`}
-              cx={series.x(p.ts)}
-              cy={series.y(p.sg)}
-              r={isLast ? 5.5 : 3}
-              fill={isLast ? C.curve : '#ffffff'}
-              stroke={C.curve}
-              strokeWidth={2}
-            />
-          );
-        })}
+        {/* A Tilt feed logs a reading every ~15 minutes, so a dense series needs
+            no per-reading markers at all — a row of outlined dots reads as beads
+            on the line and hides the shape of the curve. Only the live value
+            keeps a marker once the series is dense. */}
+        {series.points.length <= 10
+          ? series.points.map((p, i) => {
+              const isLast = i === series.points.length - 1;
+              return (
+                <circle
+                  key={`${p.t}-${i}`}
+                  cx={series.x(p.ts)}
+                  cy={series.y(p.sg)}
+                  r={isLast ? 5.5 : 3}
+                  fill={isLast ? C.curve : '#ffffff'}
+                  stroke={C.curve}
+                  strokeWidth={2}
+                />
+              );
+            })
+          : null}
+        {series.points.length > 10 && (
+          <circle
+            cx={series.x(series.last.ts)}
+            cy={series.y(series.last.sg)}
+            r={5}
+            fill={C.curve}
+            stroke="#ffffff"
+            strokeWidth={1.5}
+          />
+        )}
 
         {/* Last SG value */}
         <text
