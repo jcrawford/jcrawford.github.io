@@ -120,6 +120,16 @@ const BrewingRecipeTemplate: React.FC<PageProps<RecipeData, BrewingRecipePageCon
     { label: 'Bottling Date', value: brewData?.bottlingDate ? formatDate(brewData.bottlingDate) : undefined },
   ].filter(item => item.value !== undefined && item.value !== '' && item.value !== null);
 
+  // Which stage the batch is in, from the brew dates: packaged beats secondary
+  // beats primary. The gravity chart uses it to label the live reading — a
+  // moving "current gravity" while it ferments, plain "specific gravity" once
+  // it is racked to secondary.
+  const gravityStage: 'primary' | 'secondary' | 'packaged' = brewData?.bottlingDate
+    ? 'packaged'
+    : brewData?.secondaryStartDate
+      ? 'secondary'
+      : 'primary';
+
   if (loading) {
     return (
       <Layout>
@@ -210,6 +220,7 @@ const BrewingRecipeTemplate: React.FC<PageProps<RecipeData, BrewingRecipePageCon
           <GravityChart
             dataUrl={`/images/content/brewing/${frontmatter.slug}/gravity.json`}
             title="Gravity Activity"
+            stage={gravityStage}
           />
         )}
 

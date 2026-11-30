@@ -44,6 +44,13 @@ interface GravityDoc {
 interface GravityChartProps {
   dataUrl: string;
   title?: string;
+  /**
+   * Where the batch sits in its life, which decides what the live SG reading is
+   * called: while it is still fermenting in primary it is the "current gravity";
+   * once it is racked to secondary the reading stops moving in the same way and
+   * is referred to plainly as "specific gravity".
+   */
+  stage?: 'primary' | 'secondary' | 'packaged';
 }
 
 const WIDTH = 760;
@@ -128,7 +135,11 @@ function tempStep(range: number): number {
   return 10;
 }
 
-const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity Activity' }) => {
+const GravityChart: React.FC<GravityChartProps> = ({
+  dataUrl,
+  title = 'Gravity Activity',
+  stage = 'primary',
+}) => {
   const [doc, setDoc] = useState<GravityDoc | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -259,10 +270,16 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
   const stamp = formatStamp(doc.updatedAt || doc.points[doc.points.length - 1]?.t);
   const drop = doc.og ? Math.max(0, doc.og - series.last.sg) : null;
   const tempBlock = series.tempBlock;
+  // While the batch is still in primary the top reading is the moving "current
+  // gravity"; from secondary onward it is just the specific gravity. Final
+  // gravity is the post-backsweetening number, so that is what the FG band means.
+  const inPrimary = stage === 'primary';
+  const sgStatLabel = inPrimary ? 'Current' : 'Specific';
+  const sgLegendLabel = inPrimary ? 'Current gravity (left)' : 'Specific gravity (left)';
   const axisLabel = [
-    `${title}: specific gravity ${doc.og ? grav(doc.og) : '—'} to ${grav(series.last.sg)}`,
+    `${title}: ${inPrimary ? 'current' : 'specific'} gravity ${doc.og ? grav(doc.og) : '—'} to ${grav(series.last.sg)}`,
     tempBlock ? `, temperature ${tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit` : '',
-    doc.fgTarget ? `, target final gravity ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
+    doc.fgTarget ? `, final gravity after backsweetening ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
   ].join('');
 
   return (
@@ -275,7 +292,7 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
             <span className="gravity-chart-readout-value">{doc.og ? grav(doc.og) : '—'}</span>
           </span>
           <span className="gravity-chart-readout-item current">
-            <span className="gravity-chart-readout-label">Current</span>
+            <span className="gravity-chart-readout-label">{sgStatLabel}</span>
             <span className="gravity-chart-readout-value">{grav(series.last.sg)}</span>
           </span>
           {tempBlock && (
@@ -384,7 +401,7 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
               fontSize="11"
               fill={C.label}
             >
-              FG target {grav(Math.min(doc.fgTarget[0], doc.fgTarget[1]))}–
+              Final gravity {grav(Math.min(doc.fgTarget[0], doc.fgTarget[1]))}–
               {grav(Math.max(doc.fgTarget[0], doc.fgTarget[1]))}
             </text>
           </>
@@ -555,7 +572,7 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
         <span className="gravity-chart-legend">
           <span className="gravity-chart-key">
             <span className="gravity-chart-swatch sg" aria-hidden="true" />
-            Specific gravity (left)
+            {sgLegendLabel}
           </span>
           {tempBlock && (
             <span className="gravity-chart-key">

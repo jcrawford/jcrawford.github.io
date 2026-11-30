@@ -110,7 +110,8 @@ const record = (name, ok, detail) => {
         })(),
         tempAxisLabels: [...sec.querySelectorAll('svg text')]
           .map((t) => t.textContent.trim())
-          .filter((t) => /^\\d+°$/.test(t)),
+          .filter((t) => t.endsWith('°')),
+        svgText: [...sec.querySelectorAll('svg text')].map((t) => t.textContent.replace(/\s+/g, ' ').trim()),
         separateStrip: Boolean(sec.querySelector('.gravity-chart-temp')),
         tempValue: sec.querySelector('.gravity-chart-readout-item.temp')
           ? sec.querySelector('.gravity-chart-readout-item.temp').textContent.replace(/\\s+/g, ' ').trim() : null,
@@ -141,7 +142,7 @@ const record = (name, ok, detail) => {
         })(),
         fgLabelRightPct: (() => {
           const svg = sec.querySelector('svg');
-          const label = [...svg.querySelectorAll('text')].find((t) => t.textContent.includes('FG target'));
+          const label = [...svg.querySelectorAll('text')].find((t) => t.textContent.includes('Final gravity'));
           if (!label) return null;
           const sb = svg.getBoundingClientRect();
           const lb = label.getBoundingClientRect();
@@ -164,7 +165,14 @@ const record = (name, ok, detail) => {
       separateStrip: info.separateStrip,
     });
     record('right-hand temperature axis is labelled in °F', info.tempAxisLabels.length >= 3, info.tempAxisLabels);
-    record('legend names both series and their axes', /Specific gravity/i.test(info.legend || '') && /Temperature/i.test(info.legend || ''), info.legend);
+    // Stage-aware naming: primary batch = "current gravity", secondary onward =
+    // "specific gravity"; the FG band is the post-backsweetening final gravity.
+    record('legend names both series and their axes', /(Current|Specific) gravity \(left\)/i.test(info.legend || '')
+      && /Temperature \(right\)/i.test(info.legend || ''), info.legend);
+    record('legend calls the live reading "current gravity" while in primary', /Current gravity \(left\)/i.test(info.legend || ''), info.legend);
+    record('FG band is labelled final gravity (post-backsweetening)', /Final gravity/i.test(info.svgText || ''), {
+      band: (info.svgText || []).find((t) => /gravity/i.test(t)) || null,
+    });
     record('current temperature shown in the head', /Temp/.test(info.tempValue || '') || /°F/.test(info.tempValue || ''), info.tempValue);
     const rl = info.readoutLayout || {};
     record('readout labels read OG / Current / Temp / Burned', /Current/.test((rl.labels || []).join(' '))
