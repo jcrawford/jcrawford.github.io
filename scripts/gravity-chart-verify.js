@@ -202,9 +202,9 @@ const record = (name, ok, detail) => {
     });
     record('current temperature shown in the head', /Temp/.test(info.tempValue || '') || /°F/.test(info.tempValue || ''), info.tempValue);
     const rl = info.readoutLayout || {};
-    record('readout labels read OG / Current / Temp / Burned', /Current/.test((rl.labels || []).join(' '))
+    record('readout labels read Original / Current / Temp / Est. ABV', /Current/.test((rl.labels || []).join(' '))
       && /Temp/.test((rl.labels || []).join(' '))
-      && /Burned/.test((rl.labels || []).join(' ')), rl.labels);
+      && /ABV/.test((rl.labels || []).join(' ')), rl.labels);
     const abv = info.abvCheck;
     record('Est. ABV is (Original - Current) x 131.25', Boolean(abv) && abv.ok, abv || 'missing');
     record('readout stats are evenly spaced and span the whole header', Boolean(rl.gapsEqual)

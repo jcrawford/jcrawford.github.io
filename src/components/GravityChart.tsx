@@ -268,7 +268,6 @@ const GravityChart: React.FC<GravityChartProps> = ({
   if (failed || !doc || !series) return null;
 
   const stamp = formatStamp(doc.updatedAt || doc.points[doc.points.length - 1]?.t);
-  const drop = doc.og ? Math.max(0, doc.og - series.last.sg) : null;
   const tempBlock = series.tempBlock;
   // While the batch is still in primary the top reading is the moving "current
   // gravity"; from secondary onward it is just the specific gravity. Final
@@ -312,12 +311,6 @@ const GravityChart: React.FC<GravityChartProps> = ({
             <span className="gravity-chart-readout-item abv">
               <span className="gravity-chart-readout-label">Est. ABV</span>
               <span className="gravity-chart-readout-value">{estAbv.toFixed(1)}%</span>
-            </span>
-          )}
-          {drop !== null && drop > 0 && (
-            <span className="gravity-chart-readout-item drop">
-              <span className="gravity-chart-readout-label">Burned</span>
-              <span className="gravity-chart-readout-value">{(drop * 1000).toFixed(0)} pts</span>
             </span>
           )}
         </div>
