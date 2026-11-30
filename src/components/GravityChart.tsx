@@ -274,9 +274,6 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
             <span className="gravity-chart-readout-label">OG</span>
             <span className="gravity-chart-readout-value">{doc.og ? grav(doc.og) : '—'}</span>
           </span>
-          <span className="gravity-chart-readout-arrow" aria-hidden="true">
-            →
-          </span>
           <span className="gravity-chart-readout-item current">
             <span className="gravity-chart-readout-label">Current</span>
             <span className="gravity-chart-readout-value">{grav(series.last.sg)}</span>
