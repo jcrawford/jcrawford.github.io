@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:02:13.712Z",
+  "generatedAt": "2026-11-30T06:03:39.786Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -55,6 +55,17 @@
         "facebook": 0,
         "linkedin": 0,
         "copy": 4
+      }
+    },
+    {
+      "id": "/brewing/the-bee-sting",
+      "views": 76,
+      "comments": 0,
+      "score": 76,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 0
       }
     },
     {
@@ -260,17 +271,6 @@
       "views": 19,
       "comments": 0,
       "score": 19,
-      "shares": {
-        "facebook": 0,
-        "linkedin": 0,
-        "copy": 0
-      }
-    },
-    {
-      "id": "/posts/grok-4-5-cursor-first-impressions",
-      "views": 18,
-      "comments": 0,
-      "score": 18,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
