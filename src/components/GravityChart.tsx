@@ -127,6 +127,16 @@ function formatAxisTime(ts: number, spanMs: number): string {
   return d.toLocaleString('en-US', opts);
 }
 
+/** Full stamp for the hover readout — every sample needs its exact time. */
+function formatPointStamp(ts: number): string {
+  return new Date(ts).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 /** Temperature tick step that keeps 3–6 labels on the axis. */
 function tempStep(range: number): number {
   if (range <= 6) return 1;
@@ -142,6 +152,9 @@ const GravityChart: React.FC<GravityChartProps> = ({
 }) => {
   const [doc, setDoc] = useState<GravityDoc | null>(null);
   const [failed, setFailed] = useState(false);
+  // Pointer hover is a desktop affordance only: touch pointers never set this,
+  // so phones and tablets keep the plain chart.
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -207,6 +220,9 @@ const GravityChart: React.FC<GravityChartProps> = ({
 
     // ---- temperature on the RIGHT axis, same plot ----
     const tempPoints = points.filter((p) => typeof p.temp === 'number' && Number.isFinite(p.temp));
+    // Same right-axis mapping the temperature curve uses, kept here so the hover
+    // readout can place a temperature marker at any point in the series.
+    let tyFn: ((v: number) => number) | null = null;
     let tempBlock: {
       path: string;
       ticks: Array<{ value: number; yPos: number }>;
@@ -227,6 +243,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
       const domainMax = Math.ceil(tHigh + 1);
       const ty = (v: number) =>
         PAD.top + plotH - ((v - domainMin) / Math.max(domainMax - domainMin, 1)) * plotH;
+      tyFn = ty;
 
       const tkStep = tempStep(domainMax - domainMin);
       const ticks: Array<{ value: number; yPos: number }> = [];
@@ -262,6 +279,14 @@ const GravityChart: React.FC<GravityChartProps> = ({
       tMax,
       last,
       tempBlock,
+      hoverPoints: points.map((p) => ({
+        ts: p.ts,
+        sg: p.sg,
+        temp: typeof p.temp === 'number' && Number.isFinite(p.temp) ? p.temp : undefined,
+        x: x(p.ts),
+        ySg: y(p.sg),
+        yTemp: typeof p.temp === 'number' && Number.isFinite(p.temp) && tyFn ? tyFn(p.temp) : undefined,
+      })),
     };
   }, [doc]);
 
@@ -269,6 +294,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
 
   const stamp = formatStamp(doc.updatedAt || doc.points[doc.points.length - 1]?.t);
   const tempBlock = series.tempBlock;
+  const hovered = hoverIdx === null ? null : series.hoverPoints[hoverIdx] ?? null;
   // While the batch is still in primary the top reading is the moving "current
   // gravity"; from secondary onward it is just the specific gravity. Final
   // gravity is the post-backsweetening number, so that is what the FG band means.
@@ -316,6 +342,32 @@ const GravityChart: React.FC<GravityChartProps> = ({
         </div>
       </div>
 
+      {/* Hover inspection (desktop, mouse only). The plot tracks the pointer,
+          snaps to the nearest sample and shows that reading's timestamp plus
+          both series values at that moment. */}
+      <div
+        className="gravity-chart-plot"
+        onPointerMove={(event) => {
+          if (event.pointerType !== 'mouse') return;
+          const target = event.currentTarget.getBoundingClientRect();
+          if (!target.width) return;
+          const userX = ((event.clientX - target.left) / target.width) * WIDTH;
+          // Clamp into the plotted band so hovering the axis gutters still
+          // reads the nearest sample instead of blanking the tooltip.
+          const clampedX = Math.min(Math.max(userX, PAD.left), WIDTH - PAD.right);
+          let nearest = 0;
+          let bestDelta = Number.POSITIVE_INFINITY;
+          series.hoverPoints.forEach((point, index) => {
+            const delta = Math.abs(point.x - clampedX);
+            if (delta < bestDelta) {
+              bestDelta = delta;
+              nearest = index;
+            }
+          });
+          setHoverIdx(nearest);
+        }}
+        onPointerLeave={() => setHoverIdx(null)}
+      >
       <svg
         className="gravity-chart-svg"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -572,7 +624,66 @@ const GravityChart: React.FC<GravityChartProps> = ({
         >
           {grav(series.last.sg)}
         </text>
+        {/* Hover crosshair + per-series markers at the snapped sample */}
+        {hovered && (
+          <g className="gravity-chart-hover" aria-hidden="true">
+            <line
+              x1={hovered.x}
+              x2={hovered.x}
+              y1={PAD.top}
+              y2={HEIGHT - PAD.bottom}
+              stroke={C.axis}
+              strokeDasharray="3 3"
+              strokeWidth={1}
+            />
+            <circle
+              cx={hovered.x}
+              cy={hovered.ySg}
+              r={4.5}
+              fill={C.curve}
+              stroke="#ffffff"
+              strokeWidth={1.5}
+            />
+            {hovered.yTemp !== undefined && (
+              <circle
+                cx={hovered.x}
+                cy={hovered.yTemp}
+                r={4.5}
+                fill={C.temp}
+                stroke="#ffffff"
+                strokeWidth={1.5}
+              />
+            )}
+          </g>
+        )}
       </svg>
+
+        {hovered && (
+          <div
+            className="gravity-chart-tooltip"
+            style={{
+              // clamp keeps the bubble inside the chart box at either extreme
+              left: `clamp(12%, ${(hovered.x / WIDTH) * 100}%, 88%)`,
+              top: `${(Math.min(hovered.ySg, hovered.yTemp === undefined ? hovered.ySg : hovered.yTemp) / HEIGHT) * 100}%`,
+            }}
+            role="status"
+          >
+            <span className="gravity-chart-tooltip-time">{formatPointStamp(hovered.ts)}</span>
+            <span className="gravity-chart-tooltip-row">
+              <span className="gravity-chart-swatch sg" aria-hidden="true" />
+              <span className="gravity-chart-tooltip-value">{grav(hovered.sg)}</span>
+              <span className="gravity-chart-tooltip-unit">{inPrimary ? 'current' : 'specific'}</span>
+            </span>
+            {hovered.temp !== undefined && (
+              <span className="gravity-chart-tooltip-row">
+                <span className="gravity-chart-swatch temp" aria-hidden="true" />
+                <span className="gravity-chart-tooltip-value">{hovered.temp.toFixed(1)}°F</span>
+                <span className="gravity-chart-tooltip-unit">temp</span>
+              </span>
+            )}
+          </div>
+        )}
+      </div>
 
       <div className="gravity-chart-foot">
         <span className="gravity-chart-legend">

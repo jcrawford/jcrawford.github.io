@@ -219,6 +219,81 @@ const record = (name, ok, detail) => {
   }
   record('no console errors on the recipe page', errors.length === 0, errors.slice(0, 4));
 
+  // ---------- desktop hover tooltip ----------
+  if (mounted) {
+    // The chart sits well below the fold; pointer events only reach it once it
+    // is inside the viewport, so scroll it into view before measuring the box.
+    await evalJs(`(() => {
+      document.querySelector('.gravity-chart').scrollIntoView({ block: 'center' });
+      return true;
+    })()`);
+    await sleep(500);
+    const plotBox = await evalJs(`JSON.stringify((()=>{
+      const p = document.querySelector('.gravity-chart-plot');
+      const b = p.getBoundingClientRect();
+      return { left: b.left, top: b.top, width: b.width, height: b.height };
+    })())`).then(JSON.parse);
+
+    const readTip = () =>
+      evalJs(`JSON.stringify((()=>{
+        const tip = document.querySelector('.gravity-chart-tooltip');
+        const cross = document.querySelector('.gravity-chart-hover');
+        const sec = document.querySelector('.gravity-chart').getBoundingClientRect();
+        if (!tip) return { tip: false, cross: Boolean(cross) };
+        const tb = tip.getBoundingClientRect();
+        return {
+          tip: true,
+          time: tip.querySelector('.gravity-chart-tooltip-time').textContent.trim(),
+          values: [...tip.querySelectorAll('.gravity-chart-tooltip-value')].map((v) => v.textContent.trim()),
+          insideChart: tb.left >= sec.left - 1 && tb.right <= sec.right + 1 && tb.top >= sec.top - 20,
+          crossDots: cross ? cross.querySelectorAll('circle').length : 0,
+        };
+      })())`).then(JSON.parse);
+
+    const hoverAt = async (fraction) => {
+      await send('Input.dispatchMouseEvent', {
+        type: 'mouseMoved',
+        x: plotBox.left + plotBox.width * fraction,
+        y: plotBox.top + plotBox.height * 0.5,
+        button: 'none',
+      });
+      await sleep(280);
+      return readTip();
+    };
+
+    const hoverMid = await hoverAt(0.35);
+    record('hover shows the sample time and both readings', hoverMid.tip
+      && hoverMid.time.length > 5
+      && hoverMid.values.length >= 2
+      && /°F$/.test(hoverMid.values[1]), hoverMid);
+    record('hover crosshair marks both series at that sample', hoverMid.crossDots === 2, { crossDots: hoverMid.crossDots });
+    const hoverLeft = await hoverAt(0.05);
+    const hoverRight = await hoverAt(0.95);
+    record('hover tooltip stays inside the chart at both extremes', hoverLeft.insideChart && hoverRight.insideChart, {
+      left: hoverLeft.insideChart,
+      right: hoverRight.insideChart,
+    });
+
+    // Touch pointers must never open the tooltip (desktop-only affordance).
+    await send('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      x: plotBox.left + plotBox.width / 2,
+      y: plotBox.top - 80,
+      button: 'none',
+    });
+    await sleep(250);
+    const touchResult = await evalJs(`JSON.stringify((()=>{
+      const plot = document.querySelector('.gravity-chart-plot');
+      const b = plot.getBoundingClientRect();
+      plot.dispatchEvent(new PointerEvent('pointermove', {
+        bubbles: true, cancelable: true, pointerType: 'touch', pointerId: 1, isPrimary: true,
+        clientX: b.left + b.width * 0.6, clientY: b.top + b.height * 0.5,
+      }));
+      return { tooltipAfterTouch: Boolean(document.querySelector('.gravity-chart-tooltip')) };
+    })())`).then(JSON.parse);
+    record('touch pointer does not open the tooltip', touchResult.tooltipAfterTouch === false, touchResult);
+  }
+
   // ---------- mobile ----------
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await send('Page.reload', { ignoreCache: false });
