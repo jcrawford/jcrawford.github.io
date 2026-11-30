@@ -1,0 +1,272 @@
+{
+ "scraped_at": "2026-11-28 15:01 UTC",
+ "window_hours": 48,
+ "per_subreddit": {
+  "LocalLLaMA": {
+   "fetched": 100,
+   "link_posts": 16
+  },
+  "MachineLearning": {
+   "fetched": 37,
+   "link_posts": 2
+  },
+  "programming": {
+   "fetched": 39,
+   "link_posts": 39
+  },
+  "softwareengineering": {
+   "fetched": 16,
+   "link_posts": 1
+  },
+  "ExperiencedDevs": {
+   "fetched": 13,
+   "link_posts": 0
+  },
+  "webdev": {
+   "fetched": 100,
+   "link_posts": 11
+  },
+  "devops": {
+   "fetched": 30,
+   "link_posts": 1
+  },
+  "artificial": {
+   "fetched": 90,
+   "link_posts": 14
+  }
+ },
+ "count": 21,
+ "posts": [
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "Claude sabotages your ML research",
+   "url": "https://xxcancel.com/RealAstropulse/status/2126119408997466389",
+   "source": "xxcancel.com",
+   "karma": 530,
+   "comments": 85,
+   "created_utc": 1795831319,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y7aaod/claude_sabotages_your_ml_research/",
+   "flair": "Discussion"
+  },
+  {
+   "subreddit": "programming",
+   "title": "Company Culture = Slack Emoji \u00f7 \u221aHeadcount",
+   "url": "https://lia.mg/posts/measuring-company-culture-with-slack-emoji/",
+   "source": "lia.mg",
+   "karma": 517,
+   "comments": 69,
+   "created_utc": 1795730899,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y6d2p7/company_culture_slack_emoji_headcount/",
+   "flair": null
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims",
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+   "source": "malspark.com",
+   "karma": 512,
+   "comments": 60,
+   "created_utc": 1795849648,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y7fupb/gguf_llm_models_with_hidden_malware_on_hugging/",
+   "flair": "Discussion"
+  },
+  {
+   "subreddit": "artificial",
+   "title": "Putin grows increasingly paranoid about AI exposing Kremlin secrets",
+   "url": "https://www.the-express.com/news/world-news/220498/putin-paranoid-ai-kremlin-secrets",
+   "source": "the-express.com",
+   "karma": 453,
+   "comments": 71,
+   "created_utc": 1795709761,
+   "permalink": "https://www.reddit.com/r/artificial/comments/1y6534i/putin_grows_increasingly_paranoid_about_ai/",
+   "flair": "News"
+  },
+  {
+   "subreddit": "artificial",
+   "title": "Google DeepMind Just Described the Collapse of the Corporate World.",
+   "url": "https://sylvainsaurel.substack.com/p/google-deepmind-just-described-the",
+   "source": "sylvainsaurel.substack.com",
+   "karma": 413,
+   "comments": 206,
+   "created_utc": 1795791521,
+   "permalink": "https://www.reddit.com/r/artificial/comments/1y6v9ov/google_deepmind_just_described_the_collapse_of/",
+   "flair": "Business / Labor"
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "AMD-specific llama.cpp patch nearly doubles prefill/decode",
+   "url": "https://devnull.land/amd-specific-llama-cpp",
+   "source": "devnull.land",
+   "karma": 226,
+   "comments": 94,
+   "created_utc": 1795811897,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y73gcc/amdspecific_llamacpp_patch_nearly_doubles/",
+   "flair": "Resources"
+  },
+  {
+   "subreddit": "programming",
+   "title": "A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem",
+   "url": "https://eprint.iacr.org/2026/3020",
+   "source": "eprint.iacr.org",
+   "karma": 133,
+   "comments": 16,
+   "created_utc": 1795799182,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y6yd84/a_deterministic_subexponentialtime_algorithm_for/",
+   "flair": null
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "Google Released A Guide To Finetuning Gemma Models",
+   "url": "https://gemma.ai/tuning/",
+   "source": "gemma.ai",
+   "karma": 130,
+   "comments": 10,
+   "created_utc": 1795868618,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y7kwv7/google_released_a_guide_to_finetuning_gemma_models/",
+   "flair": "Resources"
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "V100 can now have more bandwidth than 3090!",
+   "url": "https://github.com/FBR-ROM/FBR-RAM-Downloader",
+   "source": "github.com",
+   "karma": 122,
+   "comments": 34,
+   "created_utc": 1795848874,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y7fmxq/v100_can_now_have_more_bandwidth_than_3090/",
+   "flair": "News"
+  },
+  {
+   "subreddit": "programming",
+   "title": "Happy Developers Build Better Products\u2026 A Message for Management!",
+   "url": "https://www.youtube.com/watch?v=7Ltt81vBVRg",
+   "source": "youtube.com",
+   "karma": 102,
+   "comments": 11,
+   "created_utc": 1795792043,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y6vhmq/happy_developers_build_better_products_a_message/",
+   "flair": null
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "ai-sage/GigaChat3.5-Omni-432B-A28B \u00b7 Hugging Face",
+   "url": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B",
+   "source": "huggingface.co",
+   "karma": 78,
+   "comments": 9,
+   "created_utc": 1795794812,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y6wkuo/aisagegigachat35omni432ba28b_hugging_face/",
+   "flair": "New Model"
+  },
+  {
+   "subreddit": "artificial",
+   "title": "Nvidia CEO's comeback fuels debate over misogyny and impunity for the rich and powerful",
+   "url": "https://www.pbs.org/newshour/nation/nvidia-ceos-comeback-fuels-debate-over-misogyny-and-impunity-for-the-rich-and-powerful",
+   "source": "pbs.org",
+   "karma": 71,
+   "comments": 43,
+   "created_utc": 1795810117,
+   "permalink": "https://www.reddit.com/r/artificial/comments/1y72raa/nvidia_ceos_comeback_fuels_debate_over_misogyny/",
+   "flair": "News"
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "500 tok/s decode 60k tok/s prefill Deepseek v4.1 1017 (4x RTX 6k Pros)",
+   "url": "https://huggingface.co/local-inference-lab/DeepSeek-V4.1-Flash-1017-FLARE/tree/gb202",
+   "source": "huggingface.co",
+   "karma": 63,
+   "comments": 15,
+   "created_utc": 1795826452,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y78qfz/500_toks_decode_60k_toks_prefill_deepseek_v41/",
+   "flair": "Showcase"
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "inclusionAI/Ming-Image-0.2-Design \u00b7 Hugging Face",
+   "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+   "source": "huggingface.co",
+   "karma": 32,
+   "comments": 3,
+   "created_utc": 1795850323,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y7g16k/inclusionaimingimage02design_hugging_face/",
+   "flair": "New Model"
+  },
+  {
+   "subreddit": "programming",
+   "title": "Building apps is a system design exercise",
+   "url": "https://blog.jacobstechtavern.com/p/apps-system-design",
+   "source": "blog.jacobstechtavern.com",
+   "karma": 24,
+   "comments": 0,
+   "created_utc": 1795780153,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y6rdeg/building_apps_is_a_system_design_exercise/",
+   "flair": null
+  },
+  {
+   "subreddit": "programming",
+   "title": "Madrigal Games' Traction Point was rewritten in C3",
+   "url": "https://www.madrigalgames.com/blog/so-i-rewrote-my-game-in-c3/",
+   "source": "madrigalgames.com",
+   "karma": 22,
+   "comments": 5,
+   "created_utc": 1795811556,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y73bpv/madrigal_games_traction_point_was_rewritten_in_c3/",
+   "flair": null
+  },
+  {
+   "subreddit": "programming",
+   "title": "The V8 JavaScript Runtime Undermined My Constant-Time JavaScript Library",
+   "url": "https://soatok.blog/2026/09/12/the-v8-javascript-runtime-undermined-my-constant-time-javascript-library/",
+   "source": "soatok.blog",
+   "karma": 20,
+   "comments": 12,
+   "created_utc": 1795730421,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y6cwve/the_v8_javascript_runtime_undermined_my/",
+   "flair": null
+  },
+  {
+   "subreddit": "programming",
+   "title": "Relaying wakeups in fair locks",
+   "url": "https://kusoroadeolu.github.io/personal-blog/concurrency/Relay-Lock",
+   "source": "kusoroadeolu.github.io",
+   "karma": 19,
+   "comments": 1,
+   "created_utc": 1795848477,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y7fizy/relaying_wakeups_in_fair_locks/",
+   "flair": null
+  },
+  {
+   "subreddit": "LocalLLaMA",
+   "title": "[NEW MODEL] I made a model to create semantically similar prompts when you give it a prompt",
+   "url": "https://huggingface.co/collections/mithulaartigala/prompt-resampler-9b-alpha",
+   "source": "huggingface.co",
+   "karma": 15,
+   "comments": 4,
+   "created_utc": 1795864642,
+   "permalink": "https://www.reddit.com/r/LocalLLaMA/comments/1y7js44/new_model_i_made_a_model_to_create_semantically/",
+   "flair": "New Model"
+  },
+  {
+   "subreddit": "programming",
+   "title": "A Video on How 3D Rendering Actually Works",
+   "url": "https://youtu.be/EePTBIOgvpY?is=j1J_9DnD9m-y3sIf",
+   "source": "youtu.be",
+   "karma": 15,
+   "comments": 3,
+   "created_utc": 1795762407,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y6mo90/a_video_on_how_3d_rendering_actually_works/",
+   "flair": null
+  },
+  {
+   "subreddit": "programming",
+   "title": "On solving the Jane Street Reverse Engineering Challenge",
+   "url": "https://jestoph.com/2026/09/04/jane-street-challenge.html",
+   "source": "jestoph.com",
+   "karma": 15,
+   "comments": 6,
+   "created_utc": 1795719632,
+   "permalink": "https://www.reddit.com/r/programming/comments/1y68zt2/on_solving_the_jane_street_reverse_engineering/",
+   "flair": null
+  }
+ ]
+}

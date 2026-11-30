@@ -1,0 +1,5951 @@
+{
+  "generated_utc": "2026-11-22T15:01:29+00:00",
+  "window_hours": 48,
+  "cutoff_utc": "2026-11-20T15:01:02+00:00",
+  "min_points_hn": 30,
+  "reddit_floor": 10,
+  "counts": {
+    "hn": 83,
+    "reddit": 25,
+    "lobsters": 50
+  },
+  "reddit_per_subreddit": {
+    "LocalLLaMA": 183,
+    "MachineLearning": 39,
+    "programming": 32,
+    "softwareengineering": 12,
+    "webdev": 282,
+    "devops": 35,
+    "rust": 88,
+    "golang": 19
+  },
+  "total_items": 158,
+  "clusters": 123,
+  "hn_raw": [
+    {
+      "platform": "hn",
+      "id": "50579568",
+      "title": "Hurried Announcement: Alessandro Masullo GRH",
+      "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
+      "source": "math216.wordpress.com",
+      "engagement": 2439,
+      "comments": 1189,
+      "created": "2026-11-20T18:33:14Z",
+      "link": "https://news.ycombinator.com/item?id=50579568",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50581260",
+      "title": "Inkling 2 Mini",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "source": "thinkingmachines.ai",
+      "engagement": 1433,
+      "comments": 290,
+      "created": "2026-11-20T20:12:19Z",
+      "link": "https://news.ycombinator.com/item?id=50581260",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50582069",
+      "title": "Pill to treat pancreatic cancer hailed as 'biggest breakthrough in decades'",
+      "url": "https://www.theguardian.com/society/2026/nov/20/pill-pancreatic-cancer-breakthrough-daraxonrasib",
+      "source": "theguardian.com",
+      "engagement": 1173,
+      "comments": 248,
+      "created": "2026-11-20T21:03:12Z",
+      "link": "https://news.ycombinator.com/item?id=50582069",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50589618",
+      "title": "Lean verification of the Riemann Hypothesis",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "source": "leanprover-community.github.io",
+      "engagement": 1124,
+      "comments": 936,
+      "created": "2026-11-21T14:36:45Z",
+      "link": "https://news.ycombinator.com/item?id=50589618",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50576855",
+      "title": "I'll never buy Framework hardware again",
+      "url": "https://poolp.org/posts/2026-11-20/ill-never-buy-framework-hardware-again/",
+      "source": "poolp.org",
+      "engagement": 829,
+      "comments": 624,
+      "created": "2026-11-20T16:06:30Z",
+      "link": "https://news.ycombinator.com/item?id=50576855",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50596133",
+      "title": "Toyota, Nissan, and Honda to standardize parts to lower costs",
+      "url": "https://www.caranddriver.com/news/a74490092/toyota-nissan-honda-standardize-parts-lower-costs/",
+      "source": "caranddriver.com",
+      "engagement": 799,
+      "comments": 474,
+      "created": "2026-11-22T04:04:56Z",
+      "link": "https://news.ycombinator.com/item?id=50596133",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50576012",
+      "title": "Slopstrap – Make your site look hastily vibecoded",
+      "url": "https://slopstrap.mikelacher.com/",
+      "source": "slopstrap.mikelacher.com",
+      "engagement": 737,
+      "comments": 136,
+      "created": "2026-11-20T15:24:11Z",
+      "link": "https://news.ycombinator.com/item?id=50576012",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50588982",
+      "title": "Detonating a pile of lead azide",
+      "url": "https://www.science.org/content/blog-post/detonating-huge-pile-lead-azide-really",
+      "source": "science.org",
+      "engagement": 653,
+      "comments": 405,
+      "created": "2026-11-21T13:23:14Z",
+      "link": "https://news.ycombinator.com/item?id=50588982",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50587875",
+      "title": "My monitor was cutting my download speed by 75%",
+      "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+      "source": "blog.tymscar.com",
+      "engagement": 633,
+      "comments": 294,
+      "created": "2026-11-21T10:36:32Z",
+      "link": "https://news.ycombinator.com/item?id=50587875",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50579331",
+      "title": "We promoted developers into architects without informing them",
+      "url": "https://manidoraisamy.com/developer-to-architect.html",
+      "source": "manidoraisamy.com",
+      "engagement": 604,
+      "comments": 326,
+      "created": "2026-11-20T18:17:51Z",
+      "link": "https://news.ycombinator.com/item?id=50579331",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50575644",
+      "title": "Why there are still no non-WebKit browsers on iOS",
+      "url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+      "source": "blog.mozilla.org",
+      "engagement": 569,
+      "comments": 301,
+      "created": "2026-11-20T15:03:31Z",
+      "link": "https://news.ycombinator.com/item?id=50575644",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50578358",
+      "title": "Unforced Navier-Stokes Singularity and the Generalized Riemann Hypothesis",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "source": "terrytao.wordpress.com",
+      "engagement": 546,
+      "comments": 243,
+      "created": "2026-11-20T17:21:36Z",
+      "link": "https://news.ycombinator.com/item?id=50578358",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50591853",
+      "title": "Inkling-2-Mini in 5.4 GB Memory",
+      "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
+      "source": "github.com",
+      "engagement": 507,
+      "comments": 127,
+      "created": "2026-11-21T18:02:19Z",
+      "link": "https://news.ycombinator.com/item?id=50591853",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50577265",
+      "title": "Language Models Can Rewrite Their Own Weights",
+      "url": "https://arxiv.org/abs/2611.21885",
+      "source": "arxiv.org",
+      "engagement": 488,
+      "comments": 143,
+      "created": "2026-11-20T16:29:06Z",
+      "link": "https://news.ycombinator.com/item?id=50577265",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50594911",
+      "title": "Sandwich Simulator",
+      "url": "https://stulle.app/",
+      "source": "stulle.app",
+      "engagement": 387,
+      "comments": 137,
+      "created": "2026-11-22T00:07:59Z",
+      "link": "https://news.ycombinator.com/item?id=50594911",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50583274",
+      "title": "NINLIVE: The Nine Inch Nails live archive",
+      "url": "https://ninlive.com/",
+      "source": "ninlive.com",
+      "engagement": 378,
+      "comments": 109,
+      "created": "2026-11-20T22:30:47Z",
+      "link": "https://news.ycombinator.com/item?id=50583274",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50581084",
+      "title": "The stochastic parrots have apparently proved the Riemann Hypothesis",
+      "url": "https://scottaaronson.blog/?p=10344",
+      "source": "scottaaronson.blog",
+      "engagement": 351,
+      "comments": 350,
+      "created": "2026-11-20T20:03:07Z",
+      "link": "https://news.ycombinator.com/item?id=50581084",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50583028",
+      "title": "Getting the mind to steer the body to steer you",
+      "url": "https://notnottalmud.substack.com/p/getting-the-mind-to-steer-the-body",
+      "source": "notnottalmud.substack.com",
+      "engagement": 342,
+      "comments": 123,
+      "created": "2026-11-20T22:11:05Z",
+      "link": "https://news.ycombinator.com/item?id=50583028",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50597612",
+      "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
+      "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
+      "source": "betterdatacenterproject.com",
+      "engagement": 329,
+      "comments": 439,
+      "created": "2026-11-22T08:57:34Z",
+      "link": "https://news.ycombinator.com/item?id=50597612",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50576232",
+      "title": "Finite-time blow-up for the Navier–Stokes equations",
+      "url": "https://github.com/tristanbuckmaster/navier-stokes/",
+      "source": "github.com",
+      "engagement": 320,
+      "comments": 108,
+      "created": "2026-11-20T15:34:31Z",
+      "link": "https://news.ycombinator.com/item?id=50576232",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50581438",
+      "title": "US SEC's Nvidia probe is examining potential accounting issues – sources",
+      "url": "https://www.marketscreener.com/news/us-sec-s-nvidia-probe-is-examining-potential-accounting-issues-sources-say-ce785ed3dd8ff627",
+      "source": "marketscreener.com",
+      "engagement": 304,
+      "comments": 169,
+      "created": "2026-11-20T20:22:41Z",
+      "link": "https://news.ycombinator.com/item?id=50581438",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50577901",
+      "title": "Google workers tell their employer not to punish schools that don't want AI",
+      "url": "https://www.motherjones.com/politics/2026/11/google-alphabet-union-school-ai-protest-gemini-workers-petition/",
+      "source": "motherjones.com",
+      "engagement": 282,
+      "comments": 229,
+      "created": "2026-11-20T16:59:27Z",
+      "link": "https://news.ycombinator.com/item?id=50577901",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50581110",
+      "title": "DreamCoder: Coding harness and IDE from the author of Mastering Emacs",
+      "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+      "source": "masteringemacs.org",
+      "engagement": 280,
+      "comments": 122,
+      "created": "2026-11-20T20:03:59Z",
+      "link": "https://news.ycombinator.com/item?id=50581110",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50587208",
+      "title": "GnuPG Security Advisory for GPGME",
+      "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+      "source": "lists.gnupg.org",
+      "engagement": 262,
+      "comments": 113,
+      "created": "2026-11-21T08:32:58Z",
+      "link": "https://news.ycombinator.com/item?id=50587208",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50585593",
+      "title": "Backblaze Notice at Collection and Privacy Policy",
+      "url": "https://www.backblaze.com/company/policy/privacy",
+      "source": "backblaze.com",
+      "engagement": 238,
+      "comments": 88,
+      "created": "2026-11-21T03:23:16Z",
+      "link": "https://news.ycombinator.com/item?id=50585593",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50595554",
+      "title": "Data Processing Incidents on Inference Providers",
+      "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "source": "openrouter.ai",
+      "engagement": 224,
+      "comments": 79,
+      "created": "2026-11-22T02:14:14Z",
+      "link": "https://news.ycombinator.com/item?id=50595554",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50583982",
+      "title": "Re: Riemann",
+      "url": "https://borretti.me/article/re-riemann",
+      "source": "borretti.me",
+      "engagement": 215,
+      "comments": 231,
+      "created": "2026-11-20T23:42:44Z",
+      "link": "https://news.ycombinator.com/item?id=50583982",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50593737",
+      "title": "Advice for the next 100 Rust GUIs",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "source": "linebender.org",
+      "engagement": 215,
+      "comments": 100,
+      "created": "2026-11-21T21:17:53Z",
+      "link": "https://news.ycombinator.com/item?id=50593737",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50585376",
+      "title": "Clojure will affect the way you think about programming (2017)",
+      "url": "https://eli.thegreenplace.net/2017/clojure-the-perfect-language-to-expand-your-brain/",
+      "source": "eli.thegreenplace.net",
+      "engagement": 200,
+      "comments": 92,
+      "created": "2026-11-21T02:40:39Z",
+      "link": "https://news.ycombinator.com/item?id=50585376",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50578794",
+      "title": "Markets plunge: Nasdaq erases 2026 gains, S&P, Dow in corrections",
+      "url": "https://www.nbcnews.com/business/markets/anthropic-shares-markets-selloff-nasdaq-rcna610394",
+      "source": "nbcnews.com",
+      "engagement": 198,
+      "comments": 1,
+      "created": "2026-11-20T17:44:01Z",
+      "link": "https://news.ycombinator.com/item?id=50578794",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50595168",
+      "title": "Leonida – PC Recompilation of the Xbox Version of GTA 6",
+      "url": "https://github.com/ItsNotRexed/Leonida",
+      "source": "github.com",
+      "engagement": 187,
+      "comments": 138,
+      "created": "2026-11-22T00:57:26Z",
+      "link": "https://news.ycombinator.com/item?id=50595168",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50580536",
+      "title": "Winedroid – run Android apps without Android (WASM demo)",
+      "url": "https://winedroid.soham.sh/demo/",
+      "source": "winedroid.soham.sh",
+      "engagement": 183,
+      "comments": 52,
+      "created": "2026-11-20T19:30:16Z",
+      "link": "https://news.ycombinator.com/item?id=50580536",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50587859",
+      "title": "FBI reportedly investigating apparent hack of its criminal database",
+      "url": "https://www.bbc.com/news/articles/cvze7de86pk3o",
+      "source": "bbc.com",
+      "engagement": 180,
+      "comments": 93,
+      "created": "2026-11-21T10:33:57Z",
+      "link": "https://news.ycombinator.com/item?id=50587859",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50588916",
+      "title": "Astra 6.2 and Sol 6.2 flop at Simple Bench",
+      "url": "https://simple-bench.com/",
+      "source": "simple-bench.com",
+      "engagement": 177,
+      "comments": 165,
+      "created": "2026-11-21T13:16:12Z",
+      "link": "https://news.ycombinator.com/item?id=50588916",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50579297",
+      "title": "Vibecoding an inference chip",
+      "url": "https://ankitg.me/blog/vibecoding-inference-chip/",
+      "source": "ankitg.me",
+      "engagement": 175,
+      "comments": 76,
+      "created": "2026-11-20T18:15:16Z",
+      "link": "https://news.ycombinator.com/item?id=50579297",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50577991",
+      "title": "I'm quite pleased by the tech architecture of my art website",
+      "url": "https://klauria.tech/klauria-art/",
+      "source": "klauria.tech",
+      "engagement": 175,
+      "comments": 35,
+      "created": "2026-11-20T17:03:39Z",
+      "link": "https://news.ycombinator.com/item?id=50577991",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50591835",
+      "title": "Jensen Huang's fall is bad news for Silicon Valley's accelerationists",
+      "url": "https://www.economist.com/business/2026/11/19/jensen-huangs-fall-is-bad-news-for-silicon-valleys-accelerationists",
+      "source": "economist.com",
+      "engagement": 171,
+      "comments": 364,
+      "created": "2026-11-21T17:59:59Z",
+      "link": "https://news.ycombinator.com/item?id=50591835",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50583768",
+      "title": "Sir Brian May adds new dimension to Hera asteroid",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/sir-brian-may-adds-new-dimension-to-hera-asteroid",
+      "source": "esa.int",
+      "engagement": 171,
+      "comments": 39,
+      "created": "2026-11-20T23:19:44Z",
+      "link": "https://news.ycombinator.com/item?id=50583768",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50581177",
+      "title": "And yet, it moves",
+      "url": "https://signoregalilei.com/2026/11/20/and-yet-it-moves/",
+      "source": "signoregalilei.com",
+      "engagement": 169,
+      "comments": 120,
+      "created": "2026-11-20T20:07:55Z",
+      "link": "https://news.ycombinator.com/item?id=50581177",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50586292",
+      "title": "ClawDOS – An AI coding agent for DOS",
+      "url": "http://ricapar.net/ClawDOS/",
+      "source": "ricapar.net",
+      "engagement": 167,
+      "comments": 52,
+      "created": "2026-11-21T05:38:01Z",
+      "link": "https://news.ycombinator.com/item?id=50586292",
+      "tags": [
+        "AI/ML",
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50586648",
+      "title": "Surprisingly Adorable Insect Portraits",
+      "url": "https://amateurphotographer.com/latest/these-astonishing-insect-portraits-reveal-a-hidden-world-you-never-knew-existed/",
+      "source": "amateurphotographer.com",
+      "engagement": 167,
+      "comments": 38,
+      "created": "2026-11-21T06:44:14Z",
+      "link": "https://news.ycombinator.com/item?id=50586648",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50590279",
+      "title": "Show HN: Zero C# – C# without a runtime or GC",
+      "url": "https://onurgumus.github.io/zero-csharp/index.html",
+      "source": "onurgumus.github.io",
+      "engagement": 166,
+      "comments": 115,
+      "created": "2026-11-21T15:39:09Z",
+      "link": "https://news.ycombinator.com/item?id=50590279",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50591260",
+      "title": "PostgreSQL Extensions in Go",
+      "url": "https://jespino.github.io/gopgext/",
+      "source": "jespino.github.io",
+      "engagement": 163,
+      "comments": 29,
+      "created": "2026-11-21T17:08:04Z",
+      "link": "https://news.ycombinator.com/item?id=50591260",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50583856",
+      "title": "Serious cyberattack thought backed by wealthy operators",
+      "url": "https://www.ruv.is/english/2026-11-20-serious-cyberattack-thought-backed-by-wealthy-operators-493411",
+      "source": "ruv.is",
+      "engagement": 146,
+      "comments": 84,
+      "created": "2026-11-20T23:29:30Z",
+      "link": "https://news.ycombinator.com/item?id=50583856",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50592097",
+      "title": "Upload2Shell (CVE-2026-125396)",
+      "url": "https://pwn.ai/upload2shell",
+      "source": "pwn.ai",
+      "engagement": 139,
+      "comments": 68,
+      "created": "2026-11-21T18:29:29Z",
+      "link": "https://news.ycombinator.com/item?id=50592097",
+      "tags": [
+        "AI/ML",
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50594132",
+      "title": "PcapAnalyzer – self-hosted pcap analyzer with 27 problem detectors",
+      "url": "https://github.com/sebaandrada-cell/PcapAnalyzer",
+      "source": "github.com",
+      "engagement": 137,
+      "comments": 19,
+      "created": "2026-11-21T22:09:58Z",
+      "link": "https://news.ycombinator.com/item?id=50594132",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50583254",
+      "title": "Nasdaq erases all 2026 gains",
+      "url": "https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html",
+      "source": "cnbc.com",
+      "engagement": 132,
+      "comments": 2,
+      "created": "2026-11-20T22:29:06Z",
+      "link": "https://news.ycombinator.com/item?id=50583254",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50577872",
+      "title": "AI is giving everyone the same advice",
+      "url": "https://a90.com/experiments/same-advice/",
+      "source": "a90.com",
+      "engagement": 124,
+      "comments": 53,
+      "created": "2026-11-20T16:58:05Z",
+      "link": "https://news.ycombinator.com/item?id=50577872",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50581403",
+      "title": "Show HN: OpenComputer – an open source alternative to Devin",
+      "url": "https://github.com/diggerhq/opencomputer",
+      "source": "github.com",
+      "engagement": 121,
+      "comments": 36,
+      "created": "2026-11-20T20:19:56Z",
+      "link": "https://news.ycombinator.com/item?id=50581403",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50590441",
+      "title": "Verification files for the Lean proof of the Riemann Hypothesis",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "source": "math.mit.edu",
+      "engagement": 119,
+      "comments": 44,
+      "created": "2026-11-21T15:54:34Z",
+      "link": "https://news.ycombinator.com/item?id=50590441",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50593481",
+      "title": "Pandex – Official European Law for AI Agents, over MCP",
+      "url": "https://www.pandex.io",
+      "source": "pandex.io",
+      "engagement": 116,
+      "comments": 29,
+      "created": "2026-11-21T20:47:41Z",
+      "link": "https://news.ycombinator.com/item?id=50593481",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50595537",
+      "title": "The Mythology of Conscious AI",
+      "url": "https://www.noemamag.com/the-mythology-of-conscious-ai/",
+      "source": "noemamag.com",
+      "engagement": 102,
+      "comments": 267,
+      "created": "2026-11-22T02:10:02Z",
+      "link": "https://news.ycombinator.com/item?id=50595537",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50596155",
+      "title": "Fast-Anything: Don't rewrite it in Rust. Rewrite the 5% that's slow",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "source": "github.com",
+      "engagement": 95,
+      "comments": 69,
+      "created": "2026-11-22T04:10:09Z",
+      "link": "https://news.ycombinator.com/item?id=50596155",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50588436",
+      "title": "Adult-only households accounted for 55% of toy sales in the first half of 2026",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-18/jellycats-squishmallows-and-lego-sets-for-adults-drive-holiday-traffic",
+      "source": "bloomberg.com",
+      "engagement": 92,
+      "comments": 152,
+      "created": "2026-11-21T12:15:41Z",
+      "link": "https://news.ycombinator.com/item?id=50588436",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50596511",
+      "title": "AI Supply Chain Security: What Canary Tokens Found",
+      "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+      "source": "dragos.com",
+      "engagement": 89,
+      "comments": 21,
+      "created": "2026-11-22T05:11:43Z",
+      "link": "https://news.ycombinator.com/item?id=50596511",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50597743",
+      "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
+      "url": "https://arxiv.org/abs/2606.14068",
+      "source": "arxiv.org",
+      "engagement": 82,
+      "comments": 68,
+      "created": "2026-11-22T09:18:36Z",
+      "link": "https://news.ycombinator.com/item?id=50597743",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50596664",
+      "title": "Show HN: The Riemann Proof Handbook",
+      "url": "https://github.com/tamnd/riemann-handbook",
+      "source": "github.com",
+      "engagement": 77,
+      "comments": 48,
+      "created": "2026-11-22T05:46:30Z",
+      "link": "https://news.ycombinator.com/item?id=50596664",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50582280",
+      "title": "Anthropic's IPO Bust Deepens $4T AI Wipeout on Wall Street",
+      "url": "https://www.wsj.com/finance/stocks/anthropics-ipo-bust-punctuates-4-trillion-ai-wipeout-on-wall-street-f1f1ec90",
+      "source": "wsj.com",
+      "engagement": 66,
+      "comments": 5,
+      "created": "2026-11-20T21:18:46Z",
+      "link": "https://news.ycombinator.com/item?id=50582280",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50583877",
+      "title": "Uncontacted Indigenous people emerge from Amazon forest to ask for food",
+      "url": "https://www.washingtonpost.com/world/2026/11/19/uncontacted-indigenous-people-emerge-amazon-forest-ask-food/",
+      "source": "washingtonpost.com",
+      "engagement": 65,
+      "comments": 24,
+      "created": "2026-11-20T23:31:27Z",
+      "link": "https://news.ycombinator.com/item?id=50583877",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50580385",
+      "title": "GrapheneOS claims Google is now waging war against it, could lock Pixel bootload",
+      "url": "https://www.androidauthority.com/grapheneos-team-google-pressure-3737525/",
+      "source": "androidauthority.com",
+      "engagement": 63,
+      "comments": 26,
+      "created": "2026-11-20T19:21:49Z",
+      "link": "https://news.ycombinator.com/item?id=50580385",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50578233",
+      "title": "Running two PSP emulators on one Switch 2 and sharing one via GameShare",
+      "url": "https://github.com/XITRIX/ppsspp-nx2/blob/master/SWITCH2-GAMESHARE.md",
+      "source": "github.com",
+      "engagement": 60,
+      "comments": 0,
+      "created": "2026-11-20T17:14:03Z",
+      "link": "https://news.ycombinator.com/item?id=50578233",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50583911",
+      "title": "Help github just deleted me",
+      "url": "https://nate.mecca1.net/posts/2026-11-20_help/",
+      "source": "nate.mecca1.net",
+      "engagement": 59,
+      "comments": 53,
+      "created": "2026-11-20T23:35:42Z",
+      "link": "https://news.ycombinator.com/item?id=50583911",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50582794",
+      "title": "Leaky AI supply chain is exposing secret user data at an alarming rate",
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+      "source": "arstechnica.com",
+      "engagement": 59,
+      "comments": 8,
+      "created": "2026-11-20T21:53:39Z",
+      "link": "https://news.ycombinator.com/item?id=50582794",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50583117",
+      "title": "The Hungry Butler Effect: Concealed Commercial Incentives in LLMs",
+      "url": "https://www.researchgate.net/publication/418143113_The_Hungry_Butler_Effect_Concealed_Commercial_Incentives_and_the_Erosion_of_Epistemic_Rigour_in_Large_Language_Models",
+      "source": "researchgate.net",
+      "engagement": 54,
+      "comments": 20,
+      "created": "2026-11-20T22:18:20Z",
+      "link": "https://news.ycombinator.com/item?id=50583117",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50596960",
+      "title": "Notes on the discrete Fourier transform (DFT)",
+      "url": "https://eli.thegreenplace.net/2026/notes-on-the-discrete-fourier-transform-dft/",
+      "source": "eli.thegreenplace.net",
+      "engagement": 54,
+      "comments": 7,
+      "created": "2026-11-22T06:52:25Z",
+      "link": "https://news.ycombinator.com/item?id=50596960",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50578117",
+      "title": "PostgreSQL 19: A hands-on tour with runnable browser examples",
+      "url": "https://certuvia.com/blog/postgres-19",
+      "source": "certuvia.com",
+      "engagement": 49,
+      "comments": 4,
+      "created": "2026-11-20T17:08:56Z",
+      "link": "https://news.ycombinator.com/item?id=50578117",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50591780",
+      "title": "GrapheneOS made a proof of concept RCS messaging app without Google Messages",
+      "url": "https://twitter.com/GrapheneOS/status/2124158267123233056",
+      "source": "twitter.com",
+      "engagement": 47,
+      "comments": 8,
+      "created": "2026-11-21T17:54:38Z",
+      "link": "https://news.ycombinator.com/item?id=50591780",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50594564",
+      "title": "International UN talks on controlling use of autonomous weapons collapse",
+      "url": "https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse",
+      "source": "theguardian.com",
+      "engagement": 46,
+      "comments": 34,
+      "created": "2026-11-21T23:10:21Z",
+      "link": "https://news.ycombinator.com/item?id=50594564",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50582629",
+      "title": "A few hours ago Google DeepMind created a math horizon repo",
+      "url": "https://github.com/google-deepmind/math-horizon",
+      "source": "github.com",
+      "engagement": 46,
+      "comments": 32,
+      "created": "2026-11-20T21:42:21Z",
+      "link": "https://news.ycombinator.com/item?id=50582629",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50597014",
+      "title": "The Engineering Manager's role is under attack (again)",
+      "url": "https://www.manager.dev/newsletter/the-engineering-manager-s-role-is-under-attack-again",
+      "source": "manager.dev",
+      "engagement": 43,
+      "comments": 80,
+      "created": "2026-11-22T07:01:00Z",
+      "link": "https://news.ycombinator.com/item?id=50597014",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50593637",
+      "title": "The Emergence of Inequality in the Czech Corded Ware Culture",
+      "url": "https://www.jna.uni-kiel.de/index.php/jna/article/view/1560/1746",
+      "source": "jna.uni-kiel.de",
+      "engagement": 41,
+      "comments": 20,
+      "created": "2026-11-21T21:06:14Z",
+      "link": "https://news.ycombinator.com/item?id=50593637",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50595812",
+      "title": "Since last year, we asked: \"What if AI solved the Riemann Hypothesis?\"",
+      "url": "https://www.youtube.com/watch?v=zqzk43bSdDI",
+      "source": "youtube.com",
+      "engagement": 41,
+      "comments": 14,
+      "created": "2026-11-22T03:06:35Z",
+      "link": "https://news.ycombinator.com/item?id=50595812",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50583445",
+      "title": "AI may have solved the most important problem in mathematics",
+      "url": "https://www.economist.com/science-and-technology/2026/11/20/ai-may-have-solved-the-most-important-problem-in-mathematics",
+      "source": "economist.com",
+      "engagement": 40,
+      "comments": 7,
+      "created": "2026-11-20T22:46:59Z",
+      "link": "https://news.ycombinator.com/item?id=50583445",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50589184",
+      "title": "Show HN: I made a PS1 style racing game",
+      "url": "https://outpostracer.com",
+      "source": "outpostracer.com",
+      "engagement": 38,
+      "comments": 29,
+      "created": "2026-11-21T13:47:45Z",
+      "link": "https://news.ycombinator.com/item?id=50589184",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50583134",
+      "title": "Merkle Tree Certificates",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/",
+      "source": "datatracker.ietf.org",
+      "engagement": 38,
+      "comments": 13,
+      "created": "2026-11-20T22:19:23Z",
+      "link": "https://news.ycombinator.com/item?id=50583134",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50595816",
+      "title": "Together.ai: Prompt Leakage for Requests",
+      "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+      "source": "together.ai",
+      "engagement": 37,
+      "comments": 8,
+      "created": "2026-11-22T03:07:27Z",
+      "link": "https://news.ycombinator.com/item?id=50595816",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50584429",
+      "title": "I Don't Trust Visual Recordings Anymore. But One Day I Will Again",
+      "url": "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
+      "source": "spectrum.ieee.org",
+      "engagement": 36,
+      "comments": 14,
+      "created": "2026-11-21T00:33:40Z",
+      "link": "https://news.ycombinator.com/item?id=50584429",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50580377",
+      "title": "Judge: DHS's Seizure Of Immigration Lawyer's Phone Likely Violated 1st Amendment",
+      "url": "https://www.techdirt.com/2026/11/20/judge-says-dhss-seizure-of-an-immigration-lawyers-phone-likely-violated-the-first-amendment/",
+      "source": "techdirt.com",
+      "engagement": 36,
+      "comments": 1,
+      "created": "2026-11-20T19:21:24Z",
+      "link": "https://news.ycombinator.com/item?id=50580377",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50577603",
+      "title": "Teenage Engineering EP/BC–1 professional CD player",
+      "url": "https://teenage.engineering/products/bc-1",
+      "source": "teenage.engineering",
+      "engagement": 35,
+      "comments": 14,
+      "created": "2026-11-20T16:44:58Z",
+      "link": "https://news.ycombinator.com/item?id=50577603",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50581242",
+      "title": "Combatting adversarial distillation",
+      "url": "https://openai.com/index/combatting-adversarial-distillation/",
+      "source": "openai.com",
+      "engagement": 34,
+      "comments": 51,
+      "created": "2026-11-20T20:11:14Z",
+      "link": "https://news.ycombinator.com/item?id=50581242",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "hn",
+      "id": "50581165",
+      "title": "Reverse Engineering my cat's litter box",
+      "url": "https://master--ytulsiani.netlify.app/blog/furrytails/",
+      "source": "master--ytulsiani.netlify.app",
+      "engagement": 34,
+      "comments": 13,
+      "created": "2026-11-20T20:07:14Z",
+      "link": "https://news.ycombinator.com/item?id=50581165",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50581060",
+      "title": "Army delays detonating \"catastrophically hazardous\" lead azide amid fear, anger",
+      "url": "https://arstechnica.com/science/2026/11/outrage-questions-swirl-as-army-delays-blowing-up-stockpile-of-toxic-lead-azide/",
+      "source": "arstechnica.com",
+      "engagement": 33,
+      "comments": 12,
+      "created": "2026-11-20T20:01:48Z",
+      "link": "https://news.ycombinator.com/item?id=50581060",
+      "tags": []
+    },
+    {
+      "platform": "hn",
+      "id": "50588647",
+      "title": "Anthropic's IPO bank closed position meant to stabilize stock",
+      "url": "https://www.reuters.com/markets/us/anthropics-ipo-bank-closed-position-meant-stabilize-stock-removing-source-2026-11-20",
+      "source": "reuters.com",
+      "engagement": 33,
+      "comments": 1,
+      "created": "2026-11-21T12:43:24Z",
+      "link": "https://news.ycombinator.com/item?id=50588647",
+      "tags": [
+        "AI/ML"
+      ]
+    }
+  ],
+  "reddit_raw": [
+    {
+      "platform": "reddit",
+      "id": "1y2jw0k",
+      "subreddit": "LocalLLaMA",
+      "title": "Vulkan Boost for Inkling 2 Mini - vulkan : support non-contiguous src in SCALE by Revertron · Pull Request #32735 · ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32735",
+      "source": "github.com",
+      "engagement": 26,
+      "comments": 5,
+      "ratio": 0.9642857142857143,
+      "created": "2026-11-22T07:54:14+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y2jw0k/vulkan_boost_for_inkling_2_mini_vulkan_support/",
+      "flair": "Discussion",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y2775c",
+      "subreddit": "LocalLLaMA",
+      "title": "Inkling-2-Mini quants by shinmegamiboson - 5.4GB and 8.9GB at higher scores than Unsloth",
+      "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
+      "source": "github.com",
+      "engagement": 101,
+      "comments": 17,
+      "ratio": 0.8854961832061069,
+      "created": "2026-11-21T20:51:14+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y2775c/inkling2mini_quants_by_shinmegamiboson_54gb_and/",
+      "flair": "Resources",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1yu0f",
+      "subreddit": "LocalLLaMA",
+      "title": "Inkling 2 Mini seems legit! As reported by others, it does seem to try to output everything at once, limited by users' tokens settings. This makes 1-shotting a bit shaky for I2M. Post-training could fix this.",
+      "url": "https://msnab.pages.dev/compare/#a=thinkingmachines-inkling-2-mini&b=unsloth-qwen3-8-27b-nvfp4",
+      "source": "msnab.pages.dev",
+      "engagement": 49,
+      "comments": 31,
+      "ratio": 0.8656716417910447,
+      "created": "2026-11-21T14:51:47+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1yu0f/inkling_2_mini_seems_legit_as_reported_by_others/",
+      "flair": "Discussion",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1wpv9",
+      "subreddit": "LocalLLaMA",
+      "title": "DaisyRose-27B: a drop-in RL fine-tune of Qwen3.8-27B - I compared it against the base Qwen 3.8-27B model with same settings",
+      "url": "https://llm-bench.io/benchmarks/cmwp2wz9m00db01qbt3ctwtq9",
+      "source": "llm-bench.io",
+      "engagement": 15,
+      "comments": 6,
+      "ratio": 0.8571428571428571,
+      "created": "2026-11-21T13:09:57+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1wpv9/daisyrose27b_a_dropin_rl_finetune_of_qwen3827b_i/",
+      "flair": "Discussion",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1sb4n",
+      "subreddit": "LocalLLaMA",
+      "title": "Airbnb handles 80,000 chats a day with Alibaba’s open-weight Qwen",
+      "url": "https://maccus.fr/en/chinese-ai-models-house-report/",
+      "source": "maccus.fr",
+      "engagement": 309,
+      "comments": 20,
+      "ratio": 0.9352112676056338,
+      "created": "2026-11-21T08:42:45+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1sb4n/airbnb_handles_80000_chats_a_day_with_alibabas/",
+      "flair": "News",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1qhqs",
+      "subreddit": "LocalLLaMA",
+      "title": "Making neurons by hand",
+      "url": "https://vgel.me/notebook/making-neurons-by-hand/",
+      "source": "vgel.me",
+      "engagement": 36,
+      "comments": 3,
+      "ratio": 0.95,
+      "created": "2026-11-21T06:48:52+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1qhqs/making_neurons_by_hand/",
+      "flair": "Resources",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1ig9e",
+      "subreddit": "LocalLLaMA",
+      "title": "Inkling 2 mini uncensored",
+      "url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
+      "source": "huggingface.co",
+      "engagement": 517,
+      "comments": 88,
+      "ratio": 0.9743119266055046,
+      "created": "2026-11-20T23:45:23+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1ig9e/inkling_2_mini_uncensored/",
+      "flair": "New Model",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1g9cr",
+      "subreddit": "LocalLLaMA",
+      "title": "Inkling 2 Llama.cpp support!",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32694",
+      "source": "github.com",
+      "engagement": 197,
+      "comments": 60,
+      "ratio": 0.9624413145539906,
+      "created": "2026-11-20T22:06:47+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1g9cr/inkling_2_llamacpp_support/",
+      "flair": "Resources",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1drpd",
+      "subreddit": "LocalLLaMA",
+      "title": "unsloth/Inkling-2-Mini-GGUF · Hugging Face",
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "source": "huggingface.co",
+      "engagement": 344,
+      "comments": 59,
+      "ratio": 0.9598930481283422,
+      "created": "2026-11-20T20:20:59+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1drpd/unslothinkling2minigguf_hugging_face/",
+      "flair": "New Model",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1diuk",
+      "subreddit": "LocalLLaMA",
+      "title": "thinkingmachines/Inkling-2-Mini (MoE: 26b, a3B)",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "source": "huggingface.co",
+      "engagement": 1637,
+      "comments": 475,
+      "ratio": 0.9857142857142858,
+      "created": "2026-11-20T20:10:53+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1diuk/thinkingmachinesinkling2mini_moe_26b_a3b/",
+      "flair": "New Model",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1cq1z",
+      "subreddit": "LocalLLaMA",
+      "title": "gemma4: Optimized prompt processing for multi-seq queries by Meet91721 · Pull Request #32342 · ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32342",
+      "source": "github.com",
+      "engagement": 60,
+      "comments": 4,
+      "ratio": 0.9411764705882353,
+      "created": "2026-11-20T19:38:24+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y1cq1z/gemma4_optimized_prompt_processing_for_multiseq/",
+      "flair": "News",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y191nw",
+      "subreddit": "LocalLLaMA",
+      "title": "Nvidia's recent QAD 27B model seems legit. I just compared it to both Nvidia's (with Peculiar Ragdoll chat template) and Unsloth's NVFP4.",
+      "url": "https://msnab.pages.dev/compare/#a=nvidia-qwen3-8-27b-nvfp4-qad&b=nvidia-qwen3-8-27b-nvfp4",
+      "source": "msnab.pages.dev",
+      "engagement": 36,
+      "comments": 9,
+      "ratio": 0.9285714285714286,
+      "created": "2026-11-20T17:14:42+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y191nw/nvidias_recent_qad_27b_model_seems_legit_i_just/",
+      "flair": "Discussion",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y18qbs",
+      "subreddit": "LocalLLaMA",
+      "title": "Unsloth is preparing to release 4 new models",
+      "url": "https://huggingface.co/collections/unsloth/unsloth-dynamic-3-quants",
+      "source": "huggingface.co",
+      "engagement": 130,
+      "comments": 63,
+      "ratio": 0.9012345679012346,
+      "created": "2026-11-20T17:02:27+00:00",
+      "link": "https://reddit.com/r/LocalLLaMA/comments/1y18qbs/unsloth_is_preparing_to_release_4_new_models/",
+      "flair": "News",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y18bbc",
+      "subreddit": "MachineLearning",
+      "title": "Levent Alpöge claims to have found a proof of the Riemann Hypothesis [N]",
+      "url": "https://alpo.ge/remark.pdf",
+      "source": "alpo.ge",
+      "engagement": 18,
+      "comments": 2,
+      "ratio": 0.875,
+      "created": "2026-11-20T16:47:05+00:00",
+      "link": "https://reddit.com/r/MachineLearning/comments/1y18bbc/levent_alpöge_claims_to_have_found_a_proof_of_the/",
+      "flair": "News",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y2ewx8",
+      "subreddit": "programming",
+      "title": "ocLTL: LTL Realizability and Synthesis Modulo ω-Categorical Structures",
+      "url": "https://arxiv.org/abs/2605.12539",
+      "source": "arxiv.org",
+      "engagement": 15,
+      "comments": 2,
+      "ratio": 0.7142857142857143,
+      "created": "2026-11-22T03:07:42+00:00",
+      "link": "https://reddit.com/r/programming/comments/1y2ewx8/ocltl_ltl_realizability_and_synthesis_modulo/",
+      "flair": null,
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y246bs",
+      "subreddit": "programming",
+      "title": "How to make shell scripts invisible to kernel monitoring (HackTricks - Static embedded-shell execution)",
+      "url": "https://hacktricks.wiki/en/generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.html#static-embedded-shell-execution",
+      "source": "hacktricks.wiki",
+      "engagement": 20,
+      "comments": 13,
+      "ratio": 0.6666666666666666,
+      "created": "2026-11-21T18:40:24+00:00",
+      "link": "https://reddit.com/r/programming/comments/1y246bs/how_to_make_shell_scripts_invisible_to_kernel/",
+      "flair": null,
+      "tags": [
+        "SWE",
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1ygym",
+      "subreddit": "programming",
+      "title": "Inventing Your Own Math As A Computer Programmer",
+      "url": "https://leetarxiv.substack.com/p/inventing-your-own-math-as-a-computer-programmer?r=2at73k&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+      "source": "leetarxiv.substack.com",
+      "engagement": 17,
+      "comments": 25,
+      "ratio": 0.5765765765765766,
+      "created": "2026-11-21T14:34:56+00:00",
+      "link": "https://reddit.com/r/programming/comments/1y1ygym/inventing_your_own_math_as_a_computer_programmer/",
+      "flair": null,
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1i1ji",
+      "subreddit": "programming",
+      "title": "Build only what changed in your .NET monorepo with dotnet-affected",
+      "url": "https://stenbrinke.nl/blog/build-only-what-changed-in-your-dotnet-monorepo/",
+      "source": "stenbrinke.nl",
+      "engagement": 74,
+      "comments": 33,
+      "ratio": 0.8135593220338984,
+      "created": "2026-11-20T23:26:00+00:00",
+      "link": "https://reddit.com/r/programming/comments/1y1i1ji/build_only_what_changed_in_your_net_monorepo_with/",
+      "flair": null,
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1e6ud",
+      "subreddit": "programming",
+      "title": "Real-time Messaging | Engineering at Slack",
+      "url": "https://slack.engineering/real-time-messaging/",
+      "source": "slack.engineering",
+      "engagement": 80,
+      "comments": 24,
+      "ratio": 0.7197802197802198,
+      "created": "2026-11-20T20:38:04+00:00",
+      "link": "https://reddit.com/r/programming/comments/1y1e6ud/realtime_messaging_engineering_at_slack/",
+      "flair": null,
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y2gc6p",
+      "subreddit": "webdev",
+      "title": "Bypassing iOS Safari’s 60 FPS Limit to Build Web Applications That Feel Native",
+      "url": "https://rida.dev/blog/bypassing-ios-safari-60-fps-limit",
+      "source": "rida.dev",
+      "engagement": 88,
+      "comments": 16,
+      "ratio": 0.9680851063829787,
+      "created": "2026-11-22T04:25:18+00:00",
+      "link": "https://reddit.com/r/webdev/comments/1y2gc6p/bypassing_ios_safaris_60_fps_limit_to_build_web/",
+      "flair": "Showoff Saturday",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1sktb",
+      "subreddit": "webdev",
+      "title": "Is the internet falling apart, or do we just notice it more?",
+      "url": "https://www.adriankrebs.ch/blog/how-bad-is-it/",
+      "source": "adriankrebs.ch",
+      "engagement": 47,
+      "comments": 25,
+      "ratio": 0.8983050847457628,
+      "created": "2026-11-21T09:00:33+00:00",
+      "link": "https://reddit.com/r/webdev/comments/1y1sktb/is_the_internet_falling_apart_or_do_we_just/",
+      "flair": "Discussion",
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y2ifey",
+      "subreddit": "rust",
+      "title": "Advice for the next 100 Rust GUIs",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "source": "linebender.org",
+      "engagement": 99,
+      "comments": 11,
+      "ratio": 0.9805825242718447,
+      "created": "2026-11-22T06:24:06+00:00",
+      "link": "https://reddit.com/r/rust/comments/1y2ifey/advice_for_the_next_100_rust_guis/",
+      "flair": null,
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "reddit",
+      "id": "1y218yi",
+      "subreddit": "rust",
+      "title": "Compile time improvements for derive(Debug)",
+      "url": "https://yoyo-code.com/derive-debug-compile-time-improvements/",
+      "source": "yoyo-code.com",
+      "engagement": 103,
+      "comments": 10,
+      "ratio": 0.9813084112149533,
+      "created": "2026-11-21T16:37:00+00:00",
+      "link": "https://reddit.com/r/rust/comments/1y218yi/compile_time_improvements_for_derivedebug/",
+      "flair": null,
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y1kxq7",
+      "subreddit": "rust",
+      "title": "15 million web servers on one VM - smoltcp, DPDK, AF_XDP",
+      "url": "https://kapteko.com/15-million-webservers/",
+      "source": "kapteko.com",
+      "engagement": 59,
+      "comments": 8,
+      "ratio": 0.8734177215189873,
+      "created": "2026-11-21T01:45:38+00:00",
+      "link": "https://reddit.com/r/rust/comments/1y1kxq7/15_million_web_servers_on_one_vm_smoltcp_dpdk_af/",
+      "flair": null,
+      "tags": []
+    },
+    {
+      "platform": "reddit",
+      "id": "1y22199",
+      "subreddit": "golang",
+      "title": "Linux kernel modules in Go",
+      "url": "https://jespino.github.io/gokm/",
+      "source": "jespino.github.io",
+      "engagement": 137,
+      "comments": 8,
+      "ratio": 0.9790209790209791,
+      "created": "2026-11-21T17:10:02+00:00",
+      "link": "https://reddit.com/r/golang/comments/1y22199/linux_kernel_modules_in_go/",
+      "flair": null,
+      "tags": [
+        "SWE"
+      ]
+    }
+  ],
+  "lobsters_raw": [
+    {
+      "platform": "lobsters",
+      "id": "32rhzb",
+      "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+      "source": "arstechnica.com",
+      "engagement": 57,
+      "comments": 10,
+      "created": "2026-11-21T20:03:46.531-06:00",
+      "link": "https://lobste.rs/s/32rhzb",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "qzerls",
+      "title": "My Monitor Was Cutting My Download Speed by 75%",
+      "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+      "source": "blog.tymscar.com",
+      "engagement": 106,
+      "comments": 7,
+      "created": "2026-11-21T09:03:28.370-06:00",
+      "link": "https://lobste.rs/s/qzerls",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "6jloca",
+      "title": "NixOS bring-up on an Alibaba RISC-V board",
+      "url": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+      "source": "feyor.sh",
+      "engagement": 22,
+      "comments": 3,
+      "created": "2026-11-21T18:30:07.226-06:00",
+      "link": "https://lobste.rs/s/6jloca",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "inhlo2",
+      "title": "Advice for the next 100 Rust GUIs",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "source": "linebender.org",
+      "engagement": 24,
+      "comments": 6,
+      "created": "2026-11-21T17:10:07.020-06:00",
+      "link": "https://lobste.rs/s/inhlo2",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "qxzs4y",
+      "title": "TODOs JJ Style",
+      "url": "https://bwc9876.dev/blog/jj_todo/",
+      "source": "bwc9876.dev",
+      "engagement": 57,
+      "comments": 9,
+      "created": "2026-11-21T09:17:18.956-06:00",
+      "link": "https://lobste.rs/s/qxzs4y",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "et5q0q",
+      "title": "port scanning for mojang",
+      "url": "https://sipacid.com/blog/port-scanning-for-mojang/",
+      "source": "sipacid.com",
+      "engagement": 40,
+      "comments": 5,
+      "created": "2026-11-21T17:40:51.912-06:00",
+      "link": "https://lobste.rs/s/et5q0q",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "pvylnk",
+      "title": "How I Got Postgres into a Single Binary",
+      "url": "https://progrium.xyz/articles/2026/single-binary-postgres",
+      "source": "progrium.xyz",
+      "engagement": 19,
+      "comments": 3,
+      "created": "2026-11-21T13:32:22.642-06:00",
+      "link": "https://lobste.rs/s/pvylnk",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "nbtm5j",
+      "title": "Fixing Google’s Feedburner problem, and caching that half works",
+      "url": "https://joshua.hu/fixing-google-feedburner-cache-problem-atom-rss",
+      "source": "joshua.hu",
+      "engagement": 3,
+      "comments": 0,
+      "created": "2026-11-22T06:30:56.181-06:00",
+      "link": "https://lobste.rs/s/nbtm5j",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "yhl0jk",
+      "title": "What If Netscape Did SSL the HTTP Way?",
+      "url": "https://owl.billpg.com/what-if-netscape-did-ssl-the-http-way/",
+      "source": "owl.billpg.com",
+      "engagement": 2,
+      "comments": 0,
+      "created": "2026-11-22T08:48:20.739-06:00",
+      "link": "https://lobste.rs/s/yhl0jk",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "fjueso",
+      "title": "C++26 is done (again)! — Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)",
+      "url": "https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/",
+      "source": "herbsutter.com",
+      "engagement": 18,
+      "comments": 25,
+      "created": "2026-11-21T07:57:53.737-06:00",
+      "link": "https://lobste.rs/s/fjueso",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "becitz",
+      "title": "Microsoft 365 Outage - Post Incident Report",
+      "url": "https://tianyin.github.io/misc/pir_microsoft_365_11-12-2026.pdf",
+      "source": "tianyin.github.io",
+      "engagement": 19,
+      "comments": 7,
+      "created": "2026-11-21T06:22:47.193-06:00",
+      "link": "https://lobste.rs/s/becitz",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "hcofqi",
+      "title": "Probabilistic data structures in Go, part 2",
+      "url": "https://antonz.org/probabilistic-data-structures-2/",
+      "source": "antonz.org",
+      "engagement": 26,
+      "comments": 1,
+      "created": "2026-11-21T07:18:02.362-06:00",
+      "link": "https://lobste.rs/s/hcofqi",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "n5i1ds",
+      "title": "GhostScript CVE 2026-125396: \"Upload2Shell\"",
+      "url": "https://pwn.ai/upload2shell/research.html",
+      "source": "pwn.ai",
+      "engagement": 4,
+      "comments": 4,
+      "created": "2026-11-21T18:52:23.423-06:00",
+      "link": "https://lobste.rs/s/n5i1ds",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "cmifpg",
+      "title": "Levent Alpöge Claims Proof of Riemann Hypothesis",
+      "url": "https://alpo.ge/remark.pdf",
+      "source": "alpo.ge",
+      "engagement": 106,
+      "comments": 63,
+      "created": "2026-11-20T08:46:49.946-06:00",
+      "link": "https://lobste.rs/s/cmifpg",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "p5zsx4",
+      "title": "Changes on freedesktop.org",
+      "url": "https://blog.tenstral.net/2026/11/new-fdo-website.html",
+      "source": "blog.tenstral.net",
+      "engagement": 10,
+      "comments": 4,
+      "created": "2026-11-21T05:41:23.942-06:00",
+      "link": "https://lobste.rs/s/p5zsx4",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "1n8fzn",
+      "title": "Slopstrap: Make your site look hastily vibecoded",
+      "url": "https://slopstrap.mikelacher.com/l",
+      "source": "slopstrap.mikelacher.com",
+      "engagement": 89,
+      "comments": 16,
+      "created": "2026-11-20T18:46:40.624-06:00",
+      "link": "https://lobste.rs/s/1n8fzn",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "kkglbw",
+      "title": "Vim Classic 8.3.1 released",
+      "url": "https://vim-classic.org/news/vim-8.3.1-released.html",
+      "source": "vim-classic.org",
+      "engagement": 77,
+      "comments": 30,
+      "created": "2026-11-20T04:02:03.889-06:00",
+      "link": "https://lobste.rs/s/kkglbw",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "tj1j4b",
+      "title": "Announcing jj-musubi: live sync for Jujutsu",
+      "url": "https://www.serpentine.com/posts/2026/announcing-jj-musubi/",
+      "source": "serpentine.com",
+      "engagement": 72,
+      "comments": 33,
+      "created": "2026-11-20T03:39:11.806-06:00",
+      "link": "https://lobste.rs/s/tj1j4b",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "emymet",
+      "title": "How 2 Security Research (MLG)",
+      "url": "https://www.youtube.com/watch?v=dXQ_9WN6KLQ",
+      "source": "youtube.com",
+      "engagement": 8,
+      "comments": 3,
+      "created": "2026-11-21T10:57:15.685-06:00",
+      "link": "https://lobste.rs/s/emymet",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "o5coeq",
+      "title": "Internet Archive Staffers Are Unionizing",
+      "url": "https://cwa-union.org/news/releases/internet-archive-workers-launch-union-campaign-communications-workers-america",
+      "source": "cwa-union.org",
+      "engagement": 90,
+      "comments": 7,
+      "created": "2026-11-20T12:39:29.070-06:00",
+      "link": "https://lobste.rs/s/o5coeq",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "vo5jve",
+      "title": "Removing binder.c",
+      "url": "https://lwn.net/Articles/1102982/",
+      "source": "lwn.net",
+      "engagement": 69,
+      "comments": 11,
+      "created": "2026-11-20T04:33:36.402-06:00",
+      "link": "https://lobste.rs/s/vo5jve",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "18c0lq",
+      "title": "Alice v0.6.0",
+      "url": "https://www.alicecaml.org/blog/alice-v0-6-0/",
+      "source": "alicecaml.org",
+      "engagement": 27,
+      "comments": 4,
+      "created": "2026-11-20T10:44:09.585-06:00",
+      "link": "https://lobste.rs/s/18c0lq",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "ocdhli",
+      "title": "DreamCoder: coding harness and IDE from the author of Mastering Emacs",
+      "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+      "source": "masteringemacs.org",
+      "engagement": 34,
+      "comments": 5,
+      "created": "2026-11-20T05:14:06.928-06:00",
+      "link": "https://lobste.rs/s/ocdhli",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "hcahbx",
+      "title": "Visited links are purple",
+      "url": "https://dbushell.com/2026/11/16/visited-links/",
+      "source": "dbushell.com",
+      "engagement": 41,
+      "comments": 10,
+      "created": "2026-11-20T03:58:05.152-06:00",
+      "link": "https://lobste.rs/s/hcahbx",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "vxokkj",
+      "title": "GnuPG Security Advisory for GPGME (T8557,CVE-2026-129975)",
+      "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+      "source": "lists.gnupg.org",
+      "engagement": 4,
+      "comments": 0,
+      "created": "2026-11-21T04:09:19.732-06:00",
+      "link": "https://lobste.rs/s/vxokkj",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "32rhzb",
+      "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+      "source": "arstechnica.com",
+      "engagement": 57,
+      "comments": 10,
+      "created": "2026-11-21T20:03:46.531-06:00",
+      "link": "https://lobste.rs/s/32rhzb",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "qzerls",
+      "title": "My Monitor Was Cutting My Download Speed by 75%",
+      "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+      "source": "blog.tymscar.com",
+      "engagement": 106,
+      "comments": 7,
+      "created": "2026-11-21T09:03:28.370-06:00",
+      "link": "https://lobste.rs/s/qzerls",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "6jloca",
+      "title": "NixOS bring-up on an Alibaba RISC-V board",
+      "url": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+      "source": "feyor.sh",
+      "engagement": 22,
+      "comments": 3,
+      "created": "2026-11-21T18:30:07.226-06:00",
+      "link": "https://lobste.rs/s/6jloca",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "inhlo2",
+      "title": "Advice for the next 100 Rust GUIs",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "source": "linebender.org",
+      "engagement": 24,
+      "comments": 6,
+      "created": "2026-11-21T17:10:07.020-06:00",
+      "link": "https://lobste.rs/s/inhlo2",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "qxzs4y",
+      "title": "TODOs JJ Style",
+      "url": "https://bwc9876.dev/blog/jj_todo/",
+      "source": "bwc9876.dev",
+      "engagement": 57,
+      "comments": 9,
+      "created": "2026-11-21T09:17:18.956-06:00",
+      "link": "https://lobste.rs/s/qxzs4y",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "et5q0q",
+      "title": "port scanning for mojang",
+      "url": "https://sipacid.com/blog/port-scanning-for-mojang/",
+      "source": "sipacid.com",
+      "engagement": 40,
+      "comments": 5,
+      "created": "2026-11-21T17:40:51.912-06:00",
+      "link": "https://lobste.rs/s/et5q0q",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "pvylnk",
+      "title": "How I Got Postgres into a Single Binary",
+      "url": "https://progrium.xyz/articles/2026/single-binary-postgres",
+      "source": "progrium.xyz",
+      "engagement": 19,
+      "comments": 3,
+      "created": "2026-11-21T13:32:22.642-06:00",
+      "link": "https://lobste.rs/s/pvylnk",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "nbtm5j",
+      "title": "Fixing Google’s Feedburner problem, and caching that half works",
+      "url": "https://joshua.hu/fixing-google-feedburner-cache-problem-atom-rss",
+      "source": "joshua.hu",
+      "engagement": 3,
+      "comments": 0,
+      "created": "2026-11-22T06:30:56.181-06:00",
+      "link": "https://lobste.rs/s/nbtm5j",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "yhl0jk",
+      "title": "What If Netscape Did SSL the HTTP Way?",
+      "url": "https://owl.billpg.com/what-if-netscape-did-ssl-the-http-way/",
+      "source": "owl.billpg.com",
+      "engagement": 2,
+      "comments": 0,
+      "created": "2026-11-22T08:48:20.739-06:00",
+      "link": "https://lobste.rs/s/yhl0jk",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "fjueso",
+      "title": "C++26 is done (again)! — Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)",
+      "url": "https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/",
+      "source": "herbsutter.com",
+      "engagement": 18,
+      "comments": 25,
+      "created": "2026-11-21T07:57:53.737-06:00",
+      "link": "https://lobste.rs/s/fjueso",
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "becitz",
+      "title": "Microsoft 365 Outage - Post Incident Report",
+      "url": "https://tianyin.github.io/misc/pir_microsoft_365_11-12-2026.pdf",
+      "source": "tianyin.github.io",
+      "engagement": 19,
+      "comments": 7,
+      "created": "2026-11-21T06:22:47.193-06:00",
+      "link": "https://lobste.rs/s/becitz",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "hcofqi",
+      "title": "Probabilistic data structures in Go, part 2",
+      "url": "https://antonz.org/probabilistic-data-structures-2/",
+      "source": "antonz.org",
+      "engagement": 26,
+      "comments": 1,
+      "created": "2026-11-21T07:18:02.362-06:00",
+      "link": "https://lobste.rs/s/hcofqi",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "n5i1ds",
+      "title": "GhostScript CVE 2026-125396: \"Upload2Shell\"",
+      "url": "https://pwn.ai/upload2shell/research.html",
+      "source": "pwn.ai",
+      "engagement": 4,
+      "comments": 4,
+      "created": "2026-11-21T18:52:23.423-06:00",
+      "link": "https://lobste.rs/s/n5i1ds",
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "cmifpg",
+      "title": "Levent Alpöge Claims Proof of Riemann Hypothesis",
+      "url": "https://alpo.ge/remark.pdf",
+      "source": "alpo.ge",
+      "engagement": 106,
+      "comments": 63,
+      "created": "2026-11-20T08:46:49.946-06:00",
+      "link": "https://lobste.rs/s/cmifpg",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "p5zsx4",
+      "title": "Changes on freedesktop.org",
+      "url": "https://blog.tenstral.net/2026/11/new-fdo-website.html",
+      "source": "blog.tenstral.net",
+      "engagement": 10,
+      "comments": 4,
+      "created": "2026-11-21T05:41:23.942-06:00",
+      "link": "https://lobste.rs/s/p5zsx4",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "1n8fzn",
+      "title": "Slopstrap: Make your site look hastily vibecoded",
+      "url": "https://slopstrap.mikelacher.com/l",
+      "source": "slopstrap.mikelacher.com",
+      "engagement": 89,
+      "comments": 16,
+      "created": "2026-11-20T18:46:40.624-06:00",
+      "link": "https://lobste.rs/s/1n8fzn",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "kkglbw",
+      "title": "Vim Classic 8.3.1 released",
+      "url": "https://vim-classic.org/news/vim-8.3.1-released.html",
+      "source": "vim-classic.org",
+      "engagement": 77,
+      "comments": 30,
+      "created": "2026-11-20T04:02:03.889-06:00",
+      "link": "https://lobste.rs/s/kkglbw",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "tj1j4b",
+      "title": "Announcing jj-musubi: live sync for Jujutsu",
+      "url": "https://www.serpentine.com/posts/2026/announcing-jj-musubi/",
+      "source": "serpentine.com",
+      "engagement": 72,
+      "comments": 33,
+      "created": "2026-11-20T03:39:11.806-06:00",
+      "link": "https://lobste.rs/s/tj1j4b",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "emymet",
+      "title": "How 2 Security Research (MLG)",
+      "url": "https://www.youtube.com/watch?v=dXQ_9WN6KLQ",
+      "source": "youtube.com",
+      "engagement": 8,
+      "comments": 3,
+      "created": "2026-11-21T10:57:15.685-06:00",
+      "link": "https://lobste.rs/s/emymet",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "o5coeq",
+      "title": "Internet Archive Staffers Are Unionizing",
+      "url": "https://cwa-union.org/news/releases/internet-archive-workers-launch-union-campaign-communications-workers-america",
+      "source": "cwa-union.org",
+      "engagement": 90,
+      "comments": 7,
+      "created": "2026-11-20T12:39:29.070-06:00",
+      "link": "https://lobste.rs/s/o5coeq",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "vo5jve",
+      "title": "Removing binder.c",
+      "url": "https://lwn.net/Articles/1102982/",
+      "source": "lwn.net",
+      "engagement": 69,
+      "comments": 11,
+      "created": "2026-11-20T04:33:36.402-06:00",
+      "link": "https://lobste.rs/s/vo5jve",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "18c0lq",
+      "title": "Alice v0.6.0",
+      "url": "https://www.alicecaml.org/blog/alice-v0-6-0/",
+      "source": "alicecaml.org",
+      "engagement": 27,
+      "comments": 4,
+      "created": "2026-11-20T10:44:09.585-06:00",
+      "link": "https://lobste.rs/s/18c0lq",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "ocdhli",
+      "title": "DreamCoder: coding harness and IDE from the author of Mastering Emacs",
+      "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+      "source": "masteringemacs.org",
+      "engagement": 34,
+      "comments": 5,
+      "created": "2026-11-20T05:14:06.928-06:00",
+      "link": "https://lobste.rs/s/ocdhli",
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "platform": "lobsters",
+      "id": "hcahbx",
+      "title": "Visited links are purple",
+      "url": "https://dbushell.com/2026/11/16/visited-links/",
+      "source": "dbushell.com",
+      "engagement": 41,
+      "comments": 10,
+      "created": "2026-11-20T03:58:05.152-06:00",
+      "link": "https://lobste.rs/s/hcahbx",
+      "tags": []
+    },
+    {
+      "platform": "lobsters",
+      "id": "vxokkj",
+      "title": "GnuPG Security Advisory for GPGME (T8557,CVE-2026-129975)",
+      "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+      "source": "lists.gnupg.org",
+      "engagement": 4,
+      "comments": 0,
+      "created": "2026-11-21T04:09:19.732-06:00",
+      "link": "https://lobste.rs/s/vxokkj",
+      "tags": [
+        "SWE"
+      ]
+    }
+  ],
+  "ranked": [
+    {
+      "title": "Hurried Announcement: Alessandro Masullo GRH",
+      "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
+      "source": "math216.wordpress.com",
+      "platforms": {
+        "hn": 2439
+      },
+      "peak": 2439,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50579568",
+          "title": "Hurried Announcement: Alessandro Masullo GRH",
+          "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
+          "source": "math216.wordpress.com",
+          "engagement": 2439,
+          "comments": 1189,
+          "created": "2026-11-20T18:33:14Z",
+          "link": "https://news.ycombinator.com/item?id=50579568",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "thinkingmachines/Inkling-2-Mini (MoE: 26b, a3B)",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "source": "huggingface.co",
+      "platforms": {
+        "reddit": 1637
+      },
+      "peak": 1637,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1diuk",
+          "subreddit": "LocalLLaMA",
+          "title": "thinkingmachines/Inkling-2-Mini (MoE: 26b, a3B)",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "source": "huggingface.co",
+          "engagement": 1637,
+          "comments": 475,
+          "ratio": 0.9857142857142858,
+          "created": "2026-11-20T20:10:53+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1diuk/thinkingmachinesinkling2mini_moe_26b_a3b/",
+          "flair": "New Model",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Inkling 2 Mini",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "source": "thinkingmachines.ai",
+      "platforms": {
+        "hn": 1433
+      },
+      "peak": 1433,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581260",
+          "title": "Inkling 2 Mini",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "source": "thinkingmachines.ai",
+          "engagement": 1433,
+          "comments": 290,
+          "created": "2026-11-20T20:12:19Z",
+          "link": "https://news.ycombinator.com/item?id=50581260",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Pill to treat pancreatic cancer hailed as 'biggest breakthrough in decades'",
+      "url": "https://www.theguardian.com/society/2026/nov/20/pill-pancreatic-cancer-breakthrough-daraxonrasib",
+      "source": "theguardian.com",
+      "platforms": {
+        "hn": 1173
+      },
+      "peak": 1173,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50582069",
+          "title": "Pill to treat pancreatic cancer hailed as 'biggest breakthrough in decades'",
+          "url": "https://www.theguardian.com/society/2026/nov/20/pill-pancreatic-cancer-breakthrough-daraxonrasib",
+          "source": "theguardian.com",
+          "engagement": 1173,
+          "comments": 248,
+          "created": "2026-11-20T21:03:12Z",
+          "link": "https://news.ycombinator.com/item?id=50582069",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Lean verification of the Riemann Hypothesis",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "source": "leanprover-community.github.io",
+      "platforms": {
+        "hn": 1124
+      },
+      "peak": 1124,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50589618",
+          "title": "Lean verification of the Riemann Hypothesis",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+          "source": "leanprover-community.github.io",
+          "engagement": 1124,
+          "comments": 936,
+          "created": "2026-11-21T14:36:45Z",
+          "link": "https://news.ycombinator.com/item?id=50589618",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "I'll never buy Framework hardware again",
+      "url": "https://poolp.org/posts/2026-11-20/ill-never-buy-framework-hardware-again/",
+      "source": "poolp.org",
+      "platforms": {
+        "hn": 829
+      },
+      "peak": 829,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50576855",
+          "title": "I'll never buy Framework hardware again",
+          "url": "https://poolp.org/posts/2026-11-20/ill-never-buy-framework-hardware-again/",
+          "source": "poolp.org",
+          "engagement": 829,
+          "comments": 624,
+          "created": "2026-11-20T16:06:30Z",
+          "link": "https://news.ycombinator.com/item?id=50576855",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Toyota, Nissan, and Honda to standardize parts to lower costs",
+      "url": "https://www.caranddriver.com/news/a74490092/toyota-nissan-honda-standardize-parts-lower-costs/",
+      "source": "caranddriver.com",
+      "platforms": {
+        "hn": 799
+      },
+      "peak": 799,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50596133",
+          "title": "Toyota, Nissan, and Honda to standardize parts to lower costs",
+          "url": "https://www.caranddriver.com/news/a74490092/toyota-nissan-honda-standardize-parts-lower-costs/",
+          "source": "caranddriver.com",
+          "engagement": 799,
+          "comments": 474,
+          "created": "2026-11-22T04:04:56Z",
+          "link": "https://news.ycombinator.com/item?id=50596133",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Slopstrap – Make your site look hastily vibecoded",
+      "url": "https://slopstrap.mikelacher.com/",
+      "source": "slopstrap.mikelacher.com",
+      "platforms": {
+        "hn": 737,
+        "lobsters": 89
+      },
+      "peak": 737,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50576012",
+          "title": "Slopstrap – Make your site look hastily vibecoded",
+          "url": "https://slopstrap.mikelacher.com/",
+          "source": "slopstrap.mikelacher.com",
+          "engagement": 737,
+          "comments": 136,
+          "created": "2026-11-20T15:24:11Z",
+          "link": "https://news.ycombinator.com/item?id=50576012",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "1n8fzn",
+          "title": "Slopstrap: Make your site look hastily vibecoded",
+          "url": "https://slopstrap.mikelacher.com/l",
+          "source": "slopstrap.mikelacher.com",
+          "engagement": 89,
+          "comments": 16,
+          "created": "2026-11-20T18:46:40.624-06:00",
+          "link": "https://lobste.rs/s/1n8fzn",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "1n8fzn",
+          "title": "Slopstrap: Make your site look hastily vibecoded",
+          "url": "https://slopstrap.mikelacher.com/l",
+          "source": "slopstrap.mikelacher.com",
+          "engagement": 89,
+          "comments": 16,
+          "created": "2026-11-20T18:46:40.624-06:00",
+          "link": "https://lobste.rs/s/1n8fzn",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Detonating a pile of lead azide",
+      "url": "https://www.science.org/content/blog-post/detonating-huge-pile-lead-azide-really",
+      "source": "science.org",
+      "platforms": {
+        "hn": 653
+      },
+      "peak": 653,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50588982",
+          "title": "Detonating a pile of lead azide",
+          "url": "https://www.science.org/content/blog-post/detonating-huge-pile-lead-azide-really",
+          "source": "science.org",
+          "engagement": 653,
+          "comments": 405,
+          "created": "2026-11-21T13:23:14Z",
+          "link": "https://news.ycombinator.com/item?id=50588982",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "My monitor was cutting my download speed by 75%",
+      "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+      "source": "blog.tymscar.com",
+      "platforms": {
+        "hn": 633,
+        "lobsters": 106
+      },
+      "peak": 633,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50587875",
+          "title": "My monitor was cutting my download speed by 75%",
+          "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+          "source": "blog.tymscar.com",
+          "engagement": 633,
+          "comments": 294,
+          "created": "2026-11-21T10:36:32Z",
+          "link": "https://news.ycombinator.com/item?id=50587875",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "qzerls",
+          "title": "My Monitor Was Cutting My Download Speed by 75%",
+          "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+          "source": "blog.tymscar.com",
+          "engagement": 106,
+          "comments": 7,
+          "created": "2026-11-21T09:03:28.370-06:00",
+          "link": "https://lobste.rs/s/qzerls",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "qzerls",
+          "title": "My Monitor Was Cutting My Download Speed by 75%",
+          "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+          "source": "blog.tymscar.com",
+          "engagement": 106,
+          "comments": 7,
+          "created": "2026-11-21T09:03:28.370-06:00",
+          "link": "https://lobste.rs/s/qzerls",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "We promoted developers into architects without informing them",
+      "url": "https://manidoraisamy.com/developer-to-architect.html",
+      "source": "manidoraisamy.com",
+      "platforms": {
+        "hn": 604
+      },
+      "peak": 604,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50579331",
+          "title": "We promoted developers into architects without informing them",
+          "url": "https://manidoraisamy.com/developer-to-architect.html",
+          "source": "manidoraisamy.com",
+          "engagement": 604,
+          "comments": 326,
+          "created": "2026-11-20T18:17:51Z",
+          "link": "https://news.ycombinator.com/item?id=50579331",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Why there are still no non-WebKit browsers on iOS",
+      "url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+      "source": "blog.mozilla.org",
+      "platforms": {
+        "hn": 569
+      },
+      "peak": 569,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50575644",
+          "title": "Why there are still no non-WebKit browsers on iOS",
+          "url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+          "source": "blog.mozilla.org",
+          "engagement": 569,
+          "comments": 301,
+          "created": "2026-11-20T15:03:31Z",
+          "link": "https://news.ycombinator.com/item?id=50575644",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Unforced Navier-Stokes Singularity and the Generalized Riemann Hypothesis",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "source": "terrytao.wordpress.com",
+      "platforms": {
+        "hn": 546
+      },
+      "peak": 546,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50578358",
+          "title": "Unforced Navier-Stokes Singularity and the Generalized Riemann Hypothesis",
+          "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+          "source": "terrytao.wordpress.com",
+          "engagement": 546,
+          "comments": 243,
+          "created": "2026-11-20T17:21:36Z",
+          "link": "https://news.ycombinator.com/item?id=50578358",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Inkling 2 mini uncensored",
+      "url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
+      "source": "huggingface.co",
+      "platforms": {
+        "reddit": 517
+      },
+      "peak": 517,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1ig9e",
+          "subreddit": "LocalLLaMA",
+          "title": "Inkling 2 mini uncensored",
+          "url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
+          "source": "huggingface.co",
+          "engagement": 517,
+          "comments": 88,
+          "ratio": 0.9743119266055046,
+          "created": "2026-11-20T23:45:23+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1ig9e/inkling_2_mini_uncensored/",
+          "flair": "New Model",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Inkling-2-Mini in 5.4 GB Memory",
+      "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
+      "source": "github.com",
+      "platforms": {
+        "hn": 507,
+        "reddit": 101
+      },
+      "peak": 507,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50591853",
+          "title": "Inkling-2-Mini in 5.4 GB Memory",
+          "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
+          "source": "github.com",
+          "engagement": 507,
+          "comments": 127,
+          "created": "2026-11-21T18:02:19Z",
+          "link": "https://news.ycombinator.com/item?id=50591853",
+          "tags": []
+        },
+        {
+          "platform": "reddit",
+          "id": "1y2775c",
+          "subreddit": "LocalLLaMA",
+          "title": "Inkling-2-Mini quants by shinmegamiboson - 5.4GB and 8.9GB at higher scores than Unsloth",
+          "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
+          "source": "github.com",
+          "engagement": 101,
+          "comments": 17,
+          "ratio": 0.8854961832061069,
+          "created": "2026-11-21T20:51:14+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y2775c/inkling2mini_quants_by_shinmegamiboson_54gb_and/",
+          "flair": "Resources",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Language Models Can Rewrite Their Own Weights",
+      "url": "https://arxiv.org/abs/2611.21885",
+      "source": "arxiv.org",
+      "platforms": {
+        "hn": 488
+      },
+      "peak": 488,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50577265",
+          "title": "Language Models Can Rewrite Their Own Weights",
+          "url": "https://arxiv.org/abs/2611.21885",
+          "source": "arxiv.org",
+          "engagement": 488,
+          "comments": 143,
+          "created": "2026-11-20T16:29:06Z",
+          "link": "https://news.ycombinator.com/item?id=50577265",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Sandwich Simulator",
+      "url": "https://stulle.app/",
+      "source": "stulle.app",
+      "platforms": {
+        "hn": 387
+      },
+      "peak": 387,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50594911",
+          "title": "Sandwich Simulator",
+          "url": "https://stulle.app/",
+          "source": "stulle.app",
+          "engagement": 387,
+          "comments": 137,
+          "created": "2026-11-22T00:07:59Z",
+          "link": "https://news.ycombinator.com/item?id=50594911",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "NINLIVE: The Nine Inch Nails live archive",
+      "url": "https://ninlive.com/",
+      "source": "ninlive.com",
+      "platforms": {
+        "hn": 378
+      },
+      "peak": 378,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583274",
+          "title": "NINLIVE: The Nine Inch Nails live archive",
+          "url": "https://ninlive.com/",
+          "source": "ninlive.com",
+          "engagement": 378,
+          "comments": 109,
+          "created": "2026-11-20T22:30:47Z",
+          "link": "https://news.ycombinator.com/item?id=50583274",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "The stochastic parrots have apparently proved the Riemann Hypothesis",
+      "url": "https://scottaaronson.blog/?p=10344",
+      "source": "scottaaronson.blog",
+      "platforms": {
+        "hn": 351
+      },
+      "peak": 351,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581084",
+          "title": "The stochastic parrots have apparently proved the Riemann Hypothesis",
+          "url": "https://scottaaronson.blog/?p=10344",
+          "source": "scottaaronson.blog",
+          "engagement": 351,
+          "comments": 350,
+          "created": "2026-11-20T20:03:07Z",
+          "link": "https://news.ycombinator.com/item?id=50581084",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "unsloth/Inkling-2-Mini-GGUF · Hugging Face",
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "source": "huggingface.co",
+      "platforms": {
+        "reddit": 344
+      },
+      "peak": 344,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1drpd",
+          "subreddit": "LocalLLaMA",
+          "title": "unsloth/Inkling-2-Mini-GGUF · Hugging Face",
+          "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+          "source": "huggingface.co",
+          "engagement": 344,
+          "comments": 59,
+          "ratio": 0.9598930481283422,
+          "created": "2026-11-20T20:20:59+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1drpd/unslothinkling2minigguf_hugging_face/",
+          "flair": "New Model",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Getting the mind to steer the body to steer you",
+      "url": "https://notnottalmud.substack.com/p/getting-the-mind-to-steer-the-body",
+      "source": "notnottalmud.substack.com",
+      "platforms": {
+        "hn": 342
+      },
+      "peak": 342,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583028",
+          "title": "Getting the mind to steer the body to steer you",
+          "url": "https://notnottalmud.substack.com/p/getting-the-mind-to-steer-the-body",
+          "source": "notnottalmud.substack.com",
+          "engagement": 342,
+          "comments": 123,
+          "created": "2026-11-20T22:11:05Z",
+          "link": "https://news.ycombinator.com/item?id=50583028",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
+      "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
+      "source": "betterdatacenterproject.com",
+      "platforms": {
+        "hn": 329
+      },
+      "peak": 329,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50597612",
+          "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
+          "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
+          "source": "betterdatacenterproject.com",
+          "engagement": 329,
+          "comments": 439,
+          "created": "2026-11-22T08:57:34Z",
+          "link": "https://news.ycombinator.com/item?id=50597612",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Finite-time blow-up for the Navier–Stokes equations",
+      "url": "https://github.com/tristanbuckmaster/navier-stokes/",
+      "source": "github.com",
+      "platforms": {
+        "hn": 320
+      },
+      "peak": 320,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50576232",
+          "title": "Finite-time blow-up for the Navier–Stokes equations",
+          "url": "https://github.com/tristanbuckmaster/navier-stokes/",
+          "source": "github.com",
+          "engagement": 320,
+          "comments": 108,
+          "created": "2026-11-20T15:34:31Z",
+          "link": "https://news.ycombinator.com/item?id=50576232",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Airbnb handles 80,000 chats a day with Alibaba’s open-weight Qwen",
+      "url": "https://maccus.fr/en/chinese-ai-models-house-report/",
+      "source": "maccus.fr",
+      "platforms": {
+        "reddit": 309
+      },
+      "peak": 309,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1sb4n",
+          "subreddit": "LocalLLaMA",
+          "title": "Airbnb handles 80,000 chats a day with Alibaba’s open-weight Qwen",
+          "url": "https://maccus.fr/en/chinese-ai-models-house-report/",
+          "source": "maccus.fr",
+          "engagement": 309,
+          "comments": 20,
+          "ratio": 0.9352112676056338,
+          "created": "2026-11-21T08:42:45+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1sb4n/airbnb_handles_80000_chats_a_day_with_alibabas/",
+          "flair": "News",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "US SEC's Nvidia probe is examining potential accounting issues – sources",
+      "url": "https://www.marketscreener.com/news/us-sec-s-nvidia-probe-is-examining-potential-accounting-issues-sources-say-ce785ed3dd8ff627",
+      "source": "marketscreener.com",
+      "platforms": {
+        "hn": 304
+      },
+      "peak": 304,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581438",
+          "title": "US SEC's Nvidia probe is examining potential accounting issues – sources",
+          "url": "https://www.marketscreener.com/news/us-sec-s-nvidia-probe-is-examining-potential-accounting-issues-sources-say-ce785ed3dd8ff627",
+          "source": "marketscreener.com",
+          "engagement": 304,
+          "comments": 169,
+          "created": "2026-11-20T20:22:41Z",
+          "link": "https://news.ycombinator.com/item?id=50581438",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Google workers tell their employer not to punish schools that don't want AI",
+      "url": "https://www.motherjones.com/politics/2026/11/google-alphabet-union-school-ai-protest-gemini-workers-petition/",
+      "source": "motherjones.com",
+      "platforms": {
+        "hn": 282
+      },
+      "peak": 282,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50577901",
+          "title": "Google workers tell their employer not to punish schools that don't want AI",
+          "url": "https://www.motherjones.com/politics/2026/11/google-alphabet-union-school-ai-protest-gemini-workers-petition/",
+          "source": "motherjones.com",
+          "engagement": 282,
+          "comments": 229,
+          "created": "2026-11-20T16:59:27Z",
+          "link": "https://news.ycombinator.com/item?id=50577901",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "DreamCoder: Coding harness and IDE from the author of Mastering Emacs",
+      "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+      "source": "masteringemacs.org",
+      "platforms": {
+        "hn": 280,
+        "lobsters": 34
+      },
+      "peak": 280,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581110",
+          "title": "DreamCoder: Coding harness and IDE from the author of Mastering Emacs",
+          "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+          "source": "masteringemacs.org",
+          "engagement": 280,
+          "comments": 122,
+          "created": "2026-11-20T20:03:59Z",
+          "link": "https://news.ycombinator.com/item?id=50581110",
+          "tags": [
+            "DevTools"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "ocdhli",
+          "title": "DreamCoder: coding harness and IDE from the author of Mastering Emacs",
+          "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+          "source": "masteringemacs.org",
+          "engagement": 34,
+          "comments": 5,
+          "created": "2026-11-20T05:14:06.928-06:00",
+          "link": "https://lobste.rs/s/ocdhli",
+          "tags": [
+            "DevTools"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "ocdhli",
+          "title": "DreamCoder: coding harness and IDE from the author of Mastering Emacs",
+          "url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
+          "source": "masteringemacs.org",
+          "engagement": 34,
+          "comments": 5,
+          "created": "2026-11-20T05:14:06.928-06:00",
+          "link": "https://lobste.rs/s/ocdhli",
+          "tags": [
+            "DevTools"
+          ]
+        }
+      ],
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "title": "GnuPG Security Advisory for GPGME",
+      "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+      "source": "lists.gnupg.org",
+      "platforms": {
+        "hn": 262,
+        "lobsters": 4
+      },
+      "peak": 262,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50587208",
+          "title": "GnuPG Security Advisory for GPGME",
+          "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+          "source": "lists.gnupg.org",
+          "engagement": 262,
+          "comments": 113,
+          "created": "2026-11-21T08:32:58Z",
+          "link": "https://news.ycombinator.com/item?id=50587208",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "vxokkj",
+          "title": "GnuPG Security Advisory for GPGME (T8557,CVE-2026-129975)",
+          "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+          "source": "lists.gnupg.org",
+          "engagement": 4,
+          "comments": 0,
+          "created": "2026-11-21T04:09:19.732-06:00",
+          "link": "https://lobste.rs/s/vxokkj",
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "vxokkj",
+          "title": "GnuPG Security Advisory for GPGME (T8557,CVE-2026-129975)",
+          "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+          "source": "lists.gnupg.org",
+          "engagement": 4,
+          "comments": 0,
+          "created": "2026-11-21T04:09:19.732-06:00",
+          "link": "https://lobste.rs/s/vxokkj",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Backblaze Notice at Collection and Privacy Policy",
+      "url": "https://www.backblaze.com/company/policy/privacy",
+      "source": "backblaze.com",
+      "platforms": {
+        "hn": 238
+      },
+      "peak": 238,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50585593",
+          "title": "Backblaze Notice at Collection and Privacy Policy",
+          "url": "https://www.backblaze.com/company/policy/privacy",
+          "source": "backblaze.com",
+          "engagement": 238,
+          "comments": 88,
+          "created": "2026-11-21T03:23:16Z",
+          "link": "https://news.ycombinator.com/item?id=50585593",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Data Processing Incidents on Inference Providers",
+      "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "source": "openrouter.ai",
+      "platforms": {
+        "hn": 224
+      },
+      "peak": 224,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50595554",
+          "title": "Data Processing Incidents on Inference Providers",
+          "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+          "source": "openrouter.ai",
+          "engagement": 224,
+          "comments": 79,
+          "created": "2026-11-22T02:14:14Z",
+          "link": "https://news.ycombinator.com/item?id=50595554",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Re: Riemann",
+      "url": "https://borretti.me/article/re-riemann",
+      "source": "borretti.me",
+      "platforms": {
+        "hn": 215
+      },
+      "peak": 215,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583982",
+          "title": "Re: Riemann",
+          "url": "https://borretti.me/article/re-riemann",
+          "source": "borretti.me",
+          "engagement": 215,
+          "comments": 231,
+          "created": "2026-11-20T23:42:44Z",
+          "link": "https://news.ycombinator.com/item?id=50583982",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Advice for the next 100 Rust GUIs",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "source": "linebender.org",
+      "platforms": {
+        "hn": 215,
+        "reddit": 99,
+        "lobsters": 24
+      },
+      "peak": 215,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50593737",
+          "title": "Advice for the next 100 Rust GUIs",
+          "url": "https://linebender.org/blog/next-100-guis/",
+          "source": "linebender.org",
+          "engagement": 215,
+          "comments": 100,
+          "created": "2026-11-21T21:17:53Z",
+          "link": "https://news.ycombinator.com/item?id=50593737",
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "reddit",
+          "id": "1y2ifey",
+          "subreddit": "rust",
+          "title": "Advice for the next 100 Rust GUIs",
+          "url": "https://linebender.org/blog/next-100-guis/",
+          "source": "linebender.org",
+          "engagement": 99,
+          "comments": 11,
+          "ratio": 0.9805825242718447,
+          "created": "2026-11-22T06:24:06+00:00",
+          "link": "https://reddit.com/r/rust/comments/1y2ifey/advice_for_the_next_100_rust_guis/",
+          "flair": null,
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "inhlo2",
+          "title": "Advice for the next 100 Rust GUIs",
+          "url": "https://linebender.org/blog/next-100-guis/",
+          "source": "linebender.org",
+          "engagement": 24,
+          "comments": 6,
+          "created": "2026-11-21T17:10:07.020-06:00",
+          "link": "https://lobste.rs/s/inhlo2",
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "inhlo2",
+          "title": "Advice for the next 100 Rust GUIs",
+          "url": "https://linebender.org/blog/next-100-guis/",
+          "source": "linebender.org",
+          "engagement": 24,
+          "comments": 6,
+          "created": "2026-11-21T17:10:07.020-06:00",
+          "link": "https://lobste.rs/s/inhlo2",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Clojure will affect the way you think about programming (2017)",
+      "url": "https://eli.thegreenplace.net/2017/clojure-the-perfect-language-to-expand-your-brain/",
+      "source": "eli.thegreenplace.net",
+      "platforms": {
+        "hn": 200
+      },
+      "peak": 200,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50585376",
+          "title": "Clojure will affect the way you think about programming (2017)",
+          "url": "https://eli.thegreenplace.net/2017/clojure-the-perfect-language-to-expand-your-brain/",
+          "source": "eli.thegreenplace.net",
+          "engagement": 200,
+          "comments": 92,
+          "created": "2026-11-21T02:40:39Z",
+          "link": "https://news.ycombinator.com/item?id=50585376",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Markets plunge: Nasdaq erases 2026 gains, S&P, Dow in corrections",
+      "url": "https://www.nbcnews.com/business/markets/anthropic-shares-markets-selloff-nasdaq-rcna610394",
+      "source": "nbcnews.com",
+      "platforms": {
+        "hn": 198
+      },
+      "peak": 198,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50578794",
+          "title": "Markets plunge: Nasdaq erases 2026 gains, S&P, Dow in corrections",
+          "url": "https://www.nbcnews.com/business/markets/anthropic-shares-markets-selloff-nasdaq-rcna610394",
+          "source": "nbcnews.com",
+          "engagement": 198,
+          "comments": 1,
+          "created": "2026-11-20T17:44:01Z",
+          "link": "https://news.ycombinator.com/item?id=50578794",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Inkling 2 Llama.cpp support!",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32694",
+      "source": "github.com",
+      "platforms": {
+        "reddit": 197
+      },
+      "peak": 197,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1g9cr",
+          "subreddit": "LocalLLaMA",
+          "title": "Inkling 2 Llama.cpp support!",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32694",
+          "source": "github.com",
+          "engagement": 197,
+          "comments": 60,
+          "ratio": 0.9624413145539906,
+          "created": "2026-11-20T22:06:47+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1g9cr/inkling_2_llamacpp_support/",
+          "flair": "Resources",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Leonida – PC Recompilation of the Xbox Version of GTA 6",
+      "url": "https://github.com/ItsNotRexed/Leonida",
+      "source": "github.com",
+      "platforms": {
+        "hn": 187
+      },
+      "peak": 187,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50595168",
+          "title": "Leonida – PC Recompilation of the Xbox Version of GTA 6",
+          "url": "https://github.com/ItsNotRexed/Leonida",
+          "source": "github.com",
+          "engagement": 187,
+          "comments": 138,
+          "created": "2026-11-22T00:57:26Z",
+          "link": "https://news.ycombinator.com/item?id=50595168",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Winedroid – run Android apps without Android (WASM demo)",
+      "url": "https://winedroid.soham.sh/demo/",
+      "source": "winedroid.soham.sh",
+      "platforms": {
+        "hn": 183
+      },
+      "peak": 183,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50580536",
+          "title": "Winedroid – run Android apps without Android (WASM demo)",
+          "url": "https://winedroid.soham.sh/demo/",
+          "source": "winedroid.soham.sh",
+          "engagement": 183,
+          "comments": 52,
+          "created": "2026-11-20T19:30:16Z",
+          "link": "https://news.ycombinator.com/item?id=50580536",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "FBI reportedly investigating apparent hack of its criminal database",
+      "url": "https://www.bbc.com/news/articles/cvze7de86pk3o",
+      "source": "bbc.com",
+      "platforms": {
+        "hn": 180
+      },
+      "peak": 180,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50587859",
+          "title": "FBI reportedly investigating apparent hack of its criminal database",
+          "url": "https://www.bbc.com/news/articles/cvze7de86pk3o",
+          "source": "bbc.com",
+          "engagement": 180,
+          "comments": 93,
+          "created": "2026-11-21T10:33:57Z",
+          "link": "https://news.ycombinator.com/item?id=50587859",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Astra 6.2 and Sol 6.2 flop at Simple Bench",
+      "url": "https://simple-bench.com/",
+      "source": "simple-bench.com",
+      "platforms": {
+        "hn": 177
+      },
+      "peak": 177,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50588916",
+          "title": "Astra 6.2 and Sol 6.2 flop at Simple Bench",
+          "url": "https://simple-bench.com/",
+          "source": "simple-bench.com",
+          "engagement": 177,
+          "comments": 165,
+          "created": "2026-11-21T13:16:12Z",
+          "link": "https://news.ycombinator.com/item?id=50588916",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Vibecoding an inference chip",
+      "url": "https://ankitg.me/blog/vibecoding-inference-chip/",
+      "source": "ankitg.me",
+      "platforms": {
+        "hn": 175
+      },
+      "peak": 175,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50579297",
+          "title": "Vibecoding an inference chip",
+          "url": "https://ankitg.me/blog/vibecoding-inference-chip/",
+          "source": "ankitg.me",
+          "engagement": 175,
+          "comments": 76,
+          "created": "2026-11-20T18:15:16Z",
+          "link": "https://news.ycombinator.com/item?id=50579297",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "I'm quite pleased by the tech architecture of my art website",
+      "url": "https://klauria.tech/klauria-art/",
+      "source": "klauria.tech",
+      "platforms": {
+        "hn": 175
+      },
+      "peak": 175,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50577991",
+          "title": "I'm quite pleased by the tech architecture of my art website",
+          "url": "https://klauria.tech/klauria-art/",
+          "source": "klauria.tech",
+          "engagement": 175,
+          "comments": 35,
+          "created": "2026-11-20T17:03:39Z",
+          "link": "https://news.ycombinator.com/item?id=50577991",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Jensen Huang's fall is bad news for Silicon Valley's accelerationists",
+      "url": "https://www.economist.com/business/2026/11/19/jensen-huangs-fall-is-bad-news-for-silicon-valleys-accelerationists",
+      "source": "economist.com",
+      "platforms": {
+        "hn": 171
+      },
+      "peak": 171,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50591835",
+          "title": "Jensen Huang's fall is bad news for Silicon Valley's accelerationists",
+          "url": "https://www.economist.com/business/2026/11/19/jensen-huangs-fall-is-bad-news-for-silicon-valleys-accelerationists",
+          "source": "economist.com",
+          "engagement": 171,
+          "comments": 364,
+          "created": "2026-11-21T17:59:59Z",
+          "link": "https://news.ycombinator.com/item?id=50591835",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Sir Brian May adds new dimension to Hera asteroid",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/sir-brian-may-adds-new-dimension-to-hera-asteroid",
+      "source": "esa.int",
+      "platforms": {
+        "hn": 171
+      },
+      "peak": 171,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583768",
+          "title": "Sir Brian May adds new dimension to Hera asteroid",
+          "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/sir-brian-may-adds-new-dimension-to-hera-asteroid",
+          "source": "esa.int",
+          "engagement": 171,
+          "comments": 39,
+          "created": "2026-11-20T23:19:44Z",
+          "link": "https://news.ycombinator.com/item?id=50583768",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "And yet, it moves",
+      "url": "https://signoregalilei.com/2026/11/20/and-yet-it-moves/",
+      "source": "signoregalilei.com",
+      "platforms": {
+        "hn": 169
+      },
+      "peak": 169,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581177",
+          "title": "And yet, it moves",
+          "url": "https://signoregalilei.com/2026/11/20/and-yet-it-moves/",
+          "source": "signoregalilei.com",
+          "engagement": 169,
+          "comments": 120,
+          "created": "2026-11-20T20:07:55Z",
+          "link": "https://news.ycombinator.com/item?id=50581177",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "ClawDOS – An AI coding agent for DOS",
+      "url": "http://ricapar.net/ClawDOS/",
+      "source": "ricapar.net",
+      "platforms": {
+        "hn": 167
+      },
+      "peak": 167,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50586292",
+          "title": "ClawDOS – An AI coding agent for DOS",
+          "url": "http://ricapar.net/ClawDOS/",
+          "source": "ricapar.net",
+          "engagement": 167,
+          "comments": 52,
+          "created": "2026-11-21T05:38:01Z",
+          "link": "https://news.ycombinator.com/item?id=50586292",
+          "tags": [
+            "AI/ML",
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML",
+        "SWE"
+      ]
+    },
+    {
+      "title": "Surprisingly Adorable Insect Portraits",
+      "url": "https://amateurphotographer.com/latest/these-astonishing-insect-portraits-reveal-a-hidden-world-you-never-knew-existed/",
+      "source": "amateurphotographer.com",
+      "platforms": {
+        "hn": 167
+      },
+      "peak": 167,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50586648",
+          "title": "Surprisingly Adorable Insect Portraits",
+          "url": "https://amateurphotographer.com/latest/these-astonishing-insect-portraits-reveal-a-hidden-world-you-never-knew-existed/",
+          "source": "amateurphotographer.com",
+          "engagement": 167,
+          "comments": 38,
+          "created": "2026-11-21T06:44:14Z",
+          "link": "https://news.ycombinator.com/item?id=50586648",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Show HN: Zero C# – C# without a runtime or GC",
+      "url": "https://onurgumus.github.io/zero-csharp/index.html",
+      "source": "onurgumus.github.io",
+      "platforms": {
+        "hn": 166
+      },
+      "peak": 166,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50590279",
+          "title": "Show HN: Zero C# – C# without a runtime or GC",
+          "url": "https://onurgumus.github.io/zero-csharp/index.html",
+          "source": "onurgumus.github.io",
+          "engagement": 166,
+          "comments": 115,
+          "created": "2026-11-21T15:39:09Z",
+          "link": "https://news.ycombinator.com/item?id=50590279",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "PostgreSQL Extensions in Go",
+      "url": "https://jespino.github.io/gopgext/",
+      "source": "jespino.github.io",
+      "platforms": {
+        "hn": 163
+      },
+      "peak": 163,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50591260",
+          "title": "PostgreSQL Extensions in Go",
+          "url": "https://jespino.github.io/gopgext/",
+          "source": "jespino.github.io",
+          "engagement": 163,
+          "comments": 29,
+          "created": "2026-11-21T17:08:04Z",
+          "link": "https://news.ycombinator.com/item?id=50591260",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Serious cyberattack thought backed by wealthy operators",
+      "url": "https://www.ruv.is/english/2026-11-20-serious-cyberattack-thought-backed-by-wealthy-operators-493411",
+      "source": "ruv.is",
+      "platforms": {
+        "hn": 146
+      },
+      "peak": 146,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583856",
+          "title": "Serious cyberattack thought backed by wealthy operators",
+          "url": "https://www.ruv.is/english/2026-11-20-serious-cyberattack-thought-backed-by-wealthy-operators-493411",
+          "source": "ruv.is",
+          "engagement": 146,
+          "comments": 84,
+          "created": "2026-11-20T23:29:30Z",
+          "link": "https://news.ycombinator.com/item?id=50583856",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Upload2Shell (CVE-2026-125396)",
+      "url": "https://pwn.ai/upload2shell",
+      "source": "pwn.ai",
+      "platforms": {
+        "hn": 139
+      },
+      "peak": 139,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50592097",
+          "title": "Upload2Shell (CVE-2026-125396)",
+          "url": "https://pwn.ai/upload2shell",
+          "source": "pwn.ai",
+          "engagement": 139,
+          "comments": 68,
+          "created": "2026-11-21T18:29:29Z",
+          "link": "https://news.ycombinator.com/item?id=50592097",
+          "tags": [
+            "AI/ML",
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML",
+        "SWE"
+      ]
+    },
+    {
+      "title": "PcapAnalyzer – self-hosted pcap analyzer with 27 problem detectors",
+      "url": "https://github.com/sebaandrada-cell/PcapAnalyzer",
+      "source": "github.com",
+      "platforms": {
+        "hn": 137
+      },
+      "peak": 137,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50594132",
+          "title": "PcapAnalyzer – self-hosted pcap analyzer with 27 problem detectors",
+          "url": "https://github.com/sebaandrada-cell/PcapAnalyzer",
+          "source": "github.com",
+          "engagement": 137,
+          "comments": 19,
+          "created": "2026-11-21T22:09:58Z",
+          "link": "https://news.ycombinator.com/item?id=50594132",
+          "tags": [
+            "DevTools"
+          ]
+        }
+      ],
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "title": "Linux kernel modules in Go",
+      "url": "https://jespino.github.io/gokm/",
+      "source": "jespino.github.io",
+      "platforms": {
+        "reddit": 137
+      },
+      "peak": 137,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y22199",
+          "subreddit": "golang",
+          "title": "Linux kernel modules in Go",
+          "url": "https://jespino.github.io/gokm/",
+          "source": "jespino.github.io",
+          "engagement": 137,
+          "comments": 8,
+          "ratio": 0.9790209790209791,
+          "created": "2026-11-21T17:10:02+00:00",
+          "link": "https://reddit.com/r/golang/comments/1y22199/linux_kernel_modules_in_go/",
+          "flair": null,
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Nasdaq erases all 2026 gains",
+      "url": "https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html",
+      "source": "cnbc.com",
+      "platforms": {
+        "hn": 132
+      },
+      "peak": 132,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583254",
+          "title": "Nasdaq erases all 2026 gains",
+          "url": "https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html",
+          "source": "cnbc.com",
+          "engagement": 132,
+          "comments": 2,
+          "created": "2026-11-20T22:29:06Z",
+          "link": "https://news.ycombinator.com/item?id=50583254",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Unsloth is preparing to release 4 new models",
+      "url": "https://huggingface.co/collections/unsloth/unsloth-dynamic-3-quants",
+      "source": "huggingface.co",
+      "platforms": {
+        "reddit": 130
+      },
+      "peak": 130,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y18qbs",
+          "subreddit": "LocalLLaMA",
+          "title": "Unsloth is preparing to release 4 new models",
+          "url": "https://huggingface.co/collections/unsloth/unsloth-dynamic-3-quants",
+          "source": "huggingface.co",
+          "engagement": 130,
+          "comments": 63,
+          "ratio": 0.9012345679012346,
+          "created": "2026-11-20T17:02:27+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y18qbs/unsloth_is_preparing_to_release_4_new_models/",
+          "flair": "News",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "AI is giving everyone the same advice",
+      "url": "https://a90.com/experiments/same-advice/",
+      "source": "a90.com",
+      "platforms": {
+        "hn": 124
+      },
+      "peak": 124,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50577872",
+          "title": "AI is giving everyone the same advice",
+          "url": "https://a90.com/experiments/same-advice/",
+          "source": "a90.com",
+          "engagement": 124,
+          "comments": 53,
+          "created": "2026-11-20T16:58:05Z",
+          "link": "https://news.ycombinator.com/item?id=50577872",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Show HN: OpenComputer – an open source alternative to Devin",
+      "url": "https://github.com/diggerhq/opencomputer",
+      "source": "github.com",
+      "platforms": {
+        "hn": 121
+      },
+      "peak": 121,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581403",
+          "title": "Show HN: OpenComputer – an open source alternative to Devin",
+          "url": "https://github.com/diggerhq/opencomputer",
+          "source": "github.com",
+          "engagement": 121,
+          "comments": 36,
+          "created": "2026-11-20T20:19:56Z",
+          "link": "https://news.ycombinator.com/item?id=50581403",
+          "tags": [
+            "DevTools"
+          ]
+        }
+      ],
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "title": "Verification files for the Lean proof of the Riemann Hypothesis",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "source": "math.mit.edu",
+      "platforms": {
+        "hn": 119
+      },
+      "peak": 119,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50590441",
+          "title": "Verification files for the Lean proof of the Riemann Hypothesis",
+          "url": "https://math.mit.edu/~drew/grh/",
+          "source": "math.mit.edu",
+          "engagement": 119,
+          "comments": 44,
+          "created": "2026-11-21T15:54:34Z",
+          "link": "https://news.ycombinator.com/item?id=50590441",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Pandex – Official European Law for AI Agents, over MCP",
+      "url": "https://www.pandex.io",
+      "source": "pandex.io",
+      "platforms": {
+        "hn": 116
+      },
+      "peak": 116,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50593481",
+          "title": "Pandex – Official European Law for AI Agents, over MCP",
+          "url": "https://www.pandex.io",
+          "source": "pandex.io",
+          "engagement": 116,
+          "comments": 29,
+          "created": "2026-11-21T20:47:41Z",
+          "link": "https://news.ycombinator.com/item?id=50593481",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Levent Alpöge Claims Proof of Riemann Hypothesis",
+      "url": "https://alpo.ge/remark.pdf",
+      "source": "alpo.ge",
+      "platforms": {
+        "lobsters": 106,
+        "reddit": 18
+      },
+      "peak": 106,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "cmifpg",
+          "title": "Levent Alpöge Claims Proof of Riemann Hypothesis",
+          "url": "https://alpo.ge/remark.pdf",
+          "source": "alpo.ge",
+          "engagement": 106,
+          "comments": 63,
+          "created": "2026-11-20T08:46:49.946-06:00",
+          "link": "https://lobste.rs/s/cmifpg",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "cmifpg",
+          "title": "Levent Alpöge Claims Proof of Riemann Hypothesis",
+          "url": "https://alpo.ge/remark.pdf",
+          "source": "alpo.ge",
+          "engagement": 106,
+          "comments": 63,
+          "created": "2026-11-20T08:46:49.946-06:00",
+          "link": "https://lobste.rs/s/cmifpg",
+          "tags": []
+        },
+        {
+          "platform": "reddit",
+          "id": "1y18bbc",
+          "subreddit": "MachineLearning",
+          "title": "Levent Alpöge claims to have found a proof of the Riemann Hypothesis [N]",
+          "url": "https://alpo.ge/remark.pdf",
+          "source": "alpo.ge",
+          "engagement": 18,
+          "comments": 2,
+          "ratio": 0.875,
+          "created": "2026-11-20T16:47:05+00:00",
+          "link": "https://reddit.com/r/MachineLearning/comments/1y18bbc/levent_alpöge_claims_to_have_found_a_proof_of_the/",
+          "flair": "News",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Compile time improvements for derive(Debug)",
+      "url": "https://yoyo-code.com/derive-debug-compile-time-improvements/",
+      "source": "yoyo-code.com",
+      "platforms": {
+        "reddit": 103
+      },
+      "peak": 103,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y218yi",
+          "subreddit": "rust",
+          "title": "Compile time improvements for derive(Debug)",
+          "url": "https://yoyo-code.com/derive-debug-compile-time-improvements/",
+          "source": "yoyo-code.com",
+          "engagement": 103,
+          "comments": 10,
+          "ratio": 0.9813084112149533,
+          "created": "2026-11-21T16:37:00+00:00",
+          "link": "https://reddit.com/r/rust/comments/1y218yi/compile_time_improvements_for_derivedebug/",
+          "flair": null,
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "The Mythology of Conscious AI",
+      "url": "https://www.noemamag.com/the-mythology-of-conscious-ai/",
+      "source": "noemamag.com",
+      "platforms": {
+        "hn": 102
+      },
+      "peak": 102,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50595537",
+          "title": "The Mythology of Conscious AI",
+          "url": "https://www.noemamag.com/the-mythology-of-conscious-ai/",
+          "source": "noemamag.com",
+          "engagement": 102,
+          "comments": 267,
+          "created": "2026-11-22T02:10:02Z",
+          "link": "https://news.ycombinator.com/item?id=50595537",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Fast-Anything: Don't rewrite it in Rust. Rewrite the 5% that's slow",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "source": "github.com",
+      "platforms": {
+        "hn": 95
+      },
+      "peak": 95,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50596155",
+          "title": "Fast-Anything: Don't rewrite it in Rust. Rewrite the 5% that's slow",
+          "url": "https://github.com/EL4CTEO/fast-anything",
+          "source": "github.com",
+          "engagement": 95,
+          "comments": 69,
+          "created": "2026-11-22T04:10:09Z",
+          "link": "https://news.ycombinator.com/item?id=50596155",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Adult-only households accounted for 55% of toy sales in the first half of 2026",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-18/jellycats-squishmallows-and-lego-sets-for-adults-drive-holiday-traffic",
+      "source": "bloomberg.com",
+      "platforms": {
+        "hn": 92
+      },
+      "peak": 92,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50588436",
+          "title": "Adult-only households accounted for 55% of toy sales in the first half of 2026",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-18/jellycats-squishmallows-and-lego-sets-for-adults-drive-holiday-traffic",
+          "source": "bloomberg.com",
+          "engagement": 92,
+          "comments": 152,
+          "created": "2026-11-21T12:15:41Z",
+          "link": "https://news.ycombinator.com/item?id=50588436",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Internet Archive Staffers Are Unionizing",
+      "url": "https://cwa-union.org/news/releases/internet-archive-workers-launch-union-campaign-communications-workers-america",
+      "source": "cwa-union.org",
+      "platforms": {
+        "lobsters": 90
+      },
+      "peak": 90,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "o5coeq",
+          "title": "Internet Archive Staffers Are Unionizing",
+          "url": "https://cwa-union.org/news/releases/internet-archive-workers-launch-union-campaign-communications-workers-america",
+          "source": "cwa-union.org",
+          "engagement": 90,
+          "comments": 7,
+          "created": "2026-11-20T12:39:29.070-06:00",
+          "link": "https://lobste.rs/s/o5coeq",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "o5coeq",
+          "title": "Internet Archive Staffers Are Unionizing",
+          "url": "https://cwa-union.org/news/releases/internet-archive-workers-launch-union-campaign-communications-workers-america",
+          "source": "cwa-union.org",
+          "engagement": 90,
+          "comments": 7,
+          "created": "2026-11-20T12:39:29.070-06:00",
+          "link": "https://lobste.rs/s/o5coeq",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "AI Supply Chain Security: What Canary Tokens Found",
+      "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+      "source": "dragos.com",
+      "platforms": {
+        "hn": 89
+      },
+      "peak": 89,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50596511",
+          "title": "AI Supply Chain Security: What Canary Tokens Found",
+          "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+          "source": "dragos.com",
+          "engagement": 89,
+          "comments": 21,
+          "created": "2026-11-22T05:11:43Z",
+          "link": "https://news.ycombinator.com/item?id=50596511",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Bypassing iOS Safari’s 60 FPS Limit to Build Web Applications That Feel Native",
+      "url": "https://rida.dev/blog/bypassing-ios-safari-60-fps-limit",
+      "source": "rida.dev",
+      "platforms": {
+        "reddit": 88
+      },
+      "peak": 88,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y2gc6p",
+          "subreddit": "webdev",
+          "title": "Bypassing iOS Safari’s 60 FPS Limit to Build Web Applications That Feel Native",
+          "url": "https://rida.dev/blog/bypassing-ios-safari-60-fps-limit",
+          "source": "rida.dev",
+          "engagement": 88,
+          "comments": 16,
+          "ratio": 0.9680851063829787,
+          "created": "2026-11-22T04:25:18+00:00",
+          "link": "https://reddit.com/r/webdev/comments/1y2gc6p/bypassing_ios_safaris_60_fps_limit_to_build_web/",
+          "flair": "Showoff Saturday",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
+      "url": "https://arxiv.org/abs/2606.14068",
+      "source": "arxiv.org",
+      "platforms": {
+        "hn": 82
+      },
+      "peak": 82,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50597743",
+          "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
+          "url": "https://arxiv.org/abs/2606.14068",
+          "source": "arxiv.org",
+          "engagement": 82,
+          "comments": 68,
+          "created": "2026-11-22T09:18:36Z",
+          "link": "https://news.ycombinator.com/item?id=50597743",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Real-time Messaging | Engineering at Slack",
+      "url": "https://slack.engineering/real-time-messaging/",
+      "source": "slack.engineering",
+      "platforms": {
+        "reddit": 80
+      },
+      "peak": 80,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1e6ud",
+          "subreddit": "programming",
+          "title": "Real-time Messaging | Engineering at Slack",
+          "url": "https://slack.engineering/real-time-messaging/",
+          "source": "slack.engineering",
+          "engagement": 80,
+          "comments": 24,
+          "ratio": 0.7197802197802198,
+          "created": "2026-11-20T20:38:04+00:00",
+          "link": "https://reddit.com/r/programming/comments/1y1e6ud/realtime_messaging_engineering_at_slack/",
+          "flair": null,
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Show HN: The Riemann Proof Handbook",
+      "url": "https://github.com/tamnd/riemann-handbook",
+      "source": "github.com",
+      "platforms": {
+        "hn": 77
+      },
+      "peak": 77,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50596664",
+          "title": "Show HN: The Riemann Proof Handbook",
+          "url": "https://github.com/tamnd/riemann-handbook",
+          "source": "github.com",
+          "engagement": 77,
+          "comments": 48,
+          "created": "2026-11-22T05:46:30Z",
+          "link": "https://news.ycombinator.com/item?id=50596664",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Vim Classic 8.3.1 released",
+      "url": "https://vim-classic.org/news/vim-8.3.1-released.html",
+      "source": "vim-classic.org",
+      "platforms": {
+        "lobsters": 77
+      },
+      "peak": 77,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "kkglbw",
+          "title": "Vim Classic 8.3.1 released",
+          "url": "https://vim-classic.org/news/vim-8.3.1-released.html",
+          "source": "vim-classic.org",
+          "engagement": 77,
+          "comments": 30,
+          "created": "2026-11-20T04:02:03.889-06:00",
+          "link": "https://lobste.rs/s/kkglbw",
+          "tags": [
+            "DevTools"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "kkglbw",
+          "title": "Vim Classic 8.3.1 released",
+          "url": "https://vim-classic.org/news/vim-8.3.1-released.html",
+          "source": "vim-classic.org",
+          "engagement": 77,
+          "comments": 30,
+          "created": "2026-11-20T04:02:03.889-06:00",
+          "link": "https://lobste.rs/s/kkglbw",
+          "tags": [
+            "DevTools"
+          ]
+        }
+      ],
+      "tags": [
+        "DevTools"
+      ]
+    },
+    {
+      "title": "Build only what changed in your .NET monorepo with dotnet-affected",
+      "url": "https://stenbrinke.nl/blog/build-only-what-changed-in-your-dotnet-monorepo/",
+      "source": "stenbrinke.nl",
+      "platforms": {
+        "reddit": 74
+      },
+      "peak": 74,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1i1ji",
+          "subreddit": "programming",
+          "title": "Build only what changed in your .NET monorepo with dotnet-affected",
+          "url": "https://stenbrinke.nl/blog/build-only-what-changed-in-your-dotnet-monorepo/",
+          "source": "stenbrinke.nl",
+          "engagement": 74,
+          "comments": 33,
+          "ratio": 0.8135593220338984,
+          "created": "2026-11-20T23:26:00+00:00",
+          "link": "https://reddit.com/r/programming/comments/1y1i1ji/build_only_what_changed_in_your_net_monorepo_with/",
+          "flair": null,
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Announcing jj-musubi: live sync for Jujutsu",
+      "url": "https://www.serpentine.com/posts/2026/announcing-jj-musubi/",
+      "source": "serpentine.com",
+      "platforms": {
+        "lobsters": 72
+      },
+      "peak": 72,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "tj1j4b",
+          "title": "Announcing jj-musubi: live sync for Jujutsu",
+          "url": "https://www.serpentine.com/posts/2026/announcing-jj-musubi/",
+          "source": "serpentine.com",
+          "engagement": 72,
+          "comments": 33,
+          "created": "2026-11-20T03:39:11.806-06:00",
+          "link": "https://lobste.rs/s/tj1j4b",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "tj1j4b",
+          "title": "Announcing jj-musubi: live sync for Jujutsu",
+          "url": "https://www.serpentine.com/posts/2026/announcing-jj-musubi/",
+          "source": "serpentine.com",
+          "engagement": 72,
+          "comments": 33,
+          "created": "2026-11-20T03:39:11.806-06:00",
+          "link": "https://lobste.rs/s/tj1j4b",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Removing binder.c",
+      "url": "https://lwn.net/Articles/1102982/",
+      "source": "lwn.net",
+      "platforms": {
+        "lobsters": 69
+      },
+      "peak": 69,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "vo5jve",
+          "title": "Removing binder.c",
+          "url": "https://lwn.net/Articles/1102982/",
+          "source": "lwn.net",
+          "engagement": 69,
+          "comments": 11,
+          "created": "2026-11-20T04:33:36.402-06:00",
+          "link": "https://lobste.rs/s/vo5jve",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "vo5jve",
+          "title": "Removing binder.c",
+          "url": "https://lwn.net/Articles/1102982/",
+          "source": "lwn.net",
+          "engagement": 69,
+          "comments": 11,
+          "created": "2026-11-20T04:33:36.402-06:00",
+          "link": "https://lobste.rs/s/vo5jve",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Anthropic's IPO Bust Deepens $4T AI Wipeout on Wall Street",
+      "url": "https://www.wsj.com/finance/stocks/anthropics-ipo-bust-punctuates-4-trillion-ai-wipeout-on-wall-street-f1f1ec90",
+      "source": "wsj.com",
+      "platforms": {
+        "hn": 66
+      },
+      "peak": 66,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50582280",
+          "title": "Anthropic's IPO Bust Deepens $4T AI Wipeout on Wall Street",
+          "url": "https://www.wsj.com/finance/stocks/anthropics-ipo-bust-punctuates-4-trillion-ai-wipeout-on-wall-street-f1f1ec90",
+          "source": "wsj.com",
+          "engagement": 66,
+          "comments": 5,
+          "created": "2026-11-20T21:18:46Z",
+          "link": "https://news.ycombinator.com/item?id=50582280",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Uncontacted Indigenous people emerge from Amazon forest to ask for food",
+      "url": "https://www.washingtonpost.com/world/2026/11/19/uncontacted-indigenous-people-emerge-amazon-forest-ask-food/",
+      "source": "washingtonpost.com",
+      "platforms": {
+        "hn": 65
+      },
+      "peak": 65,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583877",
+          "title": "Uncontacted Indigenous people emerge from Amazon forest to ask for food",
+          "url": "https://www.washingtonpost.com/world/2026/11/19/uncontacted-indigenous-people-emerge-amazon-forest-ask-food/",
+          "source": "washingtonpost.com",
+          "engagement": 65,
+          "comments": 24,
+          "created": "2026-11-20T23:31:27Z",
+          "link": "https://news.ycombinator.com/item?id=50583877",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "GrapheneOS claims Google is now waging war against it, could lock Pixel bootload",
+      "url": "https://www.androidauthority.com/grapheneos-team-google-pressure-3737525/",
+      "source": "androidauthority.com",
+      "platforms": {
+        "hn": 63
+      },
+      "peak": 63,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50580385",
+          "title": "GrapheneOS claims Google is now waging war against it, could lock Pixel bootload",
+          "url": "https://www.androidauthority.com/grapheneos-team-google-pressure-3737525/",
+          "source": "androidauthority.com",
+          "engagement": 63,
+          "comments": 26,
+          "created": "2026-11-20T19:21:49Z",
+          "link": "https://news.ycombinator.com/item?id=50580385",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Running two PSP emulators on one Switch 2 and sharing one via GameShare",
+      "url": "https://github.com/XITRIX/ppsspp-nx2/blob/master/SWITCH2-GAMESHARE.md",
+      "source": "github.com",
+      "platforms": {
+        "hn": 60
+      },
+      "peak": 60,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50578233",
+          "title": "Running two PSP emulators on one Switch 2 and sharing one via GameShare",
+          "url": "https://github.com/XITRIX/ppsspp-nx2/blob/master/SWITCH2-GAMESHARE.md",
+          "source": "github.com",
+          "engagement": 60,
+          "comments": 0,
+          "created": "2026-11-20T17:14:03Z",
+          "link": "https://news.ycombinator.com/item?id=50578233",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "gemma4: Optimized prompt processing for multi-seq queries by Meet91721 · Pull Request #32342 · ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32342",
+      "source": "github.com",
+      "platforms": {
+        "reddit": 60
+      },
+      "peak": 60,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1cq1z",
+          "subreddit": "LocalLLaMA",
+          "title": "gemma4: Optimized prompt processing for multi-seq queries by Meet91721 · Pull Request #32342 · ggml-org/llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32342",
+          "source": "github.com",
+          "engagement": 60,
+          "comments": 4,
+          "ratio": 0.9411764705882353,
+          "created": "2026-11-20T19:38:24+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1cq1z/gemma4_optimized_prompt_processing_for_multiseq/",
+          "flair": "News",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Help github just deleted me",
+      "url": "https://nate.mecca1.net/posts/2026-11-20_help/",
+      "source": "nate.mecca1.net",
+      "platforms": {
+        "hn": 59
+      },
+      "peak": 59,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583911",
+          "title": "Help github just deleted me",
+          "url": "https://nate.mecca1.net/posts/2026-11-20_help/",
+          "source": "nate.mecca1.net",
+          "engagement": 59,
+          "comments": 53,
+          "created": "2026-11-20T23:35:42Z",
+          "link": "https://news.ycombinator.com/item?id=50583911",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Leaky AI supply chain is exposing secret user data at an alarming rate",
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+      "source": "arstechnica.com",
+      "platforms": {
+        "hn": 59,
+        "lobsters": 57
+      },
+      "peak": 59,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50582794",
+          "title": "Leaky AI supply chain is exposing secret user data at an alarming rate",
+          "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+          "source": "arstechnica.com",
+          "engagement": 59,
+          "comments": 8,
+          "created": "2026-11-20T21:53:39Z",
+          "link": "https://news.ycombinator.com/item?id=50582794",
+          "tags": [
+            "AI/ML"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "32rhzb",
+          "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+          "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+          "source": "arstechnica.com",
+          "engagement": 57,
+          "comments": 10,
+          "created": "2026-11-21T20:03:46.531-06:00",
+          "link": "https://lobste.rs/s/32rhzb",
+          "tags": [
+            "AI/ML"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "32rhzb",
+          "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+          "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+          "source": "arstechnica.com",
+          "engagement": 57,
+          "comments": 10,
+          "created": "2026-11-21T20:03:46.531-06:00",
+          "link": "https://lobste.rs/s/32rhzb",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "15 million web servers on one VM - smoltcp, DPDK, AF_XDP",
+      "url": "https://kapteko.com/15-million-webservers/",
+      "source": "kapteko.com",
+      "platforms": {
+        "reddit": 59
+      },
+      "peak": 59,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1kxq7",
+          "subreddit": "rust",
+          "title": "15 million web servers on one VM - smoltcp, DPDK, AF_XDP",
+          "url": "https://kapteko.com/15-million-webservers/",
+          "source": "kapteko.com",
+          "engagement": 59,
+          "comments": 8,
+          "ratio": 0.8734177215189873,
+          "created": "2026-11-21T01:45:38+00:00",
+          "link": "https://reddit.com/r/rust/comments/1y1kxq7/15_million_web_servers_on_one_vm_smoltcp_dpdk_af/",
+          "flair": null,
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "TODOs JJ Style",
+      "url": "https://bwc9876.dev/blog/jj_todo/",
+      "source": "bwc9876.dev",
+      "platforms": {
+        "lobsters": 57
+      },
+      "peak": 57,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "qxzs4y",
+          "title": "TODOs JJ Style",
+          "url": "https://bwc9876.dev/blog/jj_todo/",
+          "source": "bwc9876.dev",
+          "engagement": 57,
+          "comments": 9,
+          "created": "2026-11-21T09:17:18.956-06:00",
+          "link": "https://lobste.rs/s/qxzs4y",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "qxzs4y",
+          "title": "TODOs JJ Style",
+          "url": "https://bwc9876.dev/blog/jj_todo/",
+          "source": "bwc9876.dev",
+          "engagement": 57,
+          "comments": 9,
+          "created": "2026-11-21T09:17:18.956-06:00",
+          "link": "https://lobste.rs/s/qxzs4y",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "The Hungry Butler Effect: Concealed Commercial Incentives in LLMs",
+      "url": "https://www.researchgate.net/publication/418143113_The_Hungry_Butler_Effect_Concealed_Commercial_Incentives_and_the_Erosion_of_Epistemic_Rigour_in_Large_Language_Models",
+      "source": "researchgate.net",
+      "platforms": {
+        "hn": 54
+      },
+      "peak": 54,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583117",
+          "title": "The Hungry Butler Effect: Concealed Commercial Incentives in LLMs",
+          "url": "https://www.researchgate.net/publication/418143113_The_Hungry_Butler_Effect_Concealed_Commercial_Incentives_and_the_Erosion_of_Epistemic_Rigour_in_Large_Language_Models",
+          "source": "researchgate.net",
+          "engagement": 54,
+          "comments": 20,
+          "created": "2026-11-20T22:18:20Z",
+          "link": "https://news.ycombinator.com/item?id=50583117",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Notes on the discrete Fourier transform (DFT)",
+      "url": "https://eli.thegreenplace.net/2026/notes-on-the-discrete-fourier-transform-dft/",
+      "source": "eli.thegreenplace.net",
+      "platforms": {
+        "hn": 54
+      },
+      "peak": 54,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50596960",
+          "title": "Notes on the discrete Fourier transform (DFT)",
+          "url": "https://eli.thegreenplace.net/2026/notes-on-the-discrete-fourier-transform-dft/",
+          "source": "eli.thegreenplace.net",
+          "engagement": 54,
+          "comments": 7,
+          "created": "2026-11-22T06:52:25Z",
+          "link": "https://news.ycombinator.com/item?id=50596960",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "PostgreSQL 19: A hands-on tour with runnable browser examples",
+      "url": "https://certuvia.com/blog/postgres-19",
+      "source": "certuvia.com",
+      "platforms": {
+        "hn": 49
+      },
+      "peak": 49,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50578117",
+          "title": "PostgreSQL 19: A hands-on tour with runnable browser examples",
+          "url": "https://certuvia.com/blog/postgres-19",
+          "source": "certuvia.com",
+          "engagement": 49,
+          "comments": 4,
+          "created": "2026-11-20T17:08:56Z",
+          "link": "https://news.ycombinator.com/item?id=50578117",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Inkling 2 Mini seems legit! As reported by others, it does seem to try to output everything at once, limited by users' tokens settings. This makes 1-shotting a bit shaky for I2M. Post-training could fix this.",
+      "url": "https://msnab.pages.dev/compare/#a=thinkingmachines-inkling-2-mini&b=unsloth-qwen3-8-27b-nvfp4",
+      "source": "msnab.pages.dev",
+      "platforms": {
+        "reddit": 49
+      },
+      "peak": 49,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1yu0f",
+          "subreddit": "LocalLLaMA",
+          "title": "Inkling 2 Mini seems legit! As reported by others, it does seem to try to output everything at once, limited by users' tokens settings. This makes 1-shotting a bit shaky for I2M. Post-training could fix this.",
+          "url": "https://msnab.pages.dev/compare/#a=thinkingmachines-inkling-2-mini&b=unsloth-qwen3-8-27b-nvfp4",
+          "source": "msnab.pages.dev",
+          "engagement": 49,
+          "comments": 31,
+          "ratio": 0.8656716417910447,
+          "created": "2026-11-21T14:51:47+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1yu0f/inkling_2_mini_seems_legit_as_reported_by_others/",
+          "flair": "Discussion",
+          "tags": []
+        },
+        {
+          "platform": "reddit",
+          "id": "1y191nw",
+          "subreddit": "LocalLLaMA",
+          "title": "Nvidia's recent QAD 27B model seems legit. I just compared it to both Nvidia's (with Peculiar Ragdoll chat template) and Unsloth's NVFP4.",
+          "url": "https://msnab.pages.dev/compare/#a=nvidia-qwen3-8-27b-nvfp4-qad&b=nvidia-qwen3-8-27b-nvfp4",
+          "source": "msnab.pages.dev",
+          "engagement": 36,
+          "comments": 9,
+          "ratio": 0.9285714285714286,
+          "created": "2026-11-20T17:14:42+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y191nw/nvidias_recent_qad_27b_model_seems_legit_i_just/",
+          "flair": "Discussion",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "GrapheneOS made a proof of concept RCS messaging app without Google Messages",
+      "url": "https://twitter.com/GrapheneOS/status/2124158267123233056",
+      "source": "twitter.com",
+      "platforms": {
+        "hn": 47
+      },
+      "peak": 47,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50591780",
+          "title": "GrapheneOS made a proof of concept RCS messaging app without Google Messages",
+          "url": "https://twitter.com/GrapheneOS/status/2124158267123233056",
+          "source": "twitter.com",
+          "engagement": 47,
+          "comments": 8,
+          "created": "2026-11-21T17:54:38Z",
+          "link": "https://news.ycombinator.com/item?id=50591780",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Is the internet falling apart, or do we just notice it more?",
+      "url": "https://www.adriankrebs.ch/blog/how-bad-is-it/",
+      "source": "adriankrebs.ch",
+      "platforms": {
+        "reddit": 47
+      },
+      "peak": 47,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1sktb",
+          "subreddit": "webdev",
+          "title": "Is the internet falling apart, or do we just notice it more?",
+          "url": "https://www.adriankrebs.ch/blog/how-bad-is-it/",
+          "source": "adriankrebs.ch",
+          "engagement": 47,
+          "comments": 25,
+          "ratio": 0.8983050847457628,
+          "created": "2026-11-21T09:00:33+00:00",
+          "link": "https://reddit.com/r/webdev/comments/1y1sktb/is_the_internet_falling_apart_or_do_we_just/",
+          "flair": "Discussion",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "International UN talks on controlling use of autonomous weapons collapse",
+      "url": "https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse",
+      "source": "theguardian.com",
+      "platforms": {
+        "hn": 46
+      },
+      "peak": 46,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50594564",
+          "title": "International UN talks on controlling use of autonomous weapons collapse",
+          "url": "https://www.theguardian.com/technology/2026/nov/21/international-talks-control-ai-autonomous-weapons-collapse",
+          "source": "theguardian.com",
+          "engagement": 46,
+          "comments": 34,
+          "created": "2026-11-21T23:10:21Z",
+          "link": "https://news.ycombinator.com/item?id=50594564",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "A few hours ago Google DeepMind created a math horizon repo",
+      "url": "https://github.com/google-deepmind/math-horizon",
+      "source": "github.com",
+      "platforms": {
+        "hn": 46
+      },
+      "peak": 46,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50582629",
+          "title": "A few hours ago Google DeepMind created a math horizon repo",
+          "url": "https://github.com/google-deepmind/math-horizon",
+          "source": "github.com",
+          "engagement": 46,
+          "comments": 32,
+          "created": "2026-11-20T21:42:21Z",
+          "link": "https://news.ycombinator.com/item?id=50582629",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "The Engineering Manager's role is under attack (again)",
+      "url": "https://www.manager.dev/newsletter/the-engineering-manager-s-role-is-under-attack-again",
+      "source": "manager.dev",
+      "platforms": {
+        "hn": 43
+      },
+      "peak": 43,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50597014",
+          "title": "The Engineering Manager's role is under attack (again)",
+          "url": "https://www.manager.dev/newsletter/the-engineering-manager-s-role-is-under-attack-again",
+          "source": "manager.dev",
+          "engagement": 43,
+          "comments": 80,
+          "created": "2026-11-22T07:01:00Z",
+          "link": "https://news.ycombinator.com/item?id=50597014",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "The Emergence of Inequality in the Czech Corded Ware Culture",
+      "url": "https://www.jna.uni-kiel.de/index.php/jna/article/view/1560/1746",
+      "source": "jna.uni-kiel.de",
+      "platforms": {
+        "hn": 41
+      },
+      "peak": 41,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50593637",
+          "title": "The Emergence of Inequality in the Czech Corded Ware Culture",
+          "url": "https://www.jna.uni-kiel.de/index.php/jna/article/view/1560/1746",
+          "source": "jna.uni-kiel.de",
+          "engagement": 41,
+          "comments": 20,
+          "created": "2026-11-21T21:06:14Z",
+          "link": "https://news.ycombinator.com/item?id=50593637",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Since last year, we asked: \"What if AI solved the Riemann Hypothesis?\"",
+      "url": "https://www.youtube.com/watch?v=zqzk43bSdDI",
+      "source": "youtube.com",
+      "platforms": {
+        "hn": 41
+      },
+      "peak": 41,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50595812",
+          "title": "Since last year, we asked: \"What if AI solved the Riemann Hypothesis?\"",
+          "url": "https://www.youtube.com/watch?v=zqzk43bSdDI",
+          "source": "youtube.com",
+          "engagement": 41,
+          "comments": 14,
+          "created": "2026-11-22T03:06:35Z",
+          "link": "https://news.ycombinator.com/item?id=50595812",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Visited links are purple",
+      "url": "https://dbushell.com/2026/11/16/visited-links/",
+      "source": "dbushell.com",
+      "platforms": {
+        "lobsters": 41
+      },
+      "peak": 41,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "hcahbx",
+          "title": "Visited links are purple",
+          "url": "https://dbushell.com/2026/11/16/visited-links/",
+          "source": "dbushell.com",
+          "engagement": 41,
+          "comments": 10,
+          "created": "2026-11-20T03:58:05.152-06:00",
+          "link": "https://lobste.rs/s/hcahbx",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "hcahbx",
+          "title": "Visited links are purple",
+          "url": "https://dbushell.com/2026/11/16/visited-links/",
+          "source": "dbushell.com",
+          "engagement": 41,
+          "comments": 10,
+          "created": "2026-11-20T03:58:05.152-06:00",
+          "link": "https://lobste.rs/s/hcahbx",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "AI may have solved the most important problem in mathematics",
+      "url": "https://www.economist.com/science-and-technology/2026/11/20/ai-may-have-solved-the-most-important-problem-in-mathematics",
+      "source": "economist.com",
+      "platforms": {
+        "hn": 40
+      },
+      "peak": 40,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583445",
+          "title": "AI may have solved the most important problem in mathematics",
+          "url": "https://www.economist.com/science-and-technology/2026/11/20/ai-may-have-solved-the-most-important-problem-in-mathematics",
+          "source": "economist.com",
+          "engagement": 40,
+          "comments": 7,
+          "created": "2026-11-20T22:46:59Z",
+          "link": "https://news.ycombinator.com/item?id=50583445",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "port scanning for mojang",
+      "url": "https://sipacid.com/blog/port-scanning-for-mojang/",
+      "source": "sipacid.com",
+      "platforms": {
+        "lobsters": 40
+      },
+      "peak": 40,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "et5q0q",
+          "title": "port scanning for mojang",
+          "url": "https://sipacid.com/blog/port-scanning-for-mojang/",
+          "source": "sipacid.com",
+          "engagement": 40,
+          "comments": 5,
+          "created": "2026-11-21T17:40:51.912-06:00",
+          "link": "https://lobste.rs/s/et5q0q",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "et5q0q",
+          "title": "port scanning for mojang",
+          "url": "https://sipacid.com/blog/port-scanning-for-mojang/",
+          "source": "sipacid.com",
+          "engagement": 40,
+          "comments": 5,
+          "created": "2026-11-21T17:40:51.912-06:00",
+          "link": "https://lobste.rs/s/et5q0q",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Show HN: I made a PS1 style racing game",
+      "url": "https://outpostracer.com",
+      "source": "outpostracer.com",
+      "platforms": {
+        "hn": 38
+      },
+      "peak": 38,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50589184",
+          "title": "Show HN: I made a PS1 style racing game",
+          "url": "https://outpostracer.com",
+          "source": "outpostracer.com",
+          "engagement": 38,
+          "comments": 29,
+          "created": "2026-11-21T13:47:45Z",
+          "link": "https://news.ycombinator.com/item?id=50589184",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Merkle Tree Certificates",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/",
+      "source": "datatracker.ietf.org",
+      "platforms": {
+        "hn": 38
+      },
+      "peak": 38,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50583134",
+          "title": "Merkle Tree Certificates",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/",
+          "source": "datatracker.ietf.org",
+          "engagement": 38,
+          "comments": 13,
+          "created": "2026-11-20T22:19:23Z",
+          "link": "https://news.ycombinator.com/item?id=50583134",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Together.ai: Prompt Leakage for Requests",
+      "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+      "source": "together.ai",
+      "platforms": {
+        "hn": 37
+      },
+      "peak": 37,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50595816",
+          "title": "Together.ai: Prompt Leakage for Requests",
+          "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+          "source": "together.ai",
+          "engagement": 37,
+          "comments": 8,
+          "created": "2026-11-22T03:07:27Z",
+          "link": "https://news.ycombinator.com/item?id=50595816",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "I Don't Trust Visual Recordings Anymore. But One Day I Will Again",
+      "url": "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
+      "source": "spectrum.ieee.org",
+      "platforms": {
+        "hn": 36
+      },
+      "peak": 36,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50584429",
+          "title": "I Don't Trust Visual Recordings Anymore. But One Day I Will Again",
+          "url": "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
+          "source": "spectrum.ieee.org",
+          "engagement": 36,
+          "comments": 14,
+          "created": "2026-11-21T00:33:40Z",
+          "link": "https://news.ycombinator.com/item?id=50584429",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Judge: DHS's Seizure Of Immigration Lawyer's Phone Likely Violated 1st Amendment",
+      "url": "https://www.techdirt.com/2026/11/20/judge-says-dhss-seizure-of-an-immigration-lawyers-phone-likely-violated-the-first-amendment/",
+      "source": "techdirt.com",
+      "platforms": {
+        "hn": 36
+      },
+      "peak": 36,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50580377",
+          "title": "Judge: DHS's Seizure Of Immigration Lawyer's Phone Likely Violated 1st Amendment",
+          "url": "https://www.techdirt.com/2026/11/20/judge-says-dhss-seizure-of-an-immigration-lawyers-phone-likely-violated-the-first-amendment/",
+          "source": "techdirt.com",
+          "engagement": 36,
+          "comments": 1,
+          "created": "2026-11-20T19:21:24Z",
+          "link": "https://news.ycombinator.com/item?id=50580377",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Making neurons by hand",
+      "url": "https://vgel.me/notebook/making-neurons-by-hand/",
+      "source": "vgel.me",
+      "platforms": {
+        "reddit": 36
+      },
+      "peak": 36,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1qhqs",
+          "subreddit": "LocalLLaMA",
+          "title": "Making neurons by hand",
+          "url": "https://vgel.me/notebook/making-neurons-by-hand/",
+          "source": "vgel.me",
+          "engagement": 36,
+          "comments": 3,
+          "ratio": 0.95,
+          "created": "2026-11-21T06:48:52+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1qhqs/making_neurons_by_hand/",
+          "flair": "Resources",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Teenage Engineering EP/BC–1 professional CD player",
+      "url": "https://teenage.engineering/products/bc-1",
+      "source": "teenage.engineering",
+      "platforms": {
+        "hn": 35
+      },
+      "peak": 35,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50577603",
+          "title": "Teenage Engineering EP/BC–1 professional CD player",
+          "url": "https://teenage.engineering/products/bc-1",
+          "source": "teenage.engineering",
+          "engagement": 35,
+          "comments": 14,
+          "created": "2026-11-20T16:44:58Z",
+          "link": "https://news.ycombinator.com/item?id=50577603",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Combatting adversarial distillation",
+      "url": "https://openai.com/index/combatting-adversarial-distillation/",
+      "source": "openai.com",
+      "platforms": {
+        "hn": 34
+      },
+      "peak": 34,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581242",
+          "title": "Combatting adversarial distillation",
+          "url": "https://openai.com/index/combatting-adversarial-distillation/",
+          "source": "openai.com",
+          "engagement": 34,
+          "comments": 51,
+          "created": "2026-11-20T20:11:14Z",
+          "link": "https://news.ycombinator.com/item?id=50581242",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Reverse Engineering my cat's litter box",
+      "url": "https://master--ytulsiani.netlify.app/blog/furrytails/",
+      "source": "master--ytulsiani.netlify.app",
+      "platforms": {
+        "hn": 34
+      },
+      "peak": 34,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581165",
+          "title": "Reverse Engineering my cat's litter box",
+          "url": "https://master--ytulsiani.netlify.app/blog/furrytails/",
+          "source": "master--ytulsiani.netlify.app",
+          "engagement": 34,
+          "comments": 13,
+          "created": "2026-11-20T20:07:14Z",
+          "link": "https://news.ycombinator.com/item?id=50581165",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Army delays detonating \"catastrophically hazardous\" lead azide amid fear, anger",
+      "url": "https://arstechnica.com/science/2026/11/outrage-questions-swirl-as-army-delays-blowing-up-stockpile-of-toxic-lead-azide/",
+      "source": "arstechnica.com",
+      "platforms": {
+        "hn": 33
+      },
+      "peak": 33,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50581060",
+          "title": "Army delays detonating \"catastrophically hazardous\" lead azide amid fear, anger",
+          "url": "https://arstechnica.com/science/2026/11/outrage-questions-swirl-as-army-delays-blowing-up-stockpile-of-toxic-lead-azide/",
+          "source": "arstechnica.com",
+          "engagement": 33,
+          "comments": 12,
+          "created": "2026-11-20T20:01:48Z",
+          "link": "https://news.ycombinator.com/item?id=50581060",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Anthropic's IPO bank closed position meant to stabilize stock",
+      "url": "https://www.reuters.com/markets/us/anthropics-ipo-bank-closed-position-meant-stabilize-stock-removing-source-2026-11-20",
+      "source": "reuters.com",
+      "platforms": {
+        "hn": 33
+      },
+      "peak": 33,
+      "primary_platform": "hn",
+      "members": [
+        {
+          "platform": "hn",
+          "id": "50588647",
+          "title": "Anthropic's IPO bank closed position meant to stabilize stock",
+          "url": "https://www.reuters.com/markets/us/anthropics-ipo-bank-closed-position-meant-stabilize-stock-removing-source-2026-11-20",
+          "source": "reuters.com",
+          "engagement": 33,
+          "comments": 1,
+          "created": "2026-11-21T12:43:24Z",
+          "link": "https://news.ycombinator.com/item?id=50588647",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Alice v0.6.0",
+      "url": "https://www.alicecaml.org/blog/alice-v0-6-0/",
+      "source": "alicecaml.org",
+      "platforms": {
+        "lobsters": 27
+      },
+      "peak": 27,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "18c0lq",
+          "title": "Alice v0.6.0",
+          "url": "https://www.alicecaml.org/blog/alice-v0-6-0/",
+          "source": "alicecaml.org",
+          "engagement": 27,
+          "comments": 4,
+          "created": "2026-11-20T10:44:09.585-06:00",
+          "link": "https://lobste.rs/s/18c0lq",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "18c0lq",
+          "title": "Alice v0.6.0",
+          "url": "https://www.alicecaml.org/blog/alice-v0-6-0/",
+          "source": "alicecaml.org",
+          "engagement": 27,
+          "comments": 4,
+          "created": "2026-11-20T10:44:09.585-06:00",
+          "link": "https://lobste.rs/s/18c0lq",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Vulkan Boost for Inkling 2 Mini - vulkan : support non-contiguous src in SCALE by Revertron · Pull Request #32735 · ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32735",
+      "source": "github.com",
+      "platforms": {
+        "reddit": 26
+      },
+      "peak": 26,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y2jw0k",
+          "subreddit": "LocalLLaMA",
+          "title": "Vulkan Boost for Inkling 2 Mini - vulkan : support non-contiguous src in SCALE by Revertron · Pull Request #32735 · ggml-org/llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32735",
+          "source": "github.com",
+          "engagement": 26,
+          "comments": 5,
+          "ratio": 0.9642857142857143,
+          "created": "2026-11-22T07:54:14+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y2jw0k/vulkan_boost_for_inkling_2_mini_vulkan_support/",
+          "flair": "Discussion",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Probabilistic data structures in Go, part 2",
+      "url": "https://antonz.org/probabilistic-data-structures-2/",
+      "source": "antonz.org",
+      "platforms": {
+        "lobsters": 26
+      },
+      "peak": 26,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "hcofqi",
+          "title": "Probabilistic data structures in Go, part 2",
+          "url": "https://antonz.org/probabilistic-data-structures-2/",
+          "source": "antonz.org",
+          "engagement": 26,
+          "comments": 1,
+          "created": "2026-11-21T07:18:02.362-06:00",
+          "link": "https://lobste.rs/s/hcofqi",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "hcofqi",
+          "title": "Probabilistic data structures in Go, part 2",
+          "url": "https://antonz.org/probabilistic-data-structures-2/",
+          "source": "antonz.org",
+          "engagement": 26,
+          "comments": 1,
+          "created": "2026-11-21T07:18:02.362-06:00",
+          "link": "https://lobste.rs/s/hcofqi",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "NixOS bring-up on an Alibaba RISC-V board",
+      "url": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+      "source": "feyor.sh",
+      "platforms": {
+        "lobsters": 22
+      },
+      "peak": 22,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "6jloca",
+          "title": "NixOS bring-up on an Alibaba RISC-V board",
+          "url": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+          "source": "feyor.sh",
+          "engagement": 22,
+          "comments": 3,
+          "created": "2026-11-21T18:30:07.226-06:00",
+          "link": "https://lobste.rs/s/6jloca",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "6jloca",
+          "title": "NixOS bring-up on an Alibaba RISC-V board",
+          "url": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+          "source": "feyor.sh",
+          "engagement": 22,
+          "comments": 3,
+          "created": "2026-11-21T18:30:07.226-06:00",
+          "link": "https://lobste.rs/s/6jloca",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "How to make shell scripts invisible to kernel monitoring (HackTricks - Static embedded-shell execution)",
+      "url": "https://hacktricks.wiki/en/generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.html#static-embedded-shell-execution",
+      "source": "hacktricks.wiki",
+      "platforms": {
+        "reddit": 20
+      },
+      "peak": 20,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y246bs",
+          "subreddit": "programming",
+          "title": "How to make shell scripts invisible to kernel monitoring (HackTricks - Static embedded-shell execution)",
+          "url": "https://hacktricks.wiki/en/generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.html#static-embedded-shell-execution",
+          "source": "hacktricks.wiki",
+          "engagement": 20,
+          "comments": 13,
+          "ratio": 0.6666666666666666,
+          "created": "2026-11-21T18:40:24+00:00",
+          "link": "https://reddit.com/r/programming/comments/1y246bs/how_to_make_shell_scripts_invisible_to_kernel/",
+          "flair": null,
+          "tags": [
+            "SWE",
+            "DevTools"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE",
+        "DevTools"
+      ]
+    },
+    {
+      "title": "How I Got Postgres into a Single Binary",
+      "url": "https://progrium.xyz/articles/2026/single-binary-postgres",
+      "source": "progrium.xyz",
+      "platforms": {
+        "lobsters": 19
+      },
+      "peak": 19,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "pvylnk",
+          "title": "How I Got Postgres into a Single Binary",
+          "url": "https://progrium.xyz/articles/2026/single-binary-postgres",
+          "source": "progrium.xyz",
+          "engagement": 19,
+          "comments": 3,
+          "created": "2026-11-21T13:32:22.642-06:00",
+          "link": "https://lobste.rs/s/pvylnk",
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "pvylnk",
+          "title": "How I Got Postgres into a Single Binary",
+          "url": "https://progrium.xyz/articles/2026/single-binary-postgres",
+          "source": "progrium.xyz",
+          "engagement": 19,
+          "comments": 3,
+          "created": "2026-11-21T13:32:22.642-06:00",
+          "link": "https://lobste.rs/s/pvylnk",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Microsoft 365 Outage - Post Incident Report",
+      "url": "https://tianyin.github.io/misc/pir_microsoft_365_11-12-2026.pdf",
+      "source": "tianyin.github.io",
+      "platforms": {
+        "lobsters": 19
+      },
+      "peak": 19,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "becitz",
+          "title": "Microsoft 365 Outage - Post Incident Report",
+          "url": "https://tianyin.github.io/misc/pir_microsoft_365_11-12-2026.pdf",
+          "source": "tianyin.github.io",
+          "engagement": 19,
+          "comments": 7,
+          "created": "2026-11-21T06:22:47.193-06:00",
+          "link": "https://lobste.rs/s/becitz",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "becitz",
+          "title": "Microsoft 365 Outage - Post Incident Report",
+          "url": "https://tianyin.github.io/misc/pir_microsoft_365_11-12-2026.pdf",
+          "source": "tianyin.github.io",
+          "engagement": 19,
+          "comments": 7,
+          "created": "2026-11-21T06:22:47.193-06:00",
+          "link": "https://lobste.rs/s/becitz",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "C++26 is done (again)! — Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)",
+      "url": "https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/",
+      "source": "herbsutter.com",
+      "platforms": {
+        "lobsters": 18
+      },
+      "peak": 18,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "fjueso",
+          "title": "C++26 is done (again)! — Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)",
+          "url": "https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/",
+          "source": "herbsutter.com",
+          "engagement": 18,
+          "comments": 25,
+          "created": "2026-11-21T07:57:53.737-06:00",
+          "link": "https://lobste.rs/s/fjueso",
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "fjueso",
+          "title": "C++26 is done (again)! — Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)",
+          "url": "https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/",
+          "source": "herbsutter.com",
+          "engagement": 18,
+          "comments": 25,
+          "created": "2026-11-21T07:57:53.737-06:00",
+          "link": "https://lobste.rs/s/fjueso",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    },
+    {
+      "title": "Inventing Your Own Math As A Computer Programmer",
+      "url": "https://leetarxiv.substack.com/p/inventing-your-own-math-as-a-computer-programmer?r=2at73k&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+      "source": "leetarxiv.substack.com",
+      "platforms": {
+        "reddit": 17
+      },
+      "peak": 17,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1ygym",
+          "subreddit": "programming",
+          "title": "Inventing Your Own Math As A Computer Programmer",
+          "url": "https://leetarxiv.substack.com/p/inventing-your-own-math-as-a-computer-programmer?r=2at73k&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+          "source": "leetarxiv.substack.com",
+          "engagement": 17,
+          "comments": 25,
+          "ratio": 0.5765765765765766,
+          "created": "2026-11-21T14:34:56+00:00",
+          "link": "https://reddit.com/r/programming/comments/1y1ygym/inventing_your_own_math_as_a_computer_programmer/",
+          "flair": null,
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "DaisyRose-27B: a drop-in RL fine-tune of Qwen3.8-27B - I compared it against the base Qwen 3.8-27B model with same settings",
+      "url": "https://llm-bench.io/benchmarks/cmwp2wz9m00db01qbt3ctwtq9",
+      "source": "llm-bench.io",
+      "platforms": {
+        "reddit": 15
+      },
+      "peak": 15,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y1wpv9",
+          "subreddit": "LocalLLaMA",
+          "title": "DaisyRose-27B: a drop-in RL fine-tune of Qwen3.8-27B - I compared it against the base Qwen 3.8-27B model with same settings",
+          "url": "https://llm-bench.io/benchmarks/cmwp2wz9m00db01qbt3ctwtq9",
+          "source": "llm-bench.io",
+          "engagement": 15,
+          "comments": 6,
+          "ratio": 0.8571428571428571,
+          "created": "2026-11-21T13:09:57+00:00",
+          "link": "https://reddit.com/r/LocalLLaMA/comments/1y1wpv9/daisyrose27b_a_dropin_rl_finetune_of_qwen3827b_i/",
+          "flair": "Discussion",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "ocLTL: LTL Realizability and Synthesis Modulo ω-Categorical Structures",
+      "url": "https://arxiv.org/abs/2605.12539",
+      "source": "arxiv.org",
+      "platforms": {
+        "reddit": 15
+      },
+      "peak": 15,
+      "primary_platform": "reddit",
+      "members": [
+        {
+          "platform": "reddit",
+          "id": "1y2ewx8",
+          "subreddit": "programming",
+          "title": "ocLTL: LTL Realizability and Synthesis Modulo ω-Categorical Structures",
+          "url": "https://arxiv.org/abs/2605.12539",
+          "source": "arxiv.org",
+          "engagement": 15,
+          "comments": 2,
+          "ratio": 0.7142857142857143,
+          "created": "2026-11-22T03:07:42+00:00",
+          "link": "https://reddit.com/r/programming/comments/1y2ewx8/ocltl_ltl_realizability_and_synthesis_modulo/",
+          "flair": null,
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "Changes on freedesktop.org",
+      "url": "https://blog.tenstral.net/2026/11/new-fdo-website.html",
+      "source": "blog.tenstral.net",
+      "platforms": {
+        "lobsters": 10
+      },
+      "peak": 10,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "p5zsx4",
+          "title": "Changes on freedesktop.org",
+          "url": "https://blog.tenstral.net/2026/11/new-fdo-website.html",
+          "source": "blog.tenstral.net",
+          "engagement": 10,
+          "comments": 4,
+          "created": "2026-11-21T05:41:23.942-06:00",
+          "link": "https://lobste.rs/s/p5zsx4",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "p5zsx4",
+          "title": "Changes on freedesktop.org",
+          "url": "https://blog.tenstral.net/2026/11/new-fdo-website.html",
+          "source": "blog.tenstral.net",
+          "engagement": 10,
+          "comments": 4,
+          "created": "2026-11-21T05:41:23.942-06:00",
+          "link": "https://lobste.rs/s/p5zsx4",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "How 2 Security Research (MLG)",
+      "url": "https://www.youtube.com/watch?v=dXQ_9WN6KLQ",
+      "source": "youtube.com",
+      "platforms": {
+        "lobsters": 8
+      },
+      "peak": 8,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "emymet",
+          "title": "How 2 Security Research (MLG)",
+          "url": "https://www.youtube.com/watch?v=dXQ_9WN6KLQ",
+          "source": "youtube.com",
+          "engagement": 8,
+          "comments": 3,
+          "created": "2026-11-21T10:57:15.685-06:00",
+          "link": "https://lobste.rs/s/emymet",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "emymet",
+          "title": "How 2 Security Research (MLG)",
+          "url": "https://www.youtube.com/watch?v=dXQ_9WN6KLQ",
+          "source": "youtube.com",
+          "engagement": 8,
+          "comments": 3,
+          "created": "2026-11-21T10:57:15.685-06:00",
+          "link": "https://lobste.rs/s/emymet",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "GhostScript CVE 2026-125396: \"Upload2Shell\"",
+      "url": "https://pwn.ai/upload2shell/research.html",
+      "source": "pwn.ai",
+      "platforms": {
+        "lobsters": 4
+      },
+      "peak": 4,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "n5i1ds",
+          "title": "GhostScript CVE 2026-125396: \"Upload2Shell\"",
+          "url": "https://pwn.ai/upload2shell/research.html",
+          "source": "pwn.ai",
+          "engagement": 4,
+          "comments": 4,
+          "created": "2026-11-21T18:52:23.423-06:00",
+          "link": "https://lobste.rs/s/n5i1ds",
+          "tags": [
+            "AI/ML"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "n5i1ds",
+          "title": "GhostScript CVE 2026-125396: \"Upload2Shell\"",
+          "url": "https://pwn.ai/upload2shell/research.html",
+          "source": "pwn.ai",
+          "engagement": 4,
+          "comments": 4,
+          "created": "2026-11-21T18:52:23.423-06:00",
+          "link": "https://lobste.rs/s/n5i1ds",
+          "tags": [
+            "AI/ML"
+          ]
+        }
+      ],
+      "tags": [
+        "AI/ML"
+      ]
+    },
+    {
+      "title": "Fixing Google’s Feedburner problem, and caching that half works",
+      "url": "https://joshua.hu/fixing-google-feedburner-cache-problem-atom-rss",
+      "source": "joshua.hu",
+      "platforms": {
+        "lobsters": 3
+      },
+      "peak": 3,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "nbtm5j",
+          "title": "Fixing Google’s Feedburner problem, and caching that half works",
+          "url": "https://joshua.hu/fixing-google-feedburner-cache-problem-atom-rss",
+          "source": "joshua.hu",
+          "engagement": 3,
+          "comments": 0,
+          "created": "2026-11-22T06:30:56.181-06:00",
+          "link": "https://lobste.rs/s/nbtm5j",
+          "tags": []
+        },
+        {
+          "platform": "lobsters",
+          "id": "nbtm5j",
+          "title": "Fixing Google’s Feedburner problem, and caching that half works",
+          "url": "https://joshua.hu/fixing-google-feedburner-cache-problem-atom-rss",
+          "source": "joshua.hu",
+          "engagement": 3,
+          "comments": 0,
+          "created": "2026-11-22T06:30:56.181-06:00",
+          "link": "https://lobste.rs/s/nbtm5j",
+          "tags": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "title": "What If Netscape Did SSL the HTTP Way?",
+      "url": "https://owl.billpg.com/what-if-netscape-did-ssl-the-http-way/",
+      "source": "owl.billpg.com",
+      "platforms": {
+        "lobsters": 2
+      },
+      "peak": 2,
+      "primary_platform": "lobsters",
+      "members": [
+        {
+          "platform": "lobsters",
+          "id": "yhl0jk",
+          "title": "What If Netscape Did SSL the HTTP Way?",
+          "url": "https://owl.billpg.com/what-if-netscape-did-ssl-the-http-way/",
+          "source": "owl.billpg.com",
+          "engagement": 2,
+          "comments": 0,
+          "created": "2026-11-22T08:48:20.739-06:00",
+          "link": "https://lobste.rs/s/yhl0jk",
+          "tags": [
+            "SWE"
+          ]
+        },
+        {
+          "platform": "lobsters",
+          "id": "yhl0jk",
+          "title": "What If Netscape Did SSL the HTTP Way?",
+          "url": "https://owl.billpg.com/what-if-netscape-did-ssl-the-http-way/",
+          "source": "owl.billpg.com",
+          "engagement": 2,
+          "comments": 0,
+          "created": "2026-11-22T08:48:20.739-06:00",
+          "link": "https://lobste.rs/s/yhl0jk",
+          "tags": [
+            "SWE"
+          ]
+        }
+      ],
+      "tags": [
+        "SWE"
+      ]
+    }
+  ]
+}
