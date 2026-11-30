@@ -278,17 +278,20 @@ const GravityChart: React.FC<GravityChartProps> = ({ dataUrl, title = 'Gravity A
             →
           </span>
           <span className="gravity-chart-readout-item current">
-            <span className="gravity-chart-readout-label">Now</span>
+            <span className="gravity-chart-readout-label">Current</span>
             <span className="gravity-chart-readout-value">{grav(series.last.sg)}</span>
           </span>
           {tempBlock && (
             <span className="gravity-chart-readout-item temp">
-              <span className="gravity-chart-readout-label">Tilt</span>
+              <span className="gravity-chart-readout-label">Temp</span>
               <span className="gravity-chart-readout-value">{tempBlock.lastTemp.toFixed(1)}°F</span>
             </span>
           )}
           {drop !== null && drop > 0 && (
-            <span className="gravity-chart-drop">{(drop * 1000).toFixed(0)} pts</span>
+            <span className="gravity-chart-readout-item drop">
+              <span className="gravity-chart-readout-label">Burned</span>
+              <span className="gravity-chart-readout-value">{(drop * 1000).toFixed(0)} pts</span>
+            </span>
           )}
         </div>
       </div>

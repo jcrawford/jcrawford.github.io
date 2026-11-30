@@ -40,8 +40,12 @@ html.hm-dark .gravity-chart-head h2 {
 .gravity-chart-readout {
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
+  gap: 1.5rem;
   font-variant-numeric: tabular-nums;
+}
+
+.gravity-chart-readout-arrow {
+  margin: 0 -0.75rem;
 }
 
 .gravity-chart-readout-item {
@@ -78,19 +82,20 @@ html.hm-dark .gravity-chart-readout-value {
 .gravity-chart-readout-arrow {
   color: var(--hybridmag-color-text-light, #9ca3af);
   font-size: 1rem;
+  display: flex;
+  align-items: center;
 }
 
 .gravity-chart-drop {
-  /* Sits at the far right of the readout row, after the Tilt reading. */
-  margin-left: 0.15rem;
-  font-size: 0.72rem;
-  font-weight: 600;
+  /* The chip now uses the readout-item layout for labels/values. */
+}
+
+.gravity-chart-readout-item.drop .gravity-chart-readout-value {
   color: #16a34a;
-  background: rgba(34, 197, 94, 0.14);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  align-self: center;
+}
+
+html.hm-dark .gravity-chart-readout-item.drop .gravity-chart-readout-value {
+  color: #4ade80;
 }
 
 html.hm-dark .gravity-chart-drop {
