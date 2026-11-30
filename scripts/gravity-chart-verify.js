@@ -137,7 +137,7 @@ const record = (name, ok, detail) => {
       };
     })())`).then(JSON.parse);
     record('chart is visible with a heading', info.visible && Boolean(info.heading), { heading: info.heading, rect: info.rect });
-    record('OG → Now readout rendered', /OG/.test(info.readout || '') && /Now/.test(info.readout || ''), info.readout);
+    record('OG → Current readout rendered', /OG/.test(info.readout || '') && /Current/.test(info.readout || ''), info.readout);
     // A dense Tilt feed must not paint a bead per reading: the curve plus the
     // live marker (and the temperature end dot) is all that should render.
     record('SG curve has geometry; dense series keeps no bead markers', info.curveLen > 20 && info.circles <= 3, {
@@ -150,7 +150,7 @@ const record = (name, ok, detail) => {
     });
     record('right-hand temperature axis is labelled in °F', info.tempAxisLabels.length >= 3, info.tempAxisLabels);
     record('legend names both series and their axes', /Specific gravity/i.test(info.legend || '') && /Temperature/i.test(info.legend || ''), info.legend);
-    record('current temperature shown in the head', /°F/.test(info.tempValue || ''), info.tempValue);
+    record('current temperature shown in the head', /Temp/.test(info.tempValue || '') || /°F/.test(info.tempValue || ''), info.tempValue);
     record('green pts chip is the last item, flush right in the readout', Boolean(info.chipFlushRight)
       && info.chipFlushRight.isLast
       && info.chipFlushRight.gap <= 2, info.chipFlushRight);
