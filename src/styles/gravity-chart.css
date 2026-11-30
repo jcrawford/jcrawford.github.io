@@ -81,6 +81,8 @@ html.hm-dark .gravity-chart-readout-value {
 }
 
 .gravity-chart-drop {
+  /* Sits at the far right of the readout row, after the Tilt reading. */
+  margin-left: 0.15rem;
   font-size: 0.72rem;
   font-weight: 600;
   color: #16a34a;
