@@ -277,7 +277,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
   const sgStatLabel = inPrimary ? 'Current' : 'Specific';
   const sgLegendLabel = inPrimary ? 'Current gravity (left)' : 'Specific gravity (left)';
   const axisLabel = [
-    `${title}: ${inPrimary ? 'current' : 'specific'} gravity ${doc.og ? grav(doc.og) : '—'} to ${grav(series.last.sg)}`,
+    `${title}: ${doc.og ? grav(doc.og) : '—'} to ${grav(series.last.sg)}`,
     tempBlock ? `, temperature ${tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit` : '',
     doc.fgTarget ? `, final gravity after backsweetening ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
   ].join('');
