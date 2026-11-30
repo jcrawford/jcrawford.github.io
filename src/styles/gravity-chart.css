@@ -14,9 +14,9 @@ html.hm-dark .gravity-chart {
 
 .gravity-chart-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
   flex-wrap: wrap;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
@@ -41,20 +41,22 @@ html.hm-dark .gravity-chart-head h2 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  width: 100%;
   font-variant-numeric: tabular-nums;
-}
-
-.gravity-chart-readout-arrow {
-  margin: 0 -0.75rem;
 }
 
 .gravity-chart-readout-item {
   display: flex;
   flex-direction: column;
   line-height: 1.1;
-  align-items: center;
-  flex: 1;
-  text-align: center;
+  align-items: flex-start;
+  flex: 0 1 auto;
+}
+
+/* Last stat anchors the right edge of the header. */
+.gravity-chart-readout-item:last-child {
+  align-items: flex-end;
+  text-align: right;
 }
 
 .gravity-chart-readout-label {
@@ -85,8 +87,6 @@ html.hm-dark .gravity-chart-readout-value {
 .gravity-chart-readout-arrow {
   color: var(--hybridmag-color-text-light, #9ca3af);
   font-size: 1rem;
-  display: flex;
-  align-items: center;
 }
 
 .gravity-chart-drop {

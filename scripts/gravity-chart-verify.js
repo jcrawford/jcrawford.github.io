@@ -116,13 +116,28 @@ const record = (name, ok, detail) => {
           ? sec.querySelector('.gravity-chart-readout-item.temp').textContent.replace(/\\s+/g, ' ').trim() : null,
         legend: sec.querySelector('.gravity-chart-legend')
           ? sec.querySelector('.gravity-chart-legend').textContent.replace(/\\s+/g, ' ').trim() : null,
-        chipFlushRight: (() => {
+        readoutLayout: (() => {
           const readout = sec.querySelector('.gravity-chart-readout');
-          const chip = sec.querySelector('.gravity-chart-drop');
-          if (!readout || !chip) return null;
+          if (!readout) return null;
+          const head = sec.querySelector('.gravity-chart-head').getBoundingClientRect();
           const rb = readout.getBoundingClientRect();
-          const cb = chip.getBoundingClientRect();
-          return { isLast: readout.lastElementChild === chip, gap: Math.round(rb.right - cb.right) };
+          const items = [...readout.querySelectorAll('.gravity-chart-readout-item')].map((i) =>
+            i.getBoundingClientRect()
+          );
+          const gaps = [];
+          for (let i = 0; i < items.length - 1; i += 1) {
+            gaps.push(Math.round(items[i + 1].left - items[i].right));
+          }
+          return {
+            labels: [...readout.querySelectorAll('.gravity-chart-readout-label')].map((l) => l.textContent.trim()),
+            itemCount: items.length,
+            gaps,
+            gapsEqual: gaps.length > 0 && Math.max(...gaps) - Math.min(...gaps) <= 2,
+            firstFlush: items.length > 0 && Math.abs(items[0].left - rb.left) <= 1,
+            lastFlush: items.length > 0 && Math.abs(items[items.length - 1].right - rb.right) <= 1,
+            spansHead: Math.abs(rb.left - head.left) <= 1 && Math.abs(rb.right - head.right) <= 1,
+            hasArrow: Boolean(readout.querySelector('.gravity-chart-readout-arrow')),
+          };
         })(),
         fgLabelRightPct: (() => {
           const svg = sec.querySelector('svg');
@@ -151,9 +166,15 @@ const record = (name, ok, detail) => {
     record('right-hand temperature axis is labelled in °F', info.tempAxisLabels.length >= 3, info.tempAxisLabels);
     record('legend names both series and their axes', /Specific gravity/i.test(info.legend || '') && /Temperature/i.test(info.legend || ''), info.legend);
     record('current temperature shown in the head', /Temp/.test(info.tempValue || '') || /°F/.test(info.tempValue || ''), info.tempValue);
-    record('green pts chip is the last item, flush right in the readout', Boolean(info.chipFlushRight)
-      && info.chipFlushRight.isLast
-      && info.chipFlushRight.gap <= 2, info.chipFlushRight);
+    const rl = info.readoutLayout || {};
+    record('readout labels read OG / Current / Temp / Burned', /Current/.test((rl.labels || []).join(' '))
+      && /Temp/.test((rl.labels || []).join(' '))
+      && /Burned/.test((rl.labels || []).join(' ')), rl.labels);
+    record('readout stats are evenly spaced and span the whole header', Boolean(rl.gapsEqual)
+      && Boolean(rl.firstFlush)
+      && Boolean(rl.lastFlush)
+      && Boolean(rl.spansHead), { gaps: rl.gaps, firstFlush: rl.firstFlush, lastFlush: rl.lastFlush, spansHead: rl.spansHead });
+    record('no arrow between OG and Current', rl.hasArrow === false, { hasArrow: rl.hasArrow });
     record('FG target label sits at the right edge of the plot', (info.fgLabelRightPct || 0) >= 82, { rightPct: info.fgLabelRightPct });
     record('footer reports reading count + last update', /reading/.test(info.foot || ''), info.foot);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
