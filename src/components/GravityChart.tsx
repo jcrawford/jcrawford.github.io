@@ -218,6 +218,38 @@ const GravityChart: React.FC<GravityChartProps> = ({
     const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${y(p.sg).toFixed(1)}`).join(' ');
     const last = points[points.length - 1];
 
+    // ---- gaps in the log ----
+    // A Tilt logs every ~15 min. When the device's sync dies there can be hours
+    // with no readings at all (Bee Sting batch 2 lost 18h overnight). Drawing one
+    // continuous line across such a hole invents a smooth decline that never
+    // happened, so the series is split into segments and the hole is bridged
+    // with a dashed line: solid = measured, dashed = no data.
+    const intervals = points.slice(1).map((p, i) => p.ts - points[i].ts);
+    const sortedIntervals = [...intervals].sort((a, b) => a - b);
+    const medianInterval = sortedIntervals.length
+      ? sortedIntervals[Math.floor(sortedIntervals.length / 2)]
+      : 15 * 60 * 1000;
+    const gapMs = Math.max(medianInterval * 3, 45 * 60 * 1000);
+
+    const sgSegments: typeof points[] = [];
+    const bridges: Array<{ from: (typeof points)[number]; to: (typeof points)[number] }> = [];
+    let currentSegment = [points[0]];
+    for (let i = 1; i < points.length; i += 1) {
+      if (points[i].ts - points[i - 1].ts > gapMs) {
+        sgSegments.push(currentSegment);
+        bridges.push({ from: points[i - 1], to: points[i] });
+        currentSegment = [points[i]];
+      } else {
+        currentSegment.push(points[i]);
+      }
+    }
+    sgSegments.push(currentSegment);
+
+    const toPath = (segment: typeof points, yOf: (p: (typeof points)[number]) => number) =>
+      segment
+        .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${yOf(p).toFixed(1)}`)
+        .join(' ');
+
     // ---- temperature on the RIGHT axis, same plot ----
     const tempPoints = points.filter((p) => typeof p.temp === 'number' && Number.isFinite(p.temp));
     // Same right-axis mapping the temperature curve uses, kept here so the hover
@@ -225,6 +257,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
     let tyFn: ((v: number) => number) | null = null;
     let tempBlock: {
       path: string;
+      paths: string[];
       ticks: Array<{ value: number; yPos: number }>;
       bandTop: number;
       bandBottom: number;
@@ -252,10 +285,24 @@ const GravityChart: React.FC<GravityChartProps> = ({
       }
 
       const lastTempPoint = tempPoints[tempPoints.length - 1];
+      // Same gap split as the gravity curve so the dashed bridge reads on both
+      // series instead of a temperature line sailing across missing hours.
+      const tempSegments: typeof tempPoints[] = [];
+      let tempSegment = [tempPoints[0]];
+      for (let i = 1; i < tempPoints.length; i += 1) {
+        if (tempPoints[i].ts - tempPoints[i - 1].ts > gapMs) {
+          tempSegments.push(tempSegment);
+          tempSegment = [tempPoints[i]];
+        } else {
+          tempSegment.push(tempPoints[i]);
+        }
+      }
+      tempSegments.push(tempSegment);
       tempBlock = {
         path: tempPoints
           .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${ty(p.temp as number).toFixed(1)}`)
           .join(' '),
+        paths: tempSegments.map((segment) => toPath(segment, (p) => ty(p.temp as number))),
         ticks,
         bandTop: ty(doc.fermBand ? doc.fermBand[1] : domainMax),
         bandBottom: ty(doc.fermBand ? doc.fermBand[0] : domainMin),
@@ -269,6 +316,9 @@ const GravityChart: React.FC<GravityChartProps> = ({
     return {
       points,
       path,
+      sgSegments,
+      sgPaths: sgSegments.map((segment) => toPath(segment, (p) => y(p.sg))),
+      bridges,
       gridlines,
       x,
       y,
@@ -312,6 +362,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
     tempBlock ? `, temperature ${tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit` : '',
     estAbv !== null ? `, estimated ${estAbv.toFixed(1)} percent alcohol by volume` : '',
     doc.fgTarget ? `, final gravity after backsweetening ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
+    series.bridges.length > 0 ? ', dashed spans mark periods with no readings' : '',
   ].join('');
 
   return (
@@ -554,17 +605,56 @@ const GravityChart: React.FC<GravityChartProps> = ({
           {formatAxisTime(series.tMax, series.spanMs)}
         </text>
 
+        {/* Gaps in the Tilt log: bridge the hole with a dashed, muted line so the
+            reader sees "no data here" instead of a measured-looking straight
+            decline. Drawn under both curves. */}
+        {series.bridges.map((bridge, index) => {
+          const x1 = series.x(bridge.from.ts);
+          const x2 = series.x(bridge.to.ts);
+          const y1 = series.y(bridge.from.sg);
+          const y2 = series.y(bridge.to.sg);
+          const hours = Math.max(1, Math.round((bridge.to.ts - bridge.from.ts) / 3600000));
+          return (
+            <g key={`gap-${index}-${bridge.from.t}`}>
+              <line
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke={C.curve}
+                strokeOpacity={0.35}
+                strokeWidth={1.5}
+                strokeDasharray="5 5"
+              />
+              {x2 - x1 > 60 && (
+                <text
+                  x={(x1 + x2) / 2}
+                  y={Math.min(y1, y2) - 8}
+                  textAnchor="middle"
+                  fontSize="11"
+                  fill={C.label}
+                >
+                  {hours}h gap
+                </text>
+              )}
+            </g>
+          );
+        })}
+
         {/* Temperature curve (right axis) */}
         {tempBlock && (
           <>
-            <path
-              d={tempBlock.path}
-              fill="none"
-              stroke={C.temp}
-              strokeWidth={2}
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
+            {tempBlock.paths.map((pathData, index) => (
+              <path
+                key={`temp-${index}`}
+                d={pathData}
+                fill="none"
+                stroke={C.temp}
+                strokeWidth={2}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            ))}
             <circle cx={tempBlock.lastX} cy={tempBlock.lastY} r={4.5} fill={C.temp} />
             <text
               x={Math.max(tempBlock.lastX - 8, PAD.left + 40)}
@@ -579,8 +669,17 @@ const GravityChart: React.FC<GravityChartProps> = ({
           </>
         )}
 
-        {/* Specific-gravity curve (left axis) */}
-        <path d={series.path} fill="none" stroke={C.curve} strokeWidth={2.5} strokeLinejoin="round" />
+        {/* Specific-gravity curve (left axis) — one path per unbroken run of readings */}
+        {series.sgPaths.map((pathData, index) => (
+          <path
+            key={`sg-${index}`}
+            d={pathData}
+            fill="none"
+            stroke={C.curve}
+            strokeWidth={2.5}
+            strokeLinejoin="round"
+          />
+        ))}
 
         {/* SG points */}
         {/* A Tilt feed logs a reading every ~15 minutes, so a dense series needs
@@ -695,6 +794,12 @@ const GravityChart: React.FC<GravityChartProps> = ({
             <span className="gravity-chart-key">
               <span className="gravity-chart-swatch temp" aria-hidden="true" />
               Temperature (right)
+            </span>
+          )}
+          {series.bridges.length > 0 && (
+            <span className="gravity-chart-key">
+              <span className="gravity-chart-swatch gap" aria-hidden="true" />
+              No readings
             </span>
           )}
         </span>

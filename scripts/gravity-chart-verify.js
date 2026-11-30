@@ -148,6 +148,19 @@ const record = (name, ok, detail) => {
           const lb = label.getBoundingClientRect();
           return Math.round(((lb.right - sb.x) / sb.width) * 100);
         })(),
+        gapRendering: (() => {
+          const svg = sec.querySelector('svg');
+          const dashed = svg.querySelectorAll('line[stroke-dasharray="5 5"]');
+          const lines = [...dashed].filter((l) => (l.getAttribute('stroke') || '') === '#f97316');
+          const label = [...svg.querySelectorAll('text')].find((t) => /gap/i.test(t.textContent));
+          const legend = sec.querySelector('.gravity-chart-legend');
+          return {
+            dashedBridges: lines.length,
+            label: label ? label.textContent.trim() : null,
+            legendHasGapKey: legend ? /No readings/i.test(legend.textContent) : false,
+            sgPaths: [...svg.querySelectorAll('path')].filter((p) => p.getAttribute('stroke') === '#f97316').length,
+          };
+        })(),
         abvCheck: (() => {
           const readout = sec.querySelector('.gravity-chart-readout');
           if (!readout) return null;
@@ -213,6 +226,12 @@ const record = (name, ok, detail) => {
       && Boolean(rl.spansHead), { gaps: rl.gaps, firstFlush: rl.firstFlush, lastFlush: rl.lastFlush, spansHead: rl.spansHead });
     record('no arrow between OG and Current', rl.hasArrow === false, { hasArrow: rl.hasArrow });
     record('FG target label sits at the right edge of the plot', (info.fgLabelRightPct || 0) >= 82, { rightPct: info.fgLabelRightPct });
+    // A hole in the Tilt log must read as "no data", not as a measured line.
+    const gaps = info.gapRendering || {};
+    record('log gap is bridged with a dashed line and labelled', (gaps.dashedBridges || 0) >= 1
+      && /\d+h gap/.test(gaps.label || '')
+      && Boolean(gaps.legendHasGapKey)
+      && (gaps.sgPaths || 0) >= 2, gaps);
     record('footer reports reading count + last update', /reading/.test(info.foot || ''), info.foot);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
     if (shot && shot.data) fs.writeFileSync('/tmp/gravity-chart-desktop.png', Buffer.from(shot.data, 'base64'));

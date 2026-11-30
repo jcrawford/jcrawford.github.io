@@ -216,6 +216,15 @@ html.hm-dark .gravity-chart-tooltip-unit {
   background: #3b82f6;
 }
 
+/* Dashed swatch for the "No readings" legend key. */
+.gravity-chart-swatch.gap {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(249, 115, 22, 0.55) 0 4px,
+    transparent 4px 8px
+  );
+}
+
 .gravity-chart-foot {
   display: flex;
   align-items: baseline;
