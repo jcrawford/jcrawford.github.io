@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T18:07:26.724Z",
+  "generatedAt": "2026-11-30T18:53:09.894Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -36,6 +36,17 @@
       }
     },
     {
+      "id": "/brewing/the-bee-sting",
+      "views": 96,
+      "comments": 0,
+      "score": 96,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 0
+      }
+    },
+    {
       "id": "/brewing/strawberry-wine",
       "views": 93,
       "comments": 0,
@@ -44,17 +55,6 @@
         "facebook": 8,
         "linkedin": 1,
         "copy": 1
-      }
-    },
-    {
-      "id": "/brewing/the-bee-sting",
-      "views": 89,
-      "comments": 0,
-      "score": 89,
-      "shares": {
-        "facebook": 0,
-        "linkedin": 0,
-        "copy": 0
       }
     },
     {
