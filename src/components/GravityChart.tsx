@@ -288,7 +288,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
         <h2>{title}</h2>
         <div className="gravity-chart-readout">
           <span className="gravity-chart-readout-item">
-            <span className="gravity-chart-readout-label">OG</span>
+            <span className="gravity-chart-readout-label">Original</span>
             <span className="gravity-chart-readout-value">{doc.og ? grav(doc.og) : '—'}</span>
           </span>
           <span className="gravity-chart-readout-item current">
