@@ -276,9 +276,16 @@ const GravityChart: React.FC<GravityChartProps> = ({
   const inPrimary = stage === 'primary';
   const sgStatLabel = inPrimary ? 'Current' : 'Specific';
   const sgLegendLabel = inPrimary ? 'Current gravity (left)' : 'Specific gravity (left)';
+  // Standard homebrew approximation from the drop so far. Labelled as an
+  // estimate because it is derived from the live reading rather than measured,
+  // and because backsweetening lifts the final gravity — once honey goes back
+  // in, the same formula reads low. It is also the number that matters while
+  // the batch is still fermenting.
+  const estAbv = doc.og ? Math.max(0, (doc.og - series.last.sg) * 131.25) : null;
   const axisLabel = [
     `${title}: ${doc.og ? grav(doc.og) : '—'} to ${grav(series.last.sg)}`,
     tempBlock ? `, temperature ${tempBlock.lastTemp.toFixed(1)} degrees Fahrenheit` : '',
+    estAbv !== null ? `, estimated ${estAbv.toFixed(1)} percent alcohol by volume` : '',
     doc.fgTarget ? `, final gravity after backsweetening ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
   ].join('');
 
@@ -299,6 +306,12 @@ const GravityChart: React.FC<GravityChartProps> = ({
             <span className="gravity-chart-readout-item temp">
               <span className="gravity-chart-readout-label">Temp</span>
               <span className="gravity-chart-readout-value">{tempBlock.lastTemp.toFixed(1)}°F</span>
+            </span>
+          )}
+          {estAbv !== null && (
+            <span className="gravity-chart-readout-item abv">
+              <span className="gravity-chart-readout-label">Est. ABV</span>
+              <span className="gravity-chart-readout-value">{estAbv.toFixed(1)}%</span>
             </span>
           )}
           {drop !== null && drop > 0 && (

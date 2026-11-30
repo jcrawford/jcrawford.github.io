@@ -148,12 +148,39 @@ const record = (name, ok, detail) => {
           const lb = label.getBoundingClientRect();
           return Math.round(((lb.right - sb.x) / sb.width) * 100);
         })(),
+        abvCheck: (() => {
+          const readout = sec.querySelector('.gravity-chart-readout');
+          if (!readout) return null;
+          const items = [...readout.querySelectorAll('.gravity-chart-readout-item')];
+          const find = (needle) =>
+            items.find((i) => {
+              const l = i.querySelector('.gravity-chart-readout-label');
+              return l && l.textContent.toLowerCase().indexOf(needle) !== -1;
+            });
+          const ogItem = find('original') || find('og');
+          const curItem = find('current') || find('specific');
+          const abvItem = find('abv');
+          if (!ogItem || !curItem || !abvItem) return null;
+          const num = (item) => parseFloat(item.querySelector('.gravity-chart-readout-value').textContent);
+          const og = num(ogItem);
+          const cur = num(curItem);
+          const abv = num(abvItem);
+          const expected = Number(Math.max(0, (og - cur) * 131.25).toFixed(1));
+          return {
+            label: abvItem.querySelector('.gravity-chart-readout-label').textContent.trim(),
+            og,
+            cur,
+            abv,
+            expected,
+            ok: Math.abs(abv - expected) <= 0.05,
+          };
+        })(),
         foot: sec.querySelector('.gravity-chart-foot')
           ? sec.querySelector('.gravity-chart-foot').textContent.replace(/\\s+/g, ' ').trim() : null,
       };
     })())`).then(JSON.parse);
     record('chart is visible with a heading', info.visible && Boolean(info.heading), { heading: info.heading, rect: info.rect });
-    record('OG → Current readout rendered', /OG/.test(info.readout || '') && /Current/.test(info.readout || ''), info.readout);
+    record('Original → Current readout rendered', /Original/.test(info.readout || '') && /Current/.test(info.readout || ''), info.readout);
     // A dense Tilt feed must not paint a bead per reading: the curve plus the
     // live marker (and the temperature end dot) is all that should render.
     record('SG curve has geometry; dense series keeps no bead markers', info.curveLen > 20 && info.circles <= 3, {
@@ -178,6 +205,8 @@ const record = (name, ok, detail) => {
     record('readout labels read OG / Current / Temp / Burned', /Current/.test((rl.labels || []).join(' '))
       && /Temp/.test((rl.labels || []).join(' '))
       && /Burned/.test((rl.labels || []).join(' ')), rl.labels);
+    const abv = info.abvCheck;
+    record('Est. ABV is (Original - Current) x 131.25', Boolean(abv) && abv.ok, abv || 'missing');
     record('readout stats are evenly spaced and span the whole header', Boolean(rl.gapsEqual)
       && Boolean(rl.firstFlush)
       && Boolean(rl.lastFlush)
