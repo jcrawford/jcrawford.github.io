@@ -154,6 +154,17 @@ html.hm-dark .gravity-chart-scrollbar {
   background: rgba(148, 163, 184, 0.22);
 }
 
+.gravity-chart-gapnote {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #6b7280;
+}
+
+html.hm-dark .gravity-chart-gapnote {
+  color: var(--hybridmag-color-text-light, #9ca3af);
+}
+
 .gravity-chart-tooltip {
   position: absolute;
   transform: translate(-50%, calc(-100% - 12px));

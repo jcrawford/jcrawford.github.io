@@ -401,6 +401,15 @@ const GravityChart: React.FC<GravityChartProps> = ({
     return {
       points,
       totalPoints: points.length,
+      bridgeNotes: bridges.map((bridge) => {
+        const hours = Math.max(1, Math.round((bridge.to.ts - bridge.from.ts) / 3600000));
+        return {
+          key: `note-${bridge.from.t}`,
+          hours,
+          from: formatPointStamp(bridge.from.ts),
+          to: formatPointStamp(bridge.to.ts),
+        };
+      }),
       sgSegments,
       sgPaths: sgSegments.map((segment) => toPath(segment, (p) => y(p.sg))),
       bridges,
@@ -996,6 +1005,15 @@ const GravityChart: React.FC<GravityChartProps> = ({
           {series.maxPan > 0 ? ' · drag or scroll to see the past' : ''}
         </span>
       </div>
+
+      {/* Name the hole instead of leaving it to be guessed at: a wide span of
+          empty plot is the Tilt log being offline, not lost data. */}
+      {series.bridgeNotes.map((note) => (
+        <p key={note.key} className="gravity-chart-gapnote">
+          No Tilt readings {note.from} → {note.to} ({note.hours}h) — the logger was offline, so
+          there is nothing to plot there.
+        </p>
+      ))}
     </section>
   );
 };
