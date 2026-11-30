@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import '../styles/gravity-chart.css';
 
 /**
@@ -56,6 +56,15 @@ interface GravityChartProps {
 const WIDTH = 760;
 const HEIGHT = 320;
 const PAD = { top: 26, right: 92, bottom: 44, left: 58 };
+
+/**
+ * Constant horizontal scale. The chart is a timeline, not a fit-to-width plot:
+ * every hour is always PX_PER_HOUR wide, so the component keeps a fixed size and
+ * the history pans behind it instead of being squashed to fit. At 26 px/hour the
+ * 610-unit plot area shows roughly a day at a glance.
+ */
+const PX_PER_HOUR = 26;
+const MS_PER_HOUR = 3600 * 1000;
 
 const C = {
   curve: '#f97316',
@@ -145,16 +154,38 @@ function tempStep(range: number): number {
   return 10;
 }
 
+/** Widest legal pan for a document at the fixed time scale. */
+function maxPanFor(doc: GravityDoc | null): number {
+  if (!doc) return 0;
+  const stamps = doc.points
+    .map((p) => new Date(p.t).getTime())
+    .filter((ts) => Number.isFinite(ts));
+  if (stamps.length < 2) return 0;
+  const contentW = (Math.max(...stamps) - Math.min(...stamps)) * (PX_PER_HOUR / MS_PER_HOUR);
+  return Math.max(0, contentW - (WIDTH - PAD.left - PAD.right));
+}
+
 const GravityChart: React.FC<GravityChartProps> = ({
   dataUrl,
   title = 'Gravity Activity',
   stage = 'primary',
 }) => {
+  const rawId = React.useId();
+  const clipId = `gravity-plot-clip-${rawId.replace(/[:]/g, '')}`;
   const [doc, setDoc] = useState<GravityDoc | null>(null);
   const [failed, setFailed] = useState(false);
   // Pointer hover is a desktop affordance only: touch pointers never set this,
   // so phones and tablets keep the plain chart.
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  /**
+   * How far back the timeline is scrolled, in user units. 0 = the live edge:
+   * the newest reading sits against the right axis. Positive values walk back
+   * into the history; the content itself never changes scale.
+   */
+  const [pan, setPan] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const plotRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<{ startClientX: number; startPan: number } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -180,6 +211,32 @@ const GravityChart: React.FC<GravityChartProps> = ({
     };
   }, [dataUrl]);
 
+  // Horizontal trackpad/shift-wheel panning. Registered natively so the wheel
+  // event can be cancelled (React's synthetic handler is passive) — without that
+  // the page scrolls while the timeline also moves.
+  useEffect(() => {
+    const element = plotRef.current;
+    if (!element) return undefined;
+    const onWheel = (event: WheelEvent) => {
+      const limit = maxPanFor(doc);
+      if (limit <= 0) return;
+      const horizontal =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+          ? event.deltaX
+          : event.shiftKey
+            ? event.deltaY
+            : 0;
+      if (!horizontal) return;
+      event.preventDefault();
+      const box = element.getBoundingClientRect();
+      const perUnit = WIDTH / Math.max(box.width, 1);
+      setPan((current) => Math.min(Math.max(current - horizontal * perUnit, 0), limit));
+      setHoverIdx(null);
+    };
+    element.addEventListener('wheel', onWheel, { passive: false });
+    return () => element.removeEventListener('wheel', onWheel);
+  }, [doc]);
+
   const series = useMemo(() => {
     if (!doc) return null;
     const points = [...doc.points]
@@ -201,13 +258,42 @@ const GravityChart: React.FC<GravityChartProps> = ({
 
     const tMin = points[0].ts;
     const tMax = points[points.length - 1].ts;
-    const spanMs = Math.max(tMax - tMin, 6 * 3600 * 1000);
 
     const plotW = WIDTH - PAD.left - PAD.right;
     const plotH = HEIGHT - PAD.top - PAD.bottom;
 
-    const x = (ts: number) => PAD.left + ((ts - tMin) / spanMs) * plotW;
+    // Constant time scale: pxPerHour never adapts to how much history exists.
+    const scale = PX_PER_HOUR / MS_PER_HOUR;
+    const contentW = Math.max((tMax - tMin) * scale, 1);
+    const maxPan = Math.max(0, contentW - plotW);
+    const panX = Math.min(Math.max(pan, 0), maxPan);
+
+    // Short histories sit flush left. Once the log is longer than the frame the
+    // timeline is laid out left-to-right at the fixed scale and scrolled: pan 0
+    // means scroll = maxPan, i.e. the live edge is against the right axis, and
+    // increasing pan walks back into the past.
+    const scroll = maxPan - panX;
+    const x =
+      contentW <= plotW
+        ? (ts: number) => PAD.left + (ts - tMin) * scale
+        : (ts: number) => PAD.left + (ts - tMin) * scale - scroll;
+
     const y = (sg: number) => PAD.top + plotH - ((sg - yMin) / Math.max(yMax - yMin, 0.001)) * plotH;
+
+    // Time domain currently inside the frame, for axis labels and time ticks.
+    const leftTs = Math.min(Math.max(tMin + scroll / scale, tMin), tMax);
+    const rightTs = Math.min(tMin + (scroll + plotW) / scale, tMax);
+    const visibleSpanMs = Math.max(rightTs - leftTs, MS_PER_HOUR);
+
+    const timeTicks: Array<{ ts: number; xPos: number }> = [];
+    const tickStepMs = 6 * MS_PER_HOUR;
+    for (
+      let tick = Math.ceil(leftTs / tickStepMs) * tickStepMs;
+      tick <= rightTs;
+      tick += tickStepMs
+    ) {
+      timeTicks.push({ ts: tick, xPos: x(tick) });
+    }
 
     const gridlines: number[] = [];
     const step = 0.01;
@@ -215,7 +301,6 @@ const GravityChart: React.FC<GravityChartProps> = ({
       gridlines.push(Number(v.toFixed(4)));
     }
 
-    const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.ts).toFixed(1)},${y(p.sg).toFixed(1)}`).join(' ');
     const last = points[points.length - 1];
 
     // ---- gaps in the log ----
@@ -315,16 +400,23 @@ const GravityChart: React.FC<GravityChartProps> = ({
 
     return {
       points,
-      path,
+      totalPoints: points.length,
       sgSegments,
       sgPaths: sgSegments.map((segment) => toPath(segment, (p) => y(p.sg))),
       bridges,
       gridlines,
+      timeTicks,
       x,
       y,
       yMin,
       yMax,
-      spanMs,
+      visibleSpanMs,
+      leftTs,
+      rightTs,
+      plotW,
+      contentW,
+      maxPan,
+      panX,
       tMin,
       tMax,
       last,
@@ -338,7 +430,7 @@ const GravityChart: React.FC<GravityChartProps> = ({
         yTemp: typeof p.temp === 'number' && Number.isFinite(p.temp) && tyFn ? tyFn(p.temp) : undefined,
       })),
     };
-  }, [doc]);
+  }, [doc, pan]);
 
   if (failed || !doc || !series) return null;
 
@@ -363,7 +455,52 @@ const GravityChart: React.FC<GravityChartProps> = ({
     estAbv !== null ? `, estimated ${estAbv.toFixed(1)} percent alcohol by volume` : '',
     doc.fgTarget ? `, final gravity after backsweetening ${grav(doc.fgTarget[0])} to ${grav(doc.fgTarget[1])}` : '',
     series.bridges.length > 0 ? ', dashed spans mark periods with no readings' : '',
+    series.maxPan > 0 ? `, timeline pannable back ${Math.round((series.contentW - series.plotW) / PX_PER_HOUR)} hours` : '',
   ].join('');
+
+  const plotBoxWidth = (element: HTMLElement) => element.getBoundingClientRect().width;
+  const setPanClamped = (value: number) =>
+    setPan(Math.min(Math.max(value, 0), series.maxPan));
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (series.maxPan <= 0) return;
+    dragRef.current = { startClientX: event.clientX, startPan: series.panX };
+    setDragging(true);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const target = event.currentTarget;
+    if (drag) {
+      const perUnit = WIDTH / Math.max(plotBoxWidth(target), 1);
+      setPanClamped(drag.startPan + (event.clientX - drag.startClientX) * perUnit);
+      return;
+    }
+    if (event.pointerType !== 'mouse') return;
+    const box = target.getBoundingClientRect();
+    if (!box.width) return;
+    const userX = ((event.clientX - box.left) / box.width) * WIDTH;
+    // Clamp into the plotted band so hovering the axis gutters still reads the
+    // nearest sample instead of blanking the tooltip.
+    const clampedX = Math.min(Math.max(userX, PAD.left), WIDTH - PAD.right);
+    let nearest: number | null = null;
+    let bestDelta = Number.POSITIVE_INFINITY;
+    series.hoverPoints.forEach((point, index) => {
+      if (point.x < PAD.left - 2 || point.x > WIDTH - PAD.right + 2) return;
+      const delta = Math.abs(point.x - clampedX);
+      if (delta < bestDelta) {
+        bestDelta = delta;
+        nearest = index;
+      }
+    });
+    setHoverIdx(nearest);
+  };
+
+  const endDrag = () => {
+    dragRef.current = null;
+    setDragging(false);
+  };
 
   return (
     <section className="gravity-chart" aria-label={title}>
@@ -393,31 +530,20 @@ const GravityChart: React.FC<GravityChartProps> = ({
         </div>
       </div>
 
-      {/* Hover inspection (desktop, mouse only). The plot tracks the pointer,
-          snaps to the nearest sample and shows that reading's timestamp plus
-          both series values at that moment. */}
+      {/* Fixed-size frame; the timeline pans behind it. Drag with a mouse, swipe
+          on touch, trackpad-wheel horizontally, or use the scrollbar below. On
+          load the view sits at the live edge (newest reading at the right). */}
       <div
-        className="gravity-chart-plot"
-        onPointerMove={(event) => {
-          if (event.pointerType !== 'mouse') return;
-          const target = event.currentTarget.getBoundingClientRect();
-          if (!target.width) return;
-          const userX = ((event.clientX - target.left) / target.width) * WIDTH;
-          // Clamp into the plotted band so hovering the axis gutters still
-          // reads the nearest sample instead of blanking the tooltip.
-          const clampedX = Math.min(Math.max(userX, PAD.left), WIDTH - PAD.right);
-          let nearest = 0;
-          let bestDelta = Number.POSITIVE_INFINITY;
-          series.hoverPoints.forEach((point, index) => {
-            const delta = Math.abs(point.x - clampedX);
-            if (delta < bestDelta) {
-              bestDelta = delta;
-              nearest = index;
-            }
-          });
-          setHoverIdx(nearest);
+        ref={plotRef}
+        className={`gravity-chart-plot${dragging ? ' is-dragging' : ''}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={() => {
+          endDrag();
+          setHoverIdx(null);
         }}
-        onPointerLeave={() => setHoverIdx(null)}
       >
       <svg
         className="gravity-chart-svg"
@@ -426,6 +552,11 @@ const GravityChart: React.FC<GravityChartProps> = ({
         aria-label={axisLabel}
         preserveAspectRatio="xMidYMid meet"
       >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x={PAD.left} y={PAD.top} width={series.plotW} height={HEIGHT - PAD.top - PAD.bottom} />
+          </clipPath>
+        </defs>
         {/* Fermentation temperature target band (right axis, behind everything) */}
         {tempBlock && doc.fermBand && (
           <>
@@ -591,9 +722,22 @@ const GravityChart: React.FC<GravityChartProps> = ({
             </g>
           ))}
 
-        {/* X labels: first and last point */}
+        {/* Vertical time gridlines every 6 hours — orientation while panning */}
+        {series.timeTicks.map((tick) => (
+          <line
+            key={`tt-${tick.ts}`}
+            x1={tick.xPos}
+            x2={tick.xPos}
+            y1={PAD.top}
+            y2={HEIGHT - PAD.bottom}
+            stroke={C.grid}
+            strokeWidth={1}
+          />
+        ))}
+
+        {/* X labels describe the visible span, not the whole history */}
         <text x={PAD.left} y={HEIGHT - PAD.bottom + 18} textAnchor="start" fontSize="12" fill={C.label}>
-          {formatAxisTime(series.tMin, series.spanMs)}
+          {formatAxisTime(series.leftTs, series.visibleSpanMs)}
         </text>
         <text
           x={WIDTH - PAD.right}
@@ -602,159 +746,163 @@ const GravityChart: React.FC<GravityChartProps> = ({
           fontSize="12"
           fill={C.label}
         >
-          {formatAxisTime(series.tMax, series.spanMs)}
+          {formatAxisTime(series.rightTs, series.visibleSpanMs)}
         </text>
 
-        {/* Gaps in the Tilt log: bridge the hole with a dashed, muted line so the
-            reader sees "no data here" instead of a measured-looking straight
-            decline. Drawn under both curves. */}
-        {series.bridges.map((bridge, index) => {
-          const x1 = series.x(bridge.from.ts);
-          const x2 = series.x(bridge.to.ts);
-          const y1 = series.y(bridge.from.sg);
-          const y2 = series.y(bridge.to.sg);
-          const hours = Math.max(1, Math.round((bridge.to.ts - bridge.from.ts) / 3600000));
-          return (
-            <g key={`gap-${index}-${bridge.from.t}`}>
-              <line
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke={C.curve}
-                strokeOpacity={0.35}
-                strokeWidth={1.5}
-                strokeDasharray="5 5"
-              />
-              {x2 - x1 > 60 && (
-                <text
-                  x={(x1 + x2) / 2}
-                  y={Math.min(y1, y2) - 8}
-                  textAnchor="middle"
-                  fontSize="11"
-                  fill={C.label}
-                >
-                  {hours}h gap
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {/* Temperature curve (right axis) */}
-        {tempBlock && (
-          <>
-            {tempBlock.paths.map((pathData, index) => (
-              <path
-                key={`temp-${index}`}
-                d={pathData}
-                fill="none"
-                stroke={C.temp}
-                strokeWidth={2}
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-            ))}
-            <circle cx={tempBlock.lastX} cy={tempBlock.lastY} r={4.5} fill={C.temp} />
-            <text
-              x={Math.max(tempBlock.lastX - 8, PAD.left + 40)}
-              y={tempBlock.lastY - 9}
-              textAnchor="end"
-              fontSize="12"
-              fontWeight="600"
-              fill={C.temp}
-            >
-              {tempBlock.lastTemp.toFixed(1)}°F
-            </text>
-          </>
-        )}
-
-        {/* Specific-gravity curve (left axis) — one path per unbroken run of readings */}
-        {series.sgPaths.map((pathData, index) => (
-          <path
-            key={`sg-${index}`}
-            d={pathData}
-            fill="none"
-            stroke={C.curve}
-            strokeWidth={2.5}
-            strokeLinejoin="round"
-          />
-        ))}
-
-        {/* SG points */}
-        {/* A Tilt feed logs a reading every ~15 minutes, so a dense series needs
-            no per-reading markers at all — a row of outlined dots reads as beads
-            on the line and hides the shape of the curve. Only the live value
-            keeps a marker once the series is dense. */}
-        {series.points.length <= 10
-          ? series.points.map((p, i) => {
-              const isLast = i === series.points.length - 1;
-              return (
-                <circle
-                  key={`${p.t}-${i}`}
-                  cx={series.x(p.ts)}
-                  cy={series.y(p.sg)}
-                  r={isLast ? 5.5 : 3}
-                  fill={isLast ? C.curve : '#ffffff'}
+        {/* Everything that belongs to the timeline is clipped to the plot area,
+            so panning slides history under the fixed axes instead of spilling. */}
+        <g clipPath={`url(#${clipId})`}>
+          {/* Gaps in the Tilt log: bridge the hole with a dashed, muted line so
+              the reader sees "no data here" instead of a measured-looking
+              straight decline. */}
+          {series.bridges.map((bridge, index) => {
+            const x1 = series.x(bridge.from.ts);
+            const x2 = series.x(bridge.to.ts);
+            const y1 = series.y(bridge.from.sg);
+            const y2 = series.y(bridge.to.sg);
+            const hours = Math.max(1, Math.round((bridge.to.ts - bridge.from.ts) / 3600000));
+            return (
+              <g key={`gap-${index}-${bridge.from.t}`}>
+                <line
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
                   stroke={C.curve}
-                  strokeWidth={2}
+                  strokeOpacity={0.35}
+                  strokeWidth={1.5}
+                  strokeDasharray="5 5"
                 />
-              );
-            })
-          : null}
-        {series.points.length > 10 && (
-          <circle
-            cx={series.x(series.last.ts)}
-            cy={series.y(series.last.sg)}
-            r={5}
-            fill={C.curve}
-            stroke="#ffffff"
-            strokeWidth={1.5}
-          />
-        )}
+                {x2 - x1 > 60 && (
+                  <text
+                    x={(x1 + x2) / 2}
+                    y={Math.min(y1, y2) - 8}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill={C.label}
+                  >
+                    {hours}h gap
+                  </text>
+                )}
+              </g>
+            );
+          })}
 
-        {/* Last SG value */}
-        <text
-          x={Math.min(series.x(series.tMax) + 10, WIDTH - PAD.right - 6)}
-          y={series.y(series.last.sg) + 4}
-          fontSize="13"
-          fontWeight="600"
-          fill={C.curve}
-        >
-          {grav(series.last.sg)}
-        </text>
-        {/* Hover crosshair + per-series markers at the snapped sample */}
-        {hovered && (
-          <g className="gravity-chart-hover" aria-hidden="true">
-            <line
-              x1={hovered.x}
-              x2={hovered.x}
-              y1={PAD.top}
-              y2={HEIGHT - PAD.bottom}
-              stroke={C.axis}
-              strokeDasharray="3 3"
-              strokeWidth={1}
+          {/* Temperature curve (right axis) */}
+          {tempBlock && (
+            <>
+              {tempBlock.paths.map((pathData, index) => (
+                <path
+                  key={`temp-${index}`}
+                  d={pathData}
+                  fill="none"
+                  stroke={C.temp}
+                  strokeWidth={2}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              ))}
+              <circle cx={tempBlock.lastX} cy={tempBlock.lastY} r={4.5} fill={C.temp} />
+              <text
+                x={Math.max(tempBlock.lastX - 8, PAD.left + 40)}
+                y={tempBlock.lastY - 9}
+                textAnchor="end"
+                fontSize="12"
+                fontWeight="600"
+                fill={C.temp}
+              >
+                {tempBlock.lastTemp.toFixed(1)}°F
+              </text>
+            </>
+          )}
+
+          {/* Current-gravity curve (left axis) — one path per unbroken run */}
+          {series.sgPaths.map((pathData, index) => (
+            <path
+              key={`sg-${index}`}
+              d={pathData}
+              fill="none"
+              stroke={C.curve}
+              strokeWidth={2.5}
+              strokeLinejoin="round"
             />
+          ))}
+
+          {/* A Tilt feed logs a reading every ~15 minutes, so a dense series needs
+              no per-reading markers at all — a row of outlined dots reads as beads
+              on the line and hides the shape of the curve. Only the live value
+              keeps a marker once the series is dense. */}
+          {series.points.length <= 10
+            ? series.points.map((p, i) => {
+                const isLast = i === series.points.length - 1;
+                return (
+                  <circle
+                    key={`${p.t}-${i}`}
+                    cx={series.x(p.ts)}
+                    cy={series.y(p.sg)}
+                    r={isLast ? 5.5 : 3}
+                    fill={isLast ? C.curve : '#ffffff'}
+                    stroke={C.curve}
+                    strokeWidth={2}
+                  />
+                );
+              })
+            : null}
+          {series.points.length > 10 && (
             <circle
-              cx={hovered.x}
-              cy={hovered.ySg}
-              r={4.5}
+              cx={series.x(series.last.ts)}
+              cy={series.y(series.last.sg)}
+              r={5}
               fill={C.curve}
               stroke="#ffffff"
               strokeWidth={1.5}
             />
-            {hovered.yTemp !== undefined && (
+          )}
+
+          {/* Live value label */}
+          <text
+            x={Math.min(series.x(series.tMax) + 10, WIDTH - PAD.right - 6)}
+            y={series.y(series.last.sg) + 4}
+            fontSize="13"
+            fontWeight="600"
+            fill={C.curve}
+          >
+            {grav(series.last.sg)}
+          </text>
+
+          {/* Hover crosshair + per-series markers at the snapped sample */}
+          {hovered && (
+            <g className="gravity-chart-hover" aria-hidden="true">
+              <line
+                x1={hovered.x}
+                x2={hovered.x}
+                y1={PAD.top}
+                y2={HEIGHT - PAD.bottom}
+                stroke={C.axis}
+                strokeDasharray="3 3"
+                strokeWidth={1}
+              />
               <circle
                 cx={hovered.x}
-                cy={hovered.yTemp}
+                cy={hovered.ySg}
                 r={4.5}
-                fill={C.temp}
+                fill={C.curve}
                 stroke="#ffffff"
                 strokeWidth={1.5}
               />
-            )}
-          </g>
-        )}
+              {hovered.yTemp !== undefined && (
+                <circle
+                  cx={hovered.x}
+                  cy={hovered.yTemp}
+                  r={4.5}
+                  fill={C.temp}
+                  stroke="#ffffff"
+                  strokeWidth={1.5}
+                />
+              )}
+            </g>
+          )}
+        </g>
       </svg>
 
         {hovered && (
@@ -784,6 +932,46 @@ const GravityChart: React.FC<GravityChartProps> = ({
         )}
       </div>
 
+      {/* Scrollbar for the timeline: the thumb is the visible window, the track
+          is the whole log. Draggable, and clicking the track jumps there. */}
+      {series.maxPan > 0 && (
+        <div
+          className="gravity-chart-scrollbar"
+          role="scrollbar"
+          aria-label="Gravity history position"
+          aria-orientation="horizontal"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(series.maxPan)}
+          aria-valuenow={Math.round(series.panX)}
+          onPointerDown={(event) => {
+            const box = event.currentTarget.getBoundingClientRect();
+            const ratio = Math.min(Math.max((event.clientX - box.left) / Math.max(box.width, 1), 0), 1);
+            const target = ratio * series.maxPan;
+            setPanClamped(target);
+            dragRef.current = { startClientX: event.clientX, startPan: target };
+            setDragging(true);
+            event.currentTarget.setPointerCapture?.(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const drag = dragRef.current;
+            if (!drag) return;
+            const width = event.currentTarget.getBoundingClientRect().width;
+            const delta = ((event.clientX - drag.startClientX) / Math.max(width, 1)) * series.maxPan;
+            setPanClamped(drag.startPan + delta);
+          }}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+        >
+          <span
+            className="gravity-chart-scrollbar-thumb"
+            style={{
+              width: `${Math.max((series.plotW / series.contentW) * 100, 8)}%`,
+              left: `${series.maxPan > 0 ? (series.panX / series.maxPan) * (100 - Math.max((series.plotW / series.contentW) * 100, 8)) : 0}%`,
+            }}
+          />
+        </div>
+      )}
+
       <div className="gravity-chart-foot">
         <span className="gravity-chart-legend">
           <span className="gravity-chart-key">
@@ -804,8 +992,8 @@ const GravityChart: React.FC<GravityChartProps> = ({
           )}
         </span>
         <span className="gravity-chart-count">
-          {series.points.length} readings{doc.batch ? ` · batch ${doc.batch}` : ''}
-          {stamp ? ` · last updated ${stamp}` : ''}
+          {series.totalPoints} readings{stamp ? ` · last updated ${stamp}` : ''}
+          {series.maxPan > 0 ? ' · drag or scroll to see the past' : ''}
         </span>
       </div>
     </section>

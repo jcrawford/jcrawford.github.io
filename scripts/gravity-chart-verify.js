@@ -226,13 +226,77 @@ const record = (name, ok, detail) => {
       && Boolean(rl.spansHead), { gaps: rl.gaps, firstFlush: rl.firstFlush, lastFlush: rl.lastFlush, spansHead: rl.spansHead });
     record('no arrow between OG and Current', rl.hasArrow === false, { hasArrow: rl.hasArrow });
     record('FG target label sits at the right edge of the plot', (info.fgLabelRightPct || 0) >= 82, { rightPct: info.fgLabelRightPct });
-    // A hole in the Tilt log must read as "no data", not as a measured line.
-    const gaps = info.gapRendering || {};
-    record('log gap is bridged with a dashed line and labelled', (gaps.dashedBridges || 0) >= 1
-      && /\d+h gap/.test(gaps.label || '')
-      && Boolean(gaps.legendHasGapKey)
-      && (gaps.sgPaths || 0) >= 2, gaps);
     record('footer reports reading count + last update', /reading/.test(info.foot || ''), info.foot);
+
+    // ---------- timeline: fixed frame, pans into the past ----------
+    // Pointer events only reach the chart once it is inside the viewport.
+    await evalJs(`(() => {
+      document.querySelector('.gravity-chart').scrollIntoView({ block: 'center' });
+      return true;
+    })()`);
+    await sleep(600);
+    const readTimeline = () =>
+      evalJs(`JSON.stringify((()=>{
+        const sec = document.querySelector('.gravity-chart').getBoundingClientRect();
+        const svg = document.querySelector('.gravity-chart svg');
+        const bar = document.querySelector('.gravity-chart-scrollbar');
+        const inPlot = (v) => Number(v) >= 58 && Number(v) <= 668;
+        const dashed = [...svg.querySelectorAll('line[stroke-dasharray="5 5"]')]
+          .filter((l) => l.getAttribute('stroke') === '#f97316');
+        const gapLabel = [...svg.querySelectorAll('text')].find((t) => /gap/i.test(t.textContent));
+        return {
+          w: Math.round(sec.width),
+          h: Math.round(sec.height),
+          xLabels: [...svg.querySelectorAll('text')].map((t) => t.textContent.trim()).filter((t) => /Nov|Dec/.test(t)),
+          pan: bar ? Number(bar.getAttribute('aria-valuenow')) : null,
+          max: bar ? Number(bar.getAttribute('aria-valuemax')) : null,
+          bridgesInView: dashed.filter((l) => inPlot(l.getAttribute('x1')) || inPlot(l.getAttribute('x2'))).length,
+          gapLabelInView: Boolean(gapLabel) && inPlot(gapLabel.getAttribute('x')),
+        };
+      })())`).then(JSON.parse);
+
+    const timelineStart = await readTimeline();
+    record('timeline opens at the live edge with a scrollbar', timelineStart.pan === 0
+      && timelineStart.max > 0
+      && /Nov|Dec/.test((timelineStart.xLabels || []).join(' ')), timelineStart);
+
+    // Drag the plot to the right: history slides in, the frame does not resize.
+    const plotRect = await evalJs(`JSON.stringify((()=>{
+      const b = document.querySelector('.gravity-chart-plot').getBoundingClientRect();
+      return { left: b.left, top: b.top, width: b.width, height: b.height };
+    })())`).then(JSON.parse);
+    const dragY = plotRect.top + plotRect.height * 0.5;
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: plotRect.left + plotRect.width * 0.3, y: dragY, button: 'left', clickCount: 1 });
+    for (let step = 1; step <= 6; step += 1) {
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: plotRect.left + plotRect.width * 0.3 + step * 40, y: dragY, button: 'left' });
+      await sleep(60);
+    }
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: plotRect.left + plotRect.width * 0.3 + 240, y: dragY, button: 'left', clickCount: 1 });
+    await sleep(500);
+    const timelineDragged = await readTimeline();
+    record('drag pans back through history without resizing the component', timelineDragged.pan > timelineStart.pan
+      && timelineDragged.xLabels[0] !== timelineStart.xLabels[0]
+      && timelineDragged.w === timelineStart.w
+      && timelineDragged.h === timelineStart.h, { pan: timelineDragged.pan, labels: timelineDragged.xLabels, w: timelineDragged.w });
+
+    // Jump to the oldest end via the scrollbar and confirm the log gap shows up.
+    const barRect = await evalJs(`JSON.stringify((()=>{
+      const b = document.querySelector('.gravity-chart-scrollbar').getBoundingClientRect();
+      return { left: b.left, right: b.right, top: b.top, height: b.height };
+    })())`).then(JSON.parse);
+    const barY = barRect.top + barRect.height / 2;
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: barRect.right - 2, y: barY, button: 'left', clickCount: 1 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: barRect.right - 2, y: barY, button: 'left', clickCount: 1 });
+    await sleep(600);
+    const timelineOldest = await readTimeline();
+    record('scrolling to the oldest end reveals the log gap as a dashed, labelled bridge', timelineOldest.bridgesInView >= 1
+      && timelineOldest.gapLabelInView
+      && timelineOldest.pan >= timelineOldest.max - 2, timelineOldest);
+
+    // Back to the live edge for the hover checks that follow.
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: barRect.left + 2, y: barY, button: 'left', clickCount: 1 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: barRect.left + 2, y: barY, button: 'left', clickCount: 1 });
+    await sleep(600);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
     if (shot && shot.data) fs.writeFileSync('/tmp/gravity-chart-desktop.png', Buffer.from(shot.data, 'base64'));
   }
