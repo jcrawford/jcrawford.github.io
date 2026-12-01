@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T03:14:32.454Z",
+  "generatedAt": "2026-12-01T03:44:04.351Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -81,9 +81,9 @@
     },
     {
       "id": "/reviews/capital-one-360-checking",
-      "views": 63,
+      "views": 64,
       "comments": 0,
-      "score": 63,
+      "score": 64,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
