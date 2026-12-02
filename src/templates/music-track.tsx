@@ -7,6 +7,7 @@ import Lyrics from '../components/Lyrics';
 import KaraokeTheater from '../components/KaraokeTheater';
 import lyricsIndex from '../data/music-lyrics.json';
 import wordLyricsIndex from '../data/music-word-lyrics.json';
+import musicTrackPlays from '../data/music-track-plays.json';
 import { activeLineIndex, parseLrc, type LyricLine } from '../utils/lrc';
 import { onCoverError } from '../utils/coverFallback';
 import { gateStateFor, type GateState } from '../utils/releaseGate';
@@ -85,6 +86,9 @@ const MusicTrackPage: React.FC<PageProps<Record<string, never>, MusicTrackContex
         timeZoneName: 'short',
       })
     : null;
+
+  // Play count from build-time GA4 data
+  const playCount = (musicTrackPlays as { counts?: Record<string, number> }).counts?.[track.slug] || 0;
 
   // Scheduled release, dev preview: the page renders the full experience with a
   // lock badge — play, lyrics, karaoke all work locally so the song can be
@@ -195,6 +199,12 @@ const MusicTrackPage: React.FC<PageProps<Record<string, never>, MusicTrackContex
                   <dd>{track.format.bitrateKbps.toLocaleString('en-US')} kbps</dd>
                 </>
               ) : null}
+              {track.format?.lossless && (
+                <>
+                  <dt>Quality</dt>
+                  <dd>Lossless</dd>
+                </>
+              ) : null}
             </dl>
           </section>
 
@@ -216,9 +226,7 @@ const MusicTrackPage: React.FC<PageProps<Record<string, never>, MusicTrackContex
             </section>
           )}
 
-          <p className="hm-music-back">
-            <Link to="/music/">← All music</Link>
-          </p>
+          <p className=\"hm-music-back\">\n            <Link to=\"/music/\">← All music</Link>\n          </p>
         </div>
 
         {theaterOpen && timedLines.length > 0 && (
@@ -299,121 +307,12 @@ const MusicTrackPage: React.FC<PageProps<Record<string, never>, MusicTrackContex
                 </button>
               )}
             </div>
+            {playCount > 0 && (
+              <p className="hm-music-single-plays">{playCount.toLocaleString()} plays</p>
+            )}
           </div>
         </header>
 
         <section className="hm-music-single-details" aria-label="Track details">
-          <h2 className="hm-music-details-title">Track details</h2>
-          <dl className="hm-music-details-grid">
-            {track.createdAt && (
-              <>
-                <dt>Created</dt>
-                <dd>
-                  {new Date(track.createdAt).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })}
-                </dd>
-              </>
-            )}
-            <dt>Artist</dt>
-            <dd>{track.artist}</dd>
-            <dt>Album</dt>
-            <dd>{track.album}</dd>
-            {track.year && (
-              <>
-                <dt>Year</dt>
-                <dd>{track.year}</dd>
-              </>
-            )}
-            <dt>Length</dt>
-            <dd>{formatDuration(track.duration)}</dd>
-            {track.format?.codec && (
-              <>
-                <dt>Format</dt>
-                <dd>
-                  {track.format.codec}
-                  {track.format.sampleRate ? ` · ${track.format.sampleRate.toLocaleString('en-US')} Hz` : ''}
-                </dd>
-              </>
-            )}
-            {track.format?.bitrateKbps ? (
-              <>
-                <dt>Bitrate</dt>
-                <dd>{track.format.bitrateKbps.toLocaleString('en-US')} kbps</dd>
-              </>
-            ) : null}
-            {track.format?.lossless && (
-              <>
-                <dt>Quality</dt>
-                <dd>Lossless</dd>
-              </>
-            )}
-          </dl>
-        </section>
-
-        {(timedLines.length > 0 || track.lyrics) && (
-          <section className="hm-music-single-lyrics" aria-label="Lyrics">
-            <h2 className="hm-music-details-title">Lyrics</h2>
-            <Lyrics
-              lines={timedLines}
-              staticText={track.lyrics ?? ''}
-              activeIndex={isCurrent ? activeIndex : -1}
-              currentTime={isCurrent ? currentTime : -1}
-              isActive={isCurrent}
-              onSeek={seek}
-              onPlay={() => {
-                if (!isCurrent) play(track.slug, 'song-page');
-                else if (!isPlaying) toggle();
-              }}
-            />
-          </section>
-        )}
-
-        <p className="hm-music-back">
-          <Link to="/music/">← All music</Link>
-        </p>
-      </div>
-
-      {theaterOpen && timedLines.length > 0 && (
-        <KaraokeTheater
-          lines={timedLines}
-          coverUrl={theaterCover}
-          title={track.title}
-          artist={track.artist}
-          onClose={() => setTheaterOpen(false)}
-        />
-      )}
-    </Layout>
-  );
-};
-
-export default MusicTrackPage;
-
-import { HeadFC } from 'gatsby';
-
-export const Head: HeadFC<Record<string, never>, MusicTrackContext> = ({ pageContext }) => {
-  const track = trackBySlug(pageContext.slug);
-  const cover = track?.covers?.['800']?.jpg;
-
-  return (
-    <SEO
-      title={track ? `${track.title} — Music` : 'Music'}
-      description={
-        track
-          ? `Listen to ${track.title} by ${track.artist}${track.album ? ` from ${track.album}` : ''}.`
-          : 'Songs by Joseph Crawford.'
-      }
-      image={cover}
-      pathname={track ? `/music/${track.slug}/` : '/music/'}
-      siteMetadata={{
-        title: 'Joseph Crawford',
-        description:
-          'Software engineering, AI tools, and homebrewing — written by Joseph Crawford, a developer building web applications and making mead in Vermont.',
-        siteUrl: 'https://josephcrawford.com',
-      }}
-    />
-  );
-};
+          <h2 className=\"hm-music-details-title\">Track details</h2>
+          <dl className=\"hm-music-details-grid\">\n            {track.createdAt && (\n              <>\n                <dt>Created</dt>\n                <dd>\n                {new Date(track.createdAt).toLocaleDateString('en-US', { \n                  year: 'numeric', \n                  month: 'long', \n                  day: 'numeric', \n                  timeZone: 'UTC' \n                })}</dd>\n              </>\n            )}\n            <dt>Artist</dt>\n            <dd>{track.artist}</dd>\n            <dt>Album</dt>\n            <dd>{track.album}</dd>\n            {track.year && (\n              <>\n                <dt>Year</dt>\n                <dd>{track.year}</dd>\n              </>\n            )}\n            <dt>Length</dt>\n            <dd>{formatDuration(track.duration)}</dd>\n            {track.format?.codec && (\n              <>\n                <dt>Format</dt>\n                <dd>\n                  {track.format.codec}\n                  {track.format.sampleRate ? ` · ${track.format.sampleRate.toLocaleString('en-US')} Hz` : ''}\n                </dd>\n              </>\n            )}\n            {track.format?.bitrateKbps ? (\n              <>\n                <dt>Bitrate</dt>\n                <dd>{track.format.bitrateKbps.toLocaleString('en-US')} kbps</dd>\n                </>\n              ) : null}\n            {track.format?.lossless && (\n              <>\n                <dt>Quality</dt>\n                <dd>Lossless</dd>\n              </>\n            ) : null}\n          </dl>\n        </section>\n\n        {(timedLines.length > 0 || track.lyrics) && (\n          <section className=\"hm-music-single-lyrics\" aria-label=\"Lyrics\">\n            <h2 className=\"hm-music-details-title\">Lyrics</h2>\n            <Lyrics\n              lines={timedLines}\n              staticText={track.lyrics ?? ''}\n              activeIndex={isCurrent ? activeIndex : -1}\n              currentTime={isCurrent ? currentTime : -1}\n              isActive={isCurrent}\n              onSeek={seek}\n              onPlay={() => {\n                if (!isCurrent) play(track.slug, 'song-page');\n                else if (!isPlaying) toggle();\n              }}\n            />\n          </section>\n        )}\n\n        <p className=\"hm-music-back\">\n          <Link to=\"/music/\">← All music</Link>\n        </p>\n      </div>\n\n      {theaterOpen && timedLines.length > 0 && (\n        <KaraokeTheater\n          lines={timedLines}\n          coverUrl={theaterCover}\n          title={track.title}\n          artist={track.artist}\n          onClose={() => setTheaterOpen(false)}\n        />\n      )}\n    </Layout>\n  );\n};\n\nexport default MusicTrackPage;\n\nimport { HeadFC } from 'gatsby';\n\nexport const Head: HeadFC<Record<string, never>, MusicTrackContext> = ({ pageContext }) => {\n  const track = trackBySlug(pageContext.slug);\n  const cover = track?.covers?.['800']?.jpg;\n\n  return (\n    <SEO\n      title={track ? `${track.title} — Music` : 'Music'}\n      description={\n        track\n        ? `Listen to ${track.title} by ${track.artist}${track.album ? ` · ${track.album}` : ''}.`\n        : 'Songs by Joseph Crawford.'\n      }\n      image={cover}\n      pathname={track ? `/music/${track.slug}/` : '/music/'}\n      siteMetadata={{\n        title: 'Joseph Crawford',\n        description:\n          'Software engineering, AI tools, and homebrewing — written by Joseph Crawford, a developer building web applications and making mead in Vermont.',\n        siteUrl: 'https://josephcrawford.com',\n      }}\n    />\n  );\n};
