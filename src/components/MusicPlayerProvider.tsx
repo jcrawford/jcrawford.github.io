@@ -256,6 +256,15 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   // Fire a GA4 track_play event via gtag when a track actually starts playing
   // (silently no-ops when GA is absent, e.g. dev, DNT, local).
+  //
+  // Per-song breakdown depends on the `items` array, NOT on the custom
+  // parameters below. `itemId` / `itemName` / `itemBrand` are standard GA4
+  // dimensions that work in Reports and the Data API with no admin
+  // registration; a customEvent:* parameter such as `track_slug` is invisible
+  // until someone creates an event-scoped custom dimension in the GA4 UI
+  // (and the Analytics Admin API is disabled on the project, so that cannot be
+  // scripted). The scalar params stay for backwards compatibility and for the
+  // day those dimensions do get registered.
   const currentTrackRef = useRef(currentTrack);
   currentTrackRef.current = currentTrack;
   const firePlayEvent = useCallback((source: PlaySource) => {
@@ -267,6 +276,17 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       track_title: track.title,
       artist: track.artist,
       play_source: source,
+      // Standard item-scoped dimensions — this is what makes the per-song
+      // breakdown queryable today.
+      items: [
+        {
+          item_id: track.slug,
+          item_name: track.title,
+          item_brand: track.artist,
+          item_category: 'music',
+          quantity: 1,
+        },
+      ],
       value: 1,
     });
   }, []);
