@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T21:15:10.571Z",
+  "generatedAt": "2026-12-02T01:14:57.198Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -26,9 +26,9 @@
     },
     {
       "id": "/reviews/ford-transit-15-passenger-van-review",
-      "views": 126,
+      "views": 127,
       "comments": 0,
-      "score": 126,
+      "score": 127,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -91,6 +91,17 @@
       }
     },
     {
+      "id": "/reviews/fried-chicken-ice-cream-review",
+      "views": 51,
+      "comments": 0,
+      "score": 51,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 1
+      }
+    },
+    {
       "id": "/reviews/total-typescript-pro-complete-review",
       "views": 51,
       "comments": 0,
@@ -110,17 +121,6 @@
         "facebook": 0,
         "linkedin": 0,
         "copy": 0
-      }
-    },
-    {
-      "id": "/reviews/fried-chicken-ice-cream-review",
-      "views": 48,
-      "comments": 0,
-      "score": 48,
-      "shares": {
-        "facebook": 0,
-        "linkedin": 0,
-        "copy": 1
       }
     },
     {
