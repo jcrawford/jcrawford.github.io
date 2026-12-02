@@ -444,7 +444,7 @@ function normalizePath(input) {
 }
 
 async function main() {
-  const [viewsByPath, commentsByPath, sharesByPath, photoViewsBySrc] = await Promise.all([
+  const [viewsByPath, commentsByPath, sharesByPath, photoViewsBySrc, trackPlaysBySlug] = await Promise.all([
     fetchGa4Views(),
     fetchDiscussionCommentCounts().catch((error) => {
       console.warn(`Skipping discussion comment counts: ${error.message || error}`);
@@ -456,6 +456,10 @@ async function main() {
     }),
     fetchGa4PhotoViewCounts().catch((error) => {
       console.warn(`Skipping GA4 photo view counts: ${error.message || error}`);
+      return new Map();
+    }),
+    fetchGa4TrackPlayCounts().catch((error) => {
+      console.warn(`Skipping GA4 track play counts: ${error.message || error}`);
       return new Map();
     }),
   ]);
@@ -505,9 +509,19 @@ async function main() {
     generatedAt: new Date().toISOString(),
     windowDays: 'lifetime',
     counts: photoViewEntries,
-  }, null, 2) + '\n');
+  }, null, 2) + '\\n');
 
   console.log(`Wrote ${Object.keys(photoViewEntries).length} photo view counts to ${PHOTO_VIEWS_PATH}`);
+
+  // Write music track play counts to separate file for song pages
+  const trackPlayEntries = Object.fromEntries(trackPlaysBySlug);
+  await fs.writeFile(MUSIC_TRACK_PLAYS_PATH, JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    windowDays: 'lifetime',
+    counts: trackPlayEntries,
+  }, null, 2) + '\\n');
+
+  console.log(`Wrote ${Object.keys(trackPlayEntries).length} track play counts to ${MUSIC_TRACK_PLAYS_PATH}`);
 }
 
 main().catch((error) => {
