@@ -219,6 +219,16 @@
   align-items: center;
 }
 
+/* Lifetime play count under the play/share actions. Quiet by design — it is a
+   supporting line, not a stat card. */
+.hm-music-single-plays {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hm-text-muted, #9aa0a6);
+}
+
 /* Track details grid */
 
 .hm-music-single-details,

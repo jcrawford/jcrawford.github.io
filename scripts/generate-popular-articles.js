@@ -309,7 +309,7 @@ async function fetchGa4PhotoViewCounts() {
   return photoViewsBySrc;
 }
 
-const MUSIC_TRACK_PLAYS_PATH = path.resolve(__dirname, '../static/data/music-track-plays.json');
+const MUSIC_TRACK_PLAYS_PATH = path.resolve(__dirname, '../src/data/music-track-plays.json');
 
 async function fetchGa4TrackPlayCounts() {
   let accessToken;
@@ -365,9 +365,54 @@ async function fetchGa4TrackPlayCounts() {
     const rawCount = row.metricValues?.[0]?.value;
     const count = Number.parseInt(rawCount || '0', 10);
 
-    if (rawSlug && count > 0) {
+    // "(not set)" is what GA4 reports for events collected before track_slug
+    // existed as a custom dimension. It is not a slug — never surface it.
+    if (rawSlug && rawSlug !== '(not set)' && count > 0) {
       playsBySlug.set(rawSlug, count);
     }
+  }
+
+  // Fallback for the transition period: track_slug only has values for plays
+  // collected after the custom dimension was registered (2026-12-02). Plays
+  // that predate it still carry the page they were started from, so for any
+  // track with no exact count yet, take the number of track_play events fired
+  // on that song's own page. Exact counts always win once they exist.
+  try {
+    const pageResponse = await requestJson(`https://analyticsdata.googleapis.com/v1beta/properties/${GA4_PROPERTY_ID}:runReport`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        dateRanges: [{ startDate: DATA_START_DATE, endDate: 'today' }],
+        dimensions: [{ name: 'pagePath' }],
+        metrics: [{ name: 'eventCount' }],
+        dimensionFilter: {
+          filter: {
+            fieldName: 'eventName',
+            stringFilter: { matchType: 'EXACT', value: 'track_play' },
+          },
+        },
+        limit: 500,
+      }),
+    });
+
+    const manifestPath = path.resolve(__dirname, '../src/data/music-manifest.json');
+    const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+    const knownSlugs = new Set((manifest.tracks || []).map((track) => track.slug));
+
+    for (const row of pageResponse.rows || []) {
+      const pagePath = row.dimensionValues?.[0]?.value || '';
+      const match = /^\/music\/([^/]+)\/?$/.exec(pagePath);
+      const count = Number.parseInt(row.metricValues?.[0]?.value || '0', 10);
+      const slug = match ? match[1] : null;
+      if (slug && knownSlugs.has(slug) && count > 0 && !playsBySlug.has(slug)) {
+        playsBySlug.set(slug, count);
+      }
+    }
+  } catch (error) {
+    console.warn(`Skipping GA4 page-level play fallback: ${error.message || error}`);
   }
 
   return playsBySlug;
@@ -509,7 +554,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     windowDays: 'lifetime',
     counts: photoViewEntries,
-  }, null, 2) + '\\n');
+  }, null, 2) + '\n');
 
   console.log(`Wrote ${Object.keys(photoViewEntries).length} photo view counts to ${PHOTO_VIEWS_PATH}`);
 
@@ -519,7 +564,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     windowDays: 'lifetime',
     counts: trackPlayEntries,
-  }, null, 2) + '\\n');
+  }, null, 2) + '\n');
 
   console.log(`Wrote ${Object.keys(trackPlayEntries).length} track play counts to ${MUSIC_TRACK_PLAYS_PATH}`);
 }
