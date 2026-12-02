@@ -303,11 +303,6 @@ const MusicTrackPage: React.FC<PageProps<Record<string, never>, MusicTrackContex
                 </button>
               )}
             </div>
-            {playCount > 0 && (
-              <p className="hm-music-single-plays">
-                {playCount.toLocaleString('en-US')} {playCount === 1 ? 'play' : 'plays'}
-              </p>
-            )}
           </div>
         </header>
 
@@ -339,6 +334,12 @@ const MusicTrackPage: React.FC<PageProps<Record<string, never>, MusicTrackContex
             )}
             <dt>Length</dt>
             <dd>{formatDuration(track.duration)}</dd>
+            {playCount > 0 && (
+              <>
+                <dt>Plays</dt>
+                <dd>{playCount.toLocaleString('en-US')}</dd>
+              </>
+            )}
             {track.format?.codec && (
               <>
                 <dt>Format</dt>
