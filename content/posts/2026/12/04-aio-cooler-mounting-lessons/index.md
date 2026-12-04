@@ -59,6 +59,8 @@ The BIOS idled at 89°C for fifteen minutes. Booting into Ubuntu and leaving it 
 
 That result is also the diagnosis. If the loop had merely been airlocked, putting the block below the radiator and letting the air collect in the tank should have restored at least partial flow. It did not, which leaves the pump itself as the remaining suspect. That lines up with the dry-run theory: months of spinning in vapor with no liquid to lubricate the bearing or carry heat away.
 
+As I write this post, the machine is booted and idling at a load average of 0.15, drawing about 10W. The CPU package is hovering at 92°C and all ten cores are sitting between 90 and 92°C. Intel's own "high" threshold for this chip is 84°C, so it is parked above the line that means "running hot" while doing nothing at all. That single number is the whole story of the cooler.
+
 ## The aftermath
 
 My hope is that the CPU came through this intact. Intel's thermal protection worked exactly as advertised: throttle first, then hard shutdown at 100°C, automatically, without my involvement. Several automatic shutdowns is not nothing, and I will not know the full story until a working cooler is installed and the chip is under real load again. But protection doing its job is very different from damage.
