@@ -1,5 +1,20 @@
 [
   {
+    "src": "/images/content/aio-cooler-mounting-lessons/featured.jpg",
+    "widths": [
+      64,
+      80,
+      160,
+      280,
+      320,
+      400,
+      600,
+      768,
+      850,
+      1200
+    ]
+  },
+  {
     "src": "/images/content/anthropics-mythos-moment-feels-familiar-and-not-in-a-good-way/featured.jpg",
     "widths": [
       64,
