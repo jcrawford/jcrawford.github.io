@@ -84,5 +84,9 @@ Sealed AIOs are rugged, long-lived parts when gravity keeps the pump wet. Invert
 
 If you are about to mount a case somewhere unusual, under a desk, on a wall, sideways in a rack, stop and think about which part of the loop ends up highest. It is a thirty-second check. The alternative is an 89°C BIOS screen, a stack of mystery shutdowns, and a parts order you were not planning to make until after the holidays.
 
-I will find out whether the CPU got away with it when the replacement cooler arrives. Until then, the system takes a long vacation and I try not to think too hard about those shutdowns.
+I will find out whether the CPU got away with it when the replacement cooler arrives.
+
+## That is enough
+
+While I was writing this post, the temperatures climbed again and the system forced another shutdown. I cannot get through a single blog post on a machine this unstable, and that is as clear a verdict as the BIOS screen was. The tower goes down now, and it stays down until a new cooler goes in. I will be back soon, and I hope it is not long before this machine is in operation again.
 
