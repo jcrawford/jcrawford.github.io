@@ -25,7 +25,7 @@ It ran that way for years without a single thermal event.
 
 ## The desk changed the geometry
 
-Earlier this year I moved the PC under the tabletop of my [FlexiSpot E7 Plus standing desk](/reviews/flexispot-e7-plus). The short version of that review: four legs, 550-pound capacity, still loving it months in. The desk is not the villain here. It just created the conditions for my mistake, which is entirely on me.
+Earlier this year I moved the PC under the tabletop of my [FlexiSpot E7 Plus standing desk](/reviews/flexispot-e7-plus). The short version of that review: four legs, 550-pound capacity, bought back in March 2025 and still going strong almost two years later. The desk is not the villain here. It just created the conditions for my mistake, which is entirely on me.
 
 The choice itself was embarrassingly practical. This tower keeps its power button on the top panel rather than the front. Mounted right side up under the desk, the top of the case sat so close to the underside of the tabletop that the button was unreachable, wedged between the case and the desk surface. Flipping the case upside down put the power button at the bottom, within easy reach. The cables still reached. The case fit. Done.
 
