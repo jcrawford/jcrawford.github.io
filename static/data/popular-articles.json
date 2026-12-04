@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:18:40.368Z",
+  "generatedAt": "2026-12-04T11:29:51.288Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -69,10 +69,10 @@
       }
     },
     {
-      "id": "/posts/disney-vacation-2026",
-      "views": 66,
+      "id": "/reviews/capital-one-360-checking",
+      "views": 67,
       "comments": 0,
-      "score": 66,
+      "score": 67,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -80,7 +80,7 @@
       }
     },
     {
-      "id": "/reviews/capital-one-360-checking",
+      "id": "/posts/disney-vacation-2026",
       "views": 66,
       "comments": 0,
       "score": 66,
@@ -103,9 +103,9 @@
     },
     {
       "id": "/reviews/total-typescript-pro-complete-review",
-      "views": 51,
+      "views": 52,
       "comments": 0,
-      "score": 51,
+      "score": 52,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
