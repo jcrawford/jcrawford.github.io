@@ -41,7 +41,7 @@ Flip the case and you flip the loop with it. The radiator that used to be the hi
 
 An AIO pump is a small impeller that depends on being wet. It is not designed to pump air. As air collected, the impeller spun in a mixture that went from mostly liquid to mostly vapor. Flow dropped, then effectively stopped. The pump was not broken. It was starved.
 
-The symptoms followed exactly the pattern you would expect. The CPU climbed to about 89°C just sitting in the BIOS, a screen where the chip should be nearly cold, because the cooler was doing approximately nothing. Under any real load, temperatures raced past Intel's protection threshold and the board cut power. The auto-shutdowns I filed away as glitches were the CPU saving its own life, every time, exactly as designed. I have not opened the unit to verify, but my working theory is that running the impeller without liquid for that long took the pump out entirely. Whether the bearing wore or the loop air-locked past any hope of self-recovery, the result is the same: no circulation, no cooling, no repair path short of replacement.
+The symptoms followed exactly the pattern you would expect. The CPU climbed to about 89°C just sitting in the BIOS, a screen where the chip should be nearly cold, because the cooler was doing approximately nothing. Under any real load, temperatures raced past Intel's protection threshold and the board cut power. The auto-shutdowns I filed away as glitches were the CPU saving its own life, every time, exactly as designed. I have not opened the pump itself to verify, but my working theory is that running the impeller without liquid for that long took it out entirely. Whether the bearing wore or the loop air-locked past any hope of self-recovery, the result is the same: no circulation, no cooling.
 
 ## The rule I ignored
 
@@ -51,11 +51,19 @@ Flipping a case upside down changes nothing about the loop relative to the case,
 
 That is what happened to mine.
 
+## Trying to bring it back
+
+Before writing the cooler off, I tried the obvious fix. I pulled the case out from under the desk and set it upright again, which put the power button back in that awkward spot between the case and the tabletop. Worth it. I removed the block from the CPU, held it below the radiator so the loop's highest point was the radiator once more, and gave gravity time to walk the air back up the tubes where it belongs. Then I reassembled everything and booted.
+
+The BIOS idled at 89°C for fifteen minutes. Booting into Ubuntu and leaving it alone pushed the CPU to 100°C in a short time, with the processor drawing only around 15W. Fifteen watts. That is fan-and-heatsink territory, and this cooler cannot hold it. I would hate to see these temperatures if the chip ever drew 200W.
+
+That result is also the diagnosis. If the loop had merely been airlocked, putting the block below the radiator and letting the air collect in the tank should have restored at least partial flow. It did not, which leaves the pump itself as the remaining suspect. That lines up with the dry-run theory: months of spinning in vapor with no liquid to lubricate the bearing or carry heat away.
+
 ## The aftermath
 
 My hope is that the CPU came through this intact. Intel's thermal protection worked exactly as advertised: throttle first, then hard shutdown at 100°C, automatically, without my involvement. Several automatic shutdowns is not nothing, and I will not know the full story until a working cooler is installed and the chip is under real load again. But protection doing its job is very different from damage.
 
-The cooler is another matter. The unit has years of runtime on it, and I have no idea how much coolant it has lost to permeation over that span. After a starvation event there is no rescue path short of a full teardown, and tearing open a sealed unit is not a repair; it is a gamble with a poor success rate. A replacement AIO goes on the list for after the holidays. Until then the PC sits idle, which is exactly what it should do.
+The cooler is another matter. The unit has years of runtime on it, and I have no idea how much coolant it has lost to permeation over that span. I gave the loop its best shot at recovery and it did not come back, so the only thing left would be a full teardown, and tearing open a sealed unit is not a repair; it is a gamble with a poor success rate. A replacement AIO goes on the list for after the holidays. Until then the system takes a long vacation, which is exactly what it should do.
 
 There is real irony in the fact that I bought the standing desk to improve my workspace and then degraded my own uptime through a mounting decision made for the sake of a power button.
 
@@ -72,5 +80,5 @@ Sealed AIOs are rugged, long-lived parts when gravity keeps the pump wet. Invert
 
 If you are about to mount a case somewhere unusual, under a desk, on a wall, sideways in a rack, stop and think about which part of the loop ends up highest. It is a thirty-second check. The alternative is an 89°C BIOS screen, a stack of mystery shutdowns, and a parts order you were not planning to make until after the holidays.
 
-I will find out whether the CPU got away with it when the replacement cooler arrives.
+I will find out whether the CPU got away with it when the replacement cooler arrives. Until then, the system takes a long vacation and I try not to think too hard about those shutdowns.
 
