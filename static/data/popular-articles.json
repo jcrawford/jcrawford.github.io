@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:10:39.947Z",
+  "generatedAt": "2026-12-05T19:03:49.380Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -147,9 +147,20 @@
     },
     {
       "id": "/series/intro-to-making-mead",
-      "views": 38,
+      "views": 39,
       "comments": 0,
-      "score": 38,
+      "score": 39,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 0
+      }
+    },
+    {
+      "id": "/reviews/clickfunnels-review",
+      "views": 37,
+      "comments": 0,
+      "score": 37,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -174,17 +185,6 @@
       "score": 36,
       "shares": {
         "facebook": 1,
-        "linkedin": 0,
-        "copy": 0
-      }
-    },
-    {
-      "id": "/reviews/clickfunnels-review",
-      "views": 36,
-      "comments": 0,
-      "score": 36,
-      "shares": {
-        "facebook": 0,
         "linkedin": 0,
         "copy": 0
       }
