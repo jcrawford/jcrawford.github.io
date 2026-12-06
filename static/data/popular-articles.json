@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T03:46:08.063Z",
+  "generatedAt": "2026-12-06T19:02:30.137Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -103,9 +103,9 @@
     },
     {
       "id": "/reviews/total-typescript-pro-complete-review",
-      "views": 52,
+      "views": 53,
       "comments": 0,
-      "score": 52,
+      "score": 53,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
