@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:03:47.205Z",
+  "generatedAt": "2026-12-08T22:13:23.611Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -25,10 +25,10 @@
       }
     },
     {
-      "id": "/reviews/ford-transit-15-passenger-van-review",
-      "views": 130,
+      "id": "/brewing/the-bee-sting",
+      "views": 143,
       "comments": 0,
-      "score": 130,
+      "score": 143,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -36,10 +36,10 @@
       }
     },
     {
-      "id": "/brewing/the-bee-sting",
-      "views": 128,
+      "id": "/reviews/ford-transit-15-passenger-van-review",
+      "views": 130,
       "comments": 0,
-      "score": 128,
+      "score": 130,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -70,9 +70,9 @@
     },
     {
       "id": "/reviews/capital-one-360-checking",
-      "views": 71,
+      "views": 72,
       "comments": 0,
-      "score": 71,
+      "score": 72,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
