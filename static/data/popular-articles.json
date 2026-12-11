@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:41:25.788Z",
+  "generatedAt": "2026-12-11T03:46:48.208Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -92,9 +92,9 @@
     },
     {
       "id": "/reviews/fried-chicken-ice-cream-review",
-      "views": 53,
+      "views": 55,
       "comments": 0,
-      "score": 53,
+      "score": 55,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -213,9 +213,9 @@
     },
     {
       "id": "/posts/saferide-health",
-      "views": 25,
+      "views": 27,
       "comments": 0,
-      "score": 25,
+      "score": 27,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
