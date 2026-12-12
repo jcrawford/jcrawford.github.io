@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:41:08.604Z",
+  "generatedAt": "2026-12-12T19:44:44.928Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -26,9 +26,9 @@
     },
     {
       "id": "/brewing/the-bee-sting",
-      "views": 156,
+      "views": 159,
       "comments": 0,
-      "score": 156,
+      "score": 159,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -246,9 +246,9 @@
     },
     {
       "id": "/posts/long-running-ai-agents-adk",
-      "views": 20,
+      "views": 21,
       "comments": 0,
-      "score": 20,
+      "score": 21,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
