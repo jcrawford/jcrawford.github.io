@@ -107,6 +107,20 @@ steps:
 
 ---
 
+## Tilt Hydrometer Connectivity Issues
+
+Throughout the fermentation of The Bee Sting, I have experienced a frustrating number of connectivity issues with my BLUE Tilt Hydrometer. There have been repeated interruptions in data logging, some lasting nearly 24 hours.
+
+Initially, I suspected that the keezer was interfering with the Bluetooth signal. In an attempt to eliminate that possibility, I removed the fermenter from the keezer and placed it on top, approximately four feet away from the wall-mounted tablet responsible for collecting the readings.
+
+Unfortunately, the disconnections have continued despite the reduced distance and removal of that potential obstruction.
+
+At this point, I am unsure whether the issue lies with the Tilt itself, the tablet, or the application responsible for collecting the readings. Given the tablet's stationary location and close proximity to the fermenter, I would not have expected Bluetooth connectivity to be this unreliable.
+
+The gaps visible in the fermentation graphs are a direct result of these connectivity issues. Rather than interpolating or fabricating missing readings, I have intentionally preserved those gaps to maintain the integrity of the fermentation data.
+
+I plan to add a Tilt Pro and Tilt Pi Pico to my brewing equipment after the new year. Hopefully, this will help isolate the source of these connectivity problems and provide a more reliable method of monitoring future fermentations.
+
 ## Notes
 
 **On the size.** This batch came out bigger than the one-gallon builds I normally run — roughly 1.45 gallons — and it started lower at 1.103 than the 1.120 I had designed around, because the extra water diluted the same honey load. That puts the ABV target at roughly 11.6% assuming the 85% apparent attenuation 71B typically delivers. Final gravity target is 1.010–1.018.
