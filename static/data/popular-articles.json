@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:39:46.433Z",
+  "generatedAt": "2026-12-14T23:40:37.993Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -26,9 +26,9 @@
     },
     {
       "id": "/brewing/the-bee-sting",
-      "views": 194,
+      "views": 197,
       "comments": 0,
-      "score": 194,
+      "score": 197,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -124,23 +124,23 @@
       }
     },
     {
+      "id": "/reviews/huupe-mini-review",
+      "views": 44,
+      "comments": 0,
+      "score": 44,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 0
+      }
+    },
+    {
       "id": "/brewing/blackberry-mead",
       "views": 44,
       "comments": 0,
       "score": 44,
       "shares": {
         "facebook": 1,
-        "linkedin": 0,
-        "copy": 0
-      }
-    },
-    {
-      "id": "/reviews/huupe-mini-review",
-      "views": 43,
-      "comments": 0,
-      "score": 43,
-      "shares": {
-        "facebook": 0,
         "linkedin": 0,
         "copy": 0
       }
