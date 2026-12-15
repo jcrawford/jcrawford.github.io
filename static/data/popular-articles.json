@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:25:32.977Z",
+  "generatedAt": "2026-12-15T11:49:21.910Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -58,6 +58,17 @@
       }
     },
     {
+      "id": "/reviews/capital-one-360-checking",
+      "views": 80,
+      "comments": 0,
+      "score": 80,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 0
+      }
+    },
+    {
       "id": "/reviews/benq-rd320ua-monitor-review",
       "views": 79,
       "comments": 0,
@@ -66,17 +77,6 @@
         "facebook": 0,
         "linkedin": 0,
         "copy": 4
-      }
-    },
-    {
-      "id": "/reviews/capital-one-360-checking",
-      "views": 79,
-      "comments": 0,
-      "score": 79,
-      "shares": {
-        "facebook": 0,
-        "linkedin": 0,
-        "copy": 0
       }
     },
     {
