@@ -11,17 +11,17 @@ tags:
 author: joseph-crawford
 publishedAt: '2026-08-03'
 updatedAt: '2026-12-19'
-rating: 3
+rating: 4.5
 review:
-  rating: 3
+  rating: 4.5
   pros:
+    - Exceptional customer support — offered a free replacement even after my warranty expired
     - Real-time gravity and temperature monitoring without drawing samples
     - Simple Bluetooth setup with no cables to route into the fermenter
     - Pre-calibrated and ready to use out of the tube
     - Works in beer, wine, mead, cider, and more
     - Color-coded units make tracking multiple fermenters easy
     - Cloud logging keeps data available from anywhere
-    - Exceptional customer support, including an out-of-warranty replacement in my case
   cons:
     - Battery drains on the shelf no matter how you store it
     - Heavy krausen can temporarily interfere with gravity readings
@@ -94,4 +94,4 @@ Tilt's customer support, however, has made a real difference in how I feel about
 
 If you brew beer, be aware that heavy krausen can temporarily affect readings, although it usually settles out as fermentation progresses and I have not experienced many problems with it personally. If you make mead or wine, the ability to watch gravity and temperature trends from start to finish is particularly appealing. Either way, I would use it alongside, rather than instead of, a traditional hydrometer for critical gravity measurements.
 
-**Rating: 3 out of 5** — a genuinely useful piece of brewing equipment that I recommend, with room for improvement in its software and occasional accuracy and connectivity issues. Exceptional customer support makes me much more confident in recommending it.
+**Rating: 4.5 out of 5** — a genuinely useful piece of brewing equipment that I recommend, with room for improvement in its software and occasional accuracy and connectivity issues. Exceptional customer support makes me much more confident in recommending it.
