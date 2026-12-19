@@ -74,7 +74,7 @@ I reached out to Tilt support on December 14, knowing full well that my device w
 
 After nearly five days of uninterrupted logging, the issue returned on December 18 without the fermenter having moved. Marcus had already offered to send a replacement if the problem came back, and when I contacted him again, he followed through that same day.
 
-Tilt is sending me a brand-new blue Tilt at no charge, along with a prepaid return shipping label for my existing unit. I can even reuse the box the replacement arrives in. Remember, this is a device that is already outside its warranty period. They could easily have told me to purchase another one, but instead they chose to stand behind their product.
+Tilt is sending me a brand-new blue Tilt at no charge, along with a prepaid return shipping label for my existing unit. Remember, this is a device that is already outside its warranty period. They could easily have told me to purchase another one, but instead they chose to stand behind their product.
 
 That is what exceptional customer service looks like. Marcus and Noah took the time to investigate an intermittent problem rather than dismissing it, and they made the replacement process incredibly easy. I genuinely appreciate their willingness to help.
 
@@ -83,6 +83,8 @@ I have not received or tested the replacement yet, so I cannot say whether it wi
 ## Is It Worth Buying?
 
 Yes, I would recommend the Tilt Hydrometer. At $135, it is certainly not a necessity for homebrewing, and a traditional hydrometer will still do the job. But if you enjoy watching fermentation progress, experimenting with different yeasts, or simply having a record of how your batches behave over time, the convenience is well worth considering. For someone like me who has been brewing a lot of mead lately, that is especially true.
+
+Another big selling point for me is what you can do with the data itself. I use the readings from my Tilt to plot fermentation graphs right here on my website. You can see an example on [The Bee Sting mead recipe](/brewing/the-bee-sting/), where I use the recorded gravity data to visualize how the fermentation is progressing over time. Even though I am not a huge fan of the Tilt's own reporting tools, having access to that data gives me the freedom to build the graphs and visualizations I actually want.
 
 I still have reservations about the software and the long-term future of connected brewing equipment. Those concerns come in part from my experience with the <a href="https://plaato.io/" target="_blank" rel="noopener noreferrer">PLAATO Airlock</a>, which I also bought. PLAATO looked promising, then the company announced it was shifting focus to commercial breweries and away from consumers. The app stopped getting updates, the cloud service effectively vanished, and the device I paid good money for became a paperweight overnight. That experience made me particularly cautious about investing in connected brewing equipment.
 
