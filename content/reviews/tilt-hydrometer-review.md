@@ -74,11 +74,13 @@ I reached out to Tilt support on December 14, knowing full well that my device w
 
 After nearly five days of uninterrupted logging, the issue returned on December 18 without the fermenter having moved. Marcus had already offered to send a replacement if the problem came back, and when I contacted him again, he followed through that same day.
 
-Tilt is sending me a brand-new blue Tilt at no charge, along with a prepaid return shipping label for my existing unit. Remember, this is a device that is already outside its warranty period. They could easily have told me to purchase another one, but instead they chose to stand behind their product.
+Tilt is sending me a brand-new blue Tilt at no charge, along with a prepaid return shipping label for my existing unit. Remember, this is a device that is already outside its warranty period. They could easily have told me that the warranty had expired and that I would need to purchase a new Tilt. They were under no obligation to replace it, but instead they chose to stand behind their product. To me, the real measure of a company is not just how well its products work when everything goes right, but how it treats its customers when something goes wrong. Rather than dismissing the problem because my warranty had expired, Tilt took the time to help me troubleshoot it and ultimately offered a replacement at no expense to me. That kind of support goes a long way toward earning my trust as a customer.
 
 That is what exceptional customer service looks like. Marcus and Noah took the time to investigate an intermittent problem rather than dismissing it, and they made the replacement process incredibly easy. I genuinely appreciate their willingness to help.
 
 I have not received or tested the replacement yet, so I cannot say whether it will resolve the connectivity issues. I plan to test it under the same conditions. My criticisms of the software and hardware remain, but this experience has given me considerably more confidence in the people behind the product. In a market where I have already seen a connected brewing device lose its consumer support, that means a lot.
+
+Before any of this happened, I had already planned to look into the Tilt Pro and Tilt PiCo after the holidays as potential additions to my brewing setup. That is still my plan. Having experienced firsthand how well Tilt supports its customers, I feel even more comfortable considering additional products from the company.
 
 ## Is It Worth Buying?
 
