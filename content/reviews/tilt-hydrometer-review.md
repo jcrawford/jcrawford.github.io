@@ -1,8 +1,8 @@
 ---
 slug: tilt-hydrometer-review
 title: "Tilt Hydrometer Review"
-description: \"Real-time gravity tracking that's almost perfect—if you can ignore the janky software and krausen-induced inaccuracies. A 3/5 review of a premium tool.\"
-excerpt: "A Tilt Hydrometer review for homebrewers — real-time Bluetooth gravity and temperature monitoring without drawing samples, plus the flaws that hold it back."
+description: "I recommend the Tilt Hydrometer for homebrewers looking to monitor fermentation, especially mead makers, despite some software and accuracy caveats."
+excerpt: "An honest Tilt Hydrometer review — why I recommend it for tracking fermentation, especially mead, despite its limitations and imperfect software."
 featuredImage: /images/content/reviews/tilt-hydrometer-review/featured.jpg
 tags:
   - reviews
@@ -10,7 +10,7 @@ tags:
   - equipment
 author: joseph-crawford
 publishedAt: '2026-08-03'
-updatedAt: '2026-12-18'
+updatedAt: '2026-12-19'
 rating: 3
 review:
   rating: 3
@@ -24,15 +24,15 @@ review:
     - Exceptional customer support, including an out-of-warranty replacement in my case
   cons:
     - Battery drains on the shelf no matter how you store it
-    - Krausen on beer can stop the device from tilting freely, throwing off readings
+    - Heavy krausen can temporarily interfere with gravity readings
     - Graphs live in Google Sheets rather than a polished dedicated portal
-    - I reach for it far less often than I expected
+    - Intermittent Bluetooth connectivity issues on my original unit
   price: $135
   brand: Tilt
   productUrl: 'https://tilthydrometer.com/'
 ---
 
-I bought a <a href="https://tilthydrometer.com/" target="_blank" rel="noopener noreferrer">Tilt Hydrometer</a> because the idea of watching fermentation gravity from my phone sounded like the future. No more sanitizing a wine thief, no more sticky hydrometer cylinders, no more guessing when a batch had stalled. Just drop the device into the must, open the app, and watch the numbers roll in. In practice, that fantasy is about seventy percent real.
+I bought a <a href="https://tilthydrometer.com/" target="_blank" rel="noopener noreferrer">Tilt Hydrometer</a> because the idea of watching fermentation gravity from my phone sounded like the future. No more sanitizing a wine thief, no more sticky hydrometer cylinders, no more guessing when a batch had stalled. Just drop the device into the must, open the app, and watch the numbers roll in. In practice, it is not a perfect replacement for a traditional hydrometer, but it has become a tool I would recommend to other homebrewers, particularly those making mead.
 
 ## What the Tilt Does Well
 
@@ -46,7 +46,9 @@ Tilt also offers the units in multiple colors, which is genuinely useful if you 
 
 For all the polish in the marketing, the day-to-day experience has rough edges. The first one showed up before I even brewed with it: the battery drains on the shelf. I store my Tilt upright, sideways, and every other orientation people suggest online, and it still shows up weaker than I expect the next time I need it. It is not a dealbreaker because the battery is replaceable, but it is annoying for a device whose whole pitch is readiness.
 
-The second issue is specific to beer, and it is the one that makes me hesitate before dropping the Tilt into a hoppy or high-protein batch. Krausen can build up enough that the Tilt no longer tilts freely. When that happens, the reading lags or flatlines, and you are left trying to decide whether fermentation is done or the device is just stuck against the side of the bucket. In wines and meads with less aggressive foam it has been more reliable, but I have learned not to trust it blindly in the final days of any batch.
+The second issue is most noticeable when brewing beer. A heavy krausen can build up around the Tilt and prevent it from floating and tilting freely. When that happens, the gravity readings can temporarily lag or flatline. However, krausen generally drops as fermentation progresses, and in my own experience brewing beer, I have not run into this issue all that often. It is a limitation worth understanding, but not a reason I would avoid buying the Tilt.
+
+Lately, I have been making a lot more mead than beer. With less aggressive foam in most of my mead fermentations, the Tilt has been particularly useful for following the overall gravity trend without having to open the fermenter. I still like to confirm important readings, particularly final gravity, with a traditional hydrometer rather than relying on the Tilt alone.
 
 ### One Idea for a Better Design
 
@@ -54,11 +56,11 @@ I have wondered whether a simple mechanical rig could solve the krausen problem.
 
 ![A conceptual diagram of a weighted chassis for the Tilt Hydrometer. A rectangular frame holds the Tilt on pivot bearings so it can tilt freely, while an adjustable cord and ballast weight suspend the assembly below the krausen layer.](/images/content/reviews/tilt-hydrometer-review/tilt-chassis-concept.jpg)
 
-If a design like this kept the sensor below the surface while still allowing it to tilt, it could remove one of the biggest accuracy problems the Tilt has today. Whether Tilt or a third-party accessory maker ever produces something similar is another question entirely.
+If a design like this kept the sensor below the foam while still allowing it to measure gravity accurately, it might reduce the temporary interference from krausen. Whether Tilt or a third-party accessory maker ever produces something similar is another question entirely. It remains an idea rather than something I consider necessary for day-to-day brewing.
 
 Then there is the software experience. The data exports to Google Sheets, which works, but it does not feel like a modern product dashboard. Graphs are janky, layout is manual, and there is no beautiful Tilt-owned portal that ties everything together. For a premium brewing accessory, the reporting side feels like an afterthought. I would love a clean web portal with shareable batch timelines, but that does not exist today.
 
-Finally, I simply use it less than I thought I would. For meads and wines, gravity often follows a predictable arc, and once I have a rhythm I do not feel compelled to log every point digitally. I still use the Tilt for experiments or finicky batches, but it is not the default tool I imagined it would be.
+The biggest benefit for me is the ability to watch fermentation as it happens. With as much mead as I have been making lately, having a continuous gravity and temperature history is worth a lot, especially when a batch behaves differently from what I expect. I can see whether gravity is still dropping or fermentation is slowing down without having to draw a sample every time.
 
 ## Customer Support — Above and Beyond
 
@@ -80,10 +82,12 @@ I have not received or tested the replacement yet, so I cannot say whether it wi
 
 ## Is It Worth Buying?
 
-Honestly, I do not think it is. The Tilt Hydrometer has its strengths, but once you stack the $135 price against the inaccurate readings, the janky graphs, and the general sense that the software has been neglected, it starts to feel like an overpriced gimmick rather than an essential brewing tool.
+Yes, I would recommend the Tilt Hydrometer. At $135, it is certainly not a necessity for homebrewing, and a traditional hydrometer will still do the job. But if you enjoy watching fermentation progress, experimenting with different yeasts, or simply having a record of how your batches behave over time, the convenience is well worth considering. For someone like me who has been brewing a lot of mead lately, that is especially true.
 
-I worry it is heading the same direction as the <a href="https://plaato.io/" target="_blank" rel="noopener noreferrer">PLAATO Airlock</a>, which I also bought. PLAATO looked promising, then the company announced it was shifting focus to commercial breweries and away from consumers. The app stopped getting updates, the cloud service effectively vanished, and the device I paid good money for became a paperweight overnight. It remains one of the worst purchases I have ever made. I look at the Tilt and ask the same question: is the product going to keep improving, or is the consumer side going to be abandoned once the next pivot happens?
+I still have reservations about the software and the long-term future of connected brewing equipment. Those concerns come in part from my experience with the <a href="https://plaato.io/" target="_blank" rel="noopener noreferrer">PLAATO Airlock</a>, which I also bought. PLAATO looked promising, then the company announced it was shifting focus to commercial breweries and away from consumers. The app stopped getting updates, the cloud service effectively vanished, and the device I paid good money for became a paperweight overnight. That experience made me particularly cautious about investing in connected brewing equipment.
 
-Right now the hardware has potential, but the software and ecosystem do not inspire confidence. A small weighted chassis that holds the Tilt below the surface while still letting it tilt freely would solve the krausen-sticking problem almost entirely. If Tilt commits to that kind of hardware refinement and a real reporting platform, this could become a solid investment. Until then, I would not recommend buying one for most homebrewers.
+Tilt's customer support, however, has made a real difference in how I feel about the product. The fact that they are willing to replace my original Tilt outside its warranty period says a great deal about the company and its commitment to its customers. My hardware and software criticisms remain, and I would still love to see a more polished reporting platform, but I no longer consider those shortcomings enough to outweigh what the Tilt does well.
 
-**Rating: 3 out of 5** — a neat idea with real utility, but at this price it needs accuracy and software that keep up with the marketing.
+If you brew beer, be aware that heavy krausen can temporarily affect readings, although it usually settles out as fermentation progresses and I have not experienced many problems with it personally. If you make mead or wine, the ability to watch gravity and temperature trends from start to finish is particularly appealing. Either way, I would use it alongside, rather than instead of, a traditional hydrometer for critical gravity measurements.
+
+**Rating: 3 out of 5** — a genuinely useful piece of brewing equipment that I recommend, with room for improvement in its software and occasional accuracy and connectivity issues. Exceptional customer support makes me much more confident in recommending it.
