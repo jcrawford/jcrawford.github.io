@@ -9,7 +9,7 @@ tags:
   - equipment
 author: joseph-crawford
 publishedAt: '2026-08-03'
-updatedAt: '2026-08-03'
+updatedAt: '2026-12-18'
 rating: 3
 review:
   rating: 3
@@ -20,6 +20,7 @@ review:
     - Works in beer, wine, mead, cider, and more
     - Color-coded units make tracking multiple fermenters easy
     - Cloud logging keeps data available from anywhere
+    - Exceptional customer support, including an out-of-warranty replacement in my case
   cons:
     - Battery drains on the shelf no matter how you store it
     - Krausen on beer can stop the device from tilting freely, throwing off readings
@@ -57,6 +58,24 @@ If a design like this kept the sensor below the surface while still allowing it 
 Then there is the software experience. The data exports to Google Sheets, which works, but it does not feel like a modern product dashboard. Graphs are janky, layout is manual, and there is no beautiful Tilt-owned portal that ties everything together. For a premium brewing accessory, the reporting side feels like an afterthought. I would love a clean web portal with shareable batch timelines, but that does not exist today.
 
 Finally, I simply use it less than I thought I would. For meads and wines, gravity often follows a predictable arc, and once I have a rhythm I do not feel compelled to log every point digitally. I still use the Tilt for experiments or finicky batches, but it is not the default tool I imagined it would be.
+
+## Customer Support — Above and Beyond
+
+*December 18, 2026 update*
+
+One thing I did not cover in my original review was the customer support experience. After what happened during the fermentation of [The Bee Sting](/brewing/the-bee-sting/), I think Tilt deserves some serious credit here.
+
+My blue Tilt had worked through four previous batches, but during this batch I started experiencing intermittent connectivity issues, with gaps in my fermentation data lasting anywhere from a few hours to nearly 24 hours. I replaced the battery with a fresh Energizer lithium battery, moved the fermenter out of my keezer, and kept it approximately three and a half feet from my dedicated Samsung tablet with an unobstructed line of sight. The problem still occurred.
+
+I reached out to Tilt support on December 14, knowing full well that my device was already outside its warranty period. Marcus responded that same day. Over the next several days, he and Noah helped me troubleshoot the issue, reviewed my Google Sheets data, discussed possible Bluetooth and Wi-Fi problems, and helped me understand how the Tilt broadcasts its readings. I even ran overnight tests using both my iPhone and tablet to try to isolate the problem.
+
+After nearly five days of uninterrupted logging, the issue returned on December 18 without the fermenter having moved. Marcus had already offered to send a replacement if the problem came back, and when I contacted him again, he followed through that same day.
+
+Tilt is sending me a brand-new blue Tilt at no charge, along with a prepaid return shipping label for my existing unit. I can even reuse the box the replacement arrives in. Remember, this is a device that is already outside its warranty period. They could easily have told me to purchase another one, but instead they chose to stand behind their product.
+
+That is what exceptional customer service looks like. Marcus and Noah took the time to investigate an intermittent problem rather than dismissing it, and they made the replacement process incredibly easy. I genuinely appreciate their willingness to help.
+
+I have not received or tested the replacement yet, so I cannot say whether it will resolve the connectivity issues. I plan to test it under the same conditions. My criticisms of the software and hardware remain, but this experience has given me considerably more confidence in the people behind the product. In a market where I have already seen a connected brewing device lose its consumer support, that means a lot.
 
 ## Is It Worth Buying?
 
