@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import type { GatsbyConfig } from 'gatsby';
+import { getArticlePath } from './src/utils/articlePath';
 
 const config: GatsbyConfig = {
   siteMetadata: {
@@ -130,6 +131,7 @@ const config: GatsbyConfig = {
               nodes {
                 id
                 html
+                fileAbsolutePath
                 frontmatter {
                   slug
                   title
@@ -149,8 +151,9 @@ const config: GatsbyConfig = {
         store: ['id', 'slug', 'title', 'excerpt', 'tags', 'publishedAt', 'path'],
         normalizer: ({ data }: any) =>
           data.allMarkdownRemark.nodes.map((node: any) => {
-            const isSeries = !!node.frontmatter.series?.name;
-            const path = isSeries ? `/series/${node.frontmatter.slug}` : `/posts/${node.frontmatter.slug}`;
+            const seriesName = node.frontmatter.series?.name;
+            const isReview = (node.fileAbsolutePath || '').includes('/content/reviews/');
+            const path = getArticlePath(node.frontmatter.slug, !!seriesName, isReview, false, seriesName);
             return {
               id: node.id,
               slug: node.frontmatter.slug,

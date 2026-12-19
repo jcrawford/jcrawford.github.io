@@ -255,22 +255,7 @@ const ArticleTemplate: React.FC<PageProps<ArticleData, ArticlePageContext>> = ({
     }
   };
 
-  // Block render until metrics loaded — prevents flash of default values
-  if (loading) {
-    return (
-      <Layout>
-        <div className="hm-container">
-          <main className="hm-primary-content">
-            <article className="hm-article">
-              <div className="hm-article-loading" aria-busy="true" />
-            </article>
-          </main>
-          <Sidebar />
-        </div>
-      </Layout>
-    );
-  }
-
+  // Article content must render even before client-side visitor metrics load.
   return (
   <Layout>
     {article.draft && <DraftBanner />}
@@ -307,8 +292,8 @@ const ArticleTemplate: React.FC<PageProps<ArticleData, ArticlePageContext>> = ({
               <ArticleMeta
                 authorName={author?.name || 'Joseph Crawford'}
                 publishedAt={article.publishedAt}
-                viewCount={metrics.views}
-                commentCount={metrics.comments}
+                viewCount={loading ? undefined : metrics.views}
+                commentCount={loading ? undefined : metrics.comments}
                 readingTime={readingTime}
                 byText="By"
                 variant="article"

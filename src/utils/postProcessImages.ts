@@ -8,7 +8,9 @@
  * rewriting the HTML before it's dangerouslySetInnerHTML.
  */
 
-const RESPONSIVE_SIZES = [64, 80, 160, 280, 320, 400, 600, 768, 850, 1200, 1920];
+import imageVariants from '../data/image-variants.json';
+
+const widthsBySrc = new Map(imageVariants.map(({ src, widths }) => [src, widths]));
 const RESPONSIVE_SIZES_ATTR = '(max-width: 768px) 100vw, 850px';
 
 function isFeaturedImage(src: string): boolean {
@@ -17,11 +19,11 @@ function isFeaturedImage(src: string): boolean {
   return base === 'featured' || base === 'hero';
 }
 
-function generateResponsiveSrcSet(src: string, extension: string): string {
+function generateResponsiveSrcSet(src: string, extension: string, widths: number[]): string {
   const dotIndex = src.lastIndexOf('.');
   if (dotIndex === -1) return '';
   const base = src.substring(0, dotIndex);
-  return RESPONSIVE_SIZES.map(s => `${base}_${s}w.${extension} ${s}w`).join(', ');
+  return widths.map(s => `${base}_${s}w.${extension} ${s}w`).join(', ');
 }
 
 function imgToPicture(imgTag: string): string {
@@ -44,16 +46,21 @@ function imgToPicture(imgTag: string): string {
   if (dotIndex === -1) return imgTag;
   const base = src.substring(0, dotIndex);
 
-  // Featured/hero images get the full responsive treatment
+  // The deploy regenerates the manifest from actual files. Do not invent
+  // variant URLs: an absent 760w inline image used to break the Tilt diagram.
+  const widths = widthsBySrc.get(src) || [];
+  const original = `<img src="${src}" alt="${alt}"${title}${classAttr} loading="lazy" decoding="async"/>`;
+  if (widths.length === 0) return original;
+
   if (isFeaturedImage(src)) {
-    const webpSrcSet = generateResponsiveSrcSet(src, 'webp');
-    const jpgSrcSet = generateResponsiveSrcSet(src, 'jpg');
-    const imgFallback = `${base}_850w.jpg`;
-    return `<picture>${webpSrcSet ? `<source type="image/webp" srcset="${webpSrcSet}" sizes="${RESPONSIVE_SIZES_ATTR}"/>` : ''}<source type="image/jpeg" srcset="${jpgSrcSet}" sizes="${RESPONSIVE_SIZES_ATTR}"/><img src="${imgFallback}" alt="${alt}"${title}${classAttr} loading="lazy" decoding="async"/></picture>`;
+    const webpSrcSet = generateResponsiveSrcSet(src, 'webp', widths);
+    const jpgSrcSet = generateResponsiveSrcSet(src, 'jpg', widths);
+    return `<picture><source type="image/webp" srcset="${webpSrcSet}" sizes="${RESPONSIVE_SIZES_ATTR}"/><source type="image/jpeg" srcset="${jpgSrcSet}" sizes="${RESPONSIVE_SIZES_ATTR}"/>${original}</picture>`;
   }
 
-  // Post body / inline images get the single 760w variant
-  return `<picture><source type="image/webp" srcset="${base}_760w.webp"/><img src="${base}_760w.jpg" alt="${alt}"${title}${classAttr} loading="lazy" decoding="async"/></picture>`;
+  // Prefer an existing variant close to the intended 760px inline size.
+  const width = widths.find(w => w >= 760) ?? widths[widths.length - 1];
+  return `<picture><source type="image/webp" srcset="${base}_${width}w.webp"/>${original}</picture>`;
 }
 
 /**

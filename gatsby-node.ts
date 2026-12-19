@@ -495,7 +495,7 @@ export const createPages: GatsbyNode['createPages'] = async ({ graphql, actions,
     const isBrewingRecipe = isBrewing && article.frontmatter.type === 'brewing-recipe';
     const readingTime = calculateReadingTime(article.rawMarkdownBody || '');
 
-    createPage({
+    const page = {
       path: articlePath,
       component: isSeries ? seriesArticleTemplate : isBrewingRecipe ? brewingRecipeTemplate : articleTemplate,
       context: {
@@ -507,7 +507,14 @@ export const createPages: GatsbyNode['createPages'] = async ({ graphql, actions,
         isBrewing,
         readingTime,
       },
-    });
+    };
+    createPage(page);
+
+    // Keep the previously shared Tilt review URL working. The article template
+    // retains /reviews/... as its canonical URL for both generated pages.
+    if (isReview && !isSeries && article.frontmatter.slug === 'tilt-hydrometer-review') {
+      createPage({ ...page, path: '/posts/tilt-hydrometer-review' });
+    }
   });
 
   reporter.info(`Created ${articles.length} article pages`);

@@ -5,8 +5,8 @@ import { EyeIcon, MessageIcon, ClockIcon } from "../utils/icons";
 export interface ArticleMetaProps {
   authorName?: string;
   publishedAt: string;
-  viewCount: number;
-  commentCount: number;
+  viewCount?: number;
+  commentCount?: number;
   readingTime?: number;
   byText?: string;
   variant?: "article" | "recipe";
@@ -47,16 +47,24 @@ const ArticleMeta: React.FC<ArticleMetaProps> = ({
         <ClockIcon size={16} />
         {readingTime} min read
       </span>
-      <span className={separatorClass}>•</span>
-      <span className={viewsClass}>
-        <EyeIcon size={16} />
-        {viewCount.toLocaleString()}
-      </span>
-      <span className={separatorClass}>•</span>
-      <span className={commentsClass}>
-        <MessageIcon size={16} />
-        {commentCount}
-      </span>
+      {viewCount !== undefined && (
+        <>
+          <span className={separatorClass}>•</span>
+          <span className={viewsClass}>
+            <EyeIcon size={16} />
+            {viewCount.toLocaleString()}
+          </span>
+        </>
+      )}
+      {commentCount !== undefined && (
+        <>
+          <span className={separatorClass}>•</span>
+          <span className={commentsClass}>
+            <MessageIcon size={16} />
+            {commentCount}
+          </span>
+        </>
+      )}
     </div>
   );
 };

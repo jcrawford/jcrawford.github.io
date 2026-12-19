@@ -1,5 +1,6 @@
 ---
 slug: tilt-hydrometer-review
+title: "Tilt Hydrometer Review"
 description: \"Real-time gravity tracking that's almost perfect—if you can ignore the janky software and krausen-induced inaccuracies. A 3/5 review of a premium tool.\"
 excerpt: "A Tilt Hydrometer review for homebrewers — real-time Bluetooth gravity and temperature monitoring without drawing samples, plus the flaws that hold it back."
 featuredImage: /images/content/reviews/tilt-hydrometer-review/featured.jpg
