@@ -80,7 +80,7 @@ That is what exceptional customer service looks like. Marcus and Noah took the t
 
 I have not received or tested the replacement yet, so I cannot say whether it will resolve the connectivity issues. I plan to test it under the same conditions. My criticisms of the software and hardware remain, but this experience has given me considerably more confidence in the people behind the product. In a market where I have already seen a connected brewing device lose its consumer support, that means a lot.
 
-Before any of this happened, I had already planned to look into the Tilt Pro and Tilt PiCo after the holidays as potential additions to my brewing setup. That is still my plan. Having experienced firsthand how well Tilt supports its customers, I feel even more comfortable considering additional products from the company.
+Before any of this happened, I was already considering the Tilt Pro and Tilt PiCo as potential additions to my brewing setup, but I was still on the fence about investing further in their products. This customer service experience tipped the balance for me. After the holidays, I plan to take a closer look at both the Tilt Pro and Tilt PiCo. Knowing how well the company stands behind its products makes that decision a whole lot easier.
 
 ## Is It Worth Buying?
 
