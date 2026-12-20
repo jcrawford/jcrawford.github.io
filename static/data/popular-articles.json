@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T16:00:48.764Z",
+  "generatedAt": "2026-12-20T23:35:55.824Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -92,9 +92,9 @@
     },
     {
       "id": "/reviews/fried-chicken-ice-cream-review",
-      "views": 55,
+      "views": 56,
       "comments": 0,
-      "score": 55,
+      "score": 56,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
