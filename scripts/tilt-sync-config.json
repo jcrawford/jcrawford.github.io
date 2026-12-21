@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "sources": {
+    "blue": {
+      "timezone": "America/Los_Angeles",
+      "gid": 0
+    }
+  },
+  "batches": [
+    {
+      "slug": "the-bee-sting",
+      "beer": "The Bee Sting",
+      "color": "BLUE",
+      "source": "blue",
+      "recipe_start_date": "2026-11-28",
+      "starts_at": "2026-11-28T21:17:56+00:00",
+      "og": 1.103,
+      "fg_target": [1.010, 1.018],
+      "ferm_band": [66, 72],
+      "active": true,
+      "allow_bootstrap": false
+    }
+  ]
+}

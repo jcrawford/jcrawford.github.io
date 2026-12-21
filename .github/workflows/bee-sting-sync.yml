@@ -1,4 +1,4 @@
-name: Sync Bee Sting Tilt readings
+name: Sync Tilt fermentation readings
 
 on:
   schedule:
@@ -11,16 +11,17 @@ permissions:
   actions: write
 
 concurrency:
+  # Preserve the previous group's identity during cutover.
   group: bee-sting-tilt-sync
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     env:
-      FEED: static/images/content/brewing/the-bee-sting/gravity.json
       GH_TOKEN: ${{ github.token }}
+      REPORT: ${{ runner.temp }}/tilt-sync-report.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,47 +30,54 @@ jobs:
           sparse-checkout-cone: false
           sparse-checkout: |
             /scripts/sync-bee-sting-gravity.py
+            /scripts/sync-tilt-gravity.py
+            /scripts/tilt-sync-config.json
             /tests/test_bee_sting_sync.py
-            /content/brewing/the-bee-sting.md
-            /static/images/content/brewing/the-bee-sting/gravity.json
+            /tests/test_tilt_sync.py
+            /content/brewing/*.md
+            /static/images/content/brewing/*/gravity.json
 
       - name: Validate merge code
-        run: python3 -m unittest discover -s tests -p test_bee_sting_sync.py
+        run: python3 -m unittest discover -s tests -p 'test_*_sync.py'
 
-      - name: Read sheet and commit validated changes
+      - name: Sync all registered batches and commit validated feeds
         env:
-          SHEET_ID: ${{ secrets.BEE_STING_SHEET_ID }}
+          BEE_STING_SHEET_ID: ${{ secrets.BEE_STING_SHEET_ID }}
+          TILT_SHEET_IDS_JSON: ${{ secrets.TILT_SHEET_IDS_JSON }}
         run: |
           set -euo pipefail
-          if [[ ! "$SHEET_ID" =~ ^[A-Za-z0-9_-]{20,100}$ ]]; then
-            echo "::error::Configure the BEE_STING_SHEET_ID repository secret."
-            exit 1
-          fi
-          csv_file="$(mktemp "$RUNNER_TEMP/bee-sting.XXXXXXXX.csv")"
-          trap 'rm -f "$csv_file"' EXIT
-          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
-            --output "$csv_file" \
-            "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=csv&gid=0"
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
-            # Re-read the current master feed and recipe after any push race.
+            # Revalidate the configuration, recipes and current feeds on every
+            # attempt. Never force push or replace another writer's data.
             git fetch --depth=1 origin master
             git reset --hard FETCH_HEAD
-            python3 scripts/sync-bee-sting-gravity.py --csv "$csv_file"
-            if git diff --quiet -- "$FEED"; then
+            python3 scripts/sync-tilt-gravity.py --report "$REPORT"
+            jq -e '.changed | type == "array"' "$REPORT" >/dev/null
+            mapfile -t changed < <(jq -r '.changed[]' "$REPORT")
+            if (( ${#changed[@]} == 0 )); then
               echo "No new validated readings; no commit needed."
               exit 0
             fi
-            git add -- "$FEED"
-            git commit -m "chore: sync Bee Sting Tilt readings"
+            for path in "${changed[@]}"; do
+              [[ "$path" =~ ^static/images/content/brewing/[a-z0-9]+(-[a-z0-9]+)*/gravity\.json$ ]]
+              # New feeds may not yet match the sparse-checkout index.
+              git add --sparse -- "$path"
+            done
+            if git diff --cached --quiet; then
+              echo "No changed feed files; no commit needed."
+              exit 0
+            fi
+            git commit -m "chore: sync registered Tilt fermentation readings"
             commit="$(git rev-parse HEAD)"
-            blob="$(git rev-parse "HEAD:$FEED")"
             if git push origin HEAD:master; then
-              remote_blob="$(gh api "repos/$GITHUB_REPOSITORY/contents/$FEED?ref=$commit" --jq '.sha')"
-              test "$remote_blob" = "$blob"
-              echo "Verified committed feed at $commit (blob $blob)."
+              for path in "${changed[@]}"; do
+                blob="$(git rev-parse "HEAD:$path")"
+                remote_blob="$(gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=$commit" --jq '.sha')"
+                test "$remote_blob" = "$blob"
+                echo "Verified $path at $commit"
+              done
               exit 0
             fi
             echo "::warning::Push failed on attempt $attempt; re-reading master."
@@ -78,48 +86,73 @@ jobs:
           echo "::error::Unable to push safely after three attempts."
           exit 1
 
-      - name: Ensure current feed is deployed
+      - name: Ensure all current feeds are deployed
         run: |
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY"
           deploy="$api/actions/workflows/daily-deploy.yml"
-          # The last feed-changing commit is durable even if a prior dispatch
-          # failed after the push. A later run can retry deployment without
-          # manufacturing another data commit.
-          feed_commit="$(gh api "$api/commits?sha=master&path=$FEED&per_page=1" --jq '.[0].sha')"
-          test -n "$feed_commit"
-          covers_feed() {
-            local comparison
-            comparison="$(gh api "$api/compare/$feed_commit...$1" --jq '.status')"
-            [[ "$comparison" == identical || "$comparison" == ahead ]]
-          }
-          successful="$(gh api "$deploy/runs?branch=master&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')"
-          if [[ -n "$successful" ]] && covers_feed "$successful"; then
-            echo "The latest feed commit is already covered by a successful site deployment."
+          jq -e '.feeds | type == "array"' "$REPORT" >/dev/null
+          mapfile -t feeds < <(jq -r '.feeds[]' "$REPORT")
+          if (( ${#feeds[@]} == 0 )); then
+            echo "No feed files to deploy."
             exit 0
           fi
-          # A bot-token push does not trigger another push workflow. Explicit
-          # dispatch avoids a new token or changes to the existing deploy file.
+          # Check the latest commit of each registered feed, including one
+          # committed on a previous cycle whose deployment may have failed.
+          commits=()
+          for path in "${feeds[@]}"; do
+            [[ "$path" =~ ^static/images/content/brewing/[a-z0-9]+(-[a-z0-9]+)*/gravity\.json$ ]]
+            sha="$(gh api "$api/commits?sha=master&path=$path&per_page=1" --jq '.[0].sha')"
+            test -n "$sha" && test "$sha" != null
+            commits+=("$sha")
+          done
+          covers_feeds() {
+            local head="$1" sha comparison
+            for sha in "${commits[@]}"; do
+              comparison="$(gh api "$api/compare/$sha...$head" --jq '.status')" || return 1
+              [[ "$comparison" == identical || "$comparison" == ahead ]] || return 1
+            done
+          }
+          successful="$(gh api "$deploy/runs?branch=master&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')"
+          if [[ -n "$successful" ]] && covers_feeds "$successful"; then
+            echo "All registered feeds are covered by a successful deployment."
+            exit 0
+          fi
+          # One explicit dispatch for every changed feed, because bot-token
+          # pushes do not trigger other workflows automatically.
           dispatched="$(gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
             "$deploy/dispatches" -f ref=master)"
           run_id="$(jq -er '.workflow_run_id' <<< "$dispatched")"
           echo "Waiting for Daily deploy run $run_id."
-          # Use the exact returned run ID rather than guessing which concurrent
-          # deployment belongs to this dispatch.
           for attempt in $(seq 1 120); do
             run="$(gh api "$api/actions/runs/$run_id")"
             status="$(jq -r '.status' <<< "$run")"
             if [[ "$status" == completed ]]; then
               conclusion="$(jq -r '.conclusion' <<< "$run")"
               head="$(jq -r '.head_sha' <<< "$run")"
-              if [[ "$conclusion" == success ]] && covers_feed "$head"; then
+              if [[ "$conclusion" == success ]] && covers_feeds "$head"; then
                 echo "Deployment succeeded: $(jq -r '.html_url' <<< "$run")"
                 exit 0
               fi
-              echo "::error::Site deployment failed or did not cover the verified feed commit: $conclusion."
+              echo "::error::Site deployment failed or did not cover every verified feed: $conclusion."
               exit 1
             fi
             sleep 30
           done
           echo "::error::Deployment did not finish within 60 minutes."
           exit 1
+
+      - name: Report independent batch errors
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ ! -f "$REPORT" ]]; then
+            echo "::error::No synchronization report was produced."
+            exit 1
+          fi
+          jq -r '.batches[] | "\(.slug): \(.status), \(.added) new readings"' "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.errors[] | "\(.slug): \(.reason)"' "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          if ! jq -e '.errors | length == 0' "$REPORT" >/dev/null; then
+            echo "::error::One or more Tilt batches failed validation or download; unaffected feeds were processed."
+            exit 1
+          fi

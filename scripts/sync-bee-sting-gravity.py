@@ -25,13 +25,13 @@ OG = 1.103
 REQUIRED_HEADERS = {"Timestamp", "SG", "Temp", "Color", "Beer"}
 
 
-def utc_stamp(raw):
+def utc_stamp(raw, zone=SOURCE_ZONE):
     """Reject ambiguous/nonexistent DST wall times instead of guessing."""
     local = dt.datetime.strptime(raw.strip(), "%m/%d/%Y %H:%M:%S")
     candidates = set()
     for fold in (0, 1):
-        candidate = local.replace(tzinfo=SOURCE_ZONE, fold=fold).astimezone(UTC)
-        if candidate.astimezone(SOURCE_ZONE).replace(tzinfo=None) == local:
+        candidate = local.replace(tzinfo=zone, fold=fold).astimezone(UTC)
+        if candidate.astimezone(zone).replace(tzinfo=None) == local:
             candidates.add(candidate)
     if len(candidates) != 1:
         raise ValueError("Ambiguous or nonexistent sheet timestamp; review timezone")
@@ -60,7 +60,10 @@ def verify_recipe(path):
         raise ValueError("Batch bottled or recipe status changed; preserve archive")
 
 
-def parse_sheet(path):
+def parse_sheet(path, *, color="BLUE", beer="The Bee Sting", og=OG,
+                zone=SOURCE_ZONE, start=dt.datetime(2026, 11, 28, tzinfo=UTC),
+                strict=True):
+    expected = (color.strip().upper(), beer.strip().casefold())
     candidate = {}
     rejected = 0
     with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -74,7 +77,15 @@ def parse_sheet(path):
                 continue
             mapping = ((row.get("Color") or "").strip().upper(),
                        (row.get("Beer") or "").strip().casefold())
-            if mapping != ("BLUE", "the bee sting"):
+            if not strict:
+                # Other colors can share the same sheet. Earlier sessions of the
+                # same Tilt, including a reused beer name, are outside this batch.
+                if mapping[0] != expected[0]:
+                    continue
+                stamp = utc_stamp(stamp_text, zone)
+                if stamp < start:
+                    continue
+            if mapping != expected:
                 raise ValueError("Tilt sheet contains a different or missing batch mapping")
             try:
                 sg = float(row.get("SG") or "")
@@ -86,12 +97,12 @@ def parse_sheet(path):
                 rejected += 1
                 continue
             # Gross sensor errors, including the isolated 1.314 reading.
-            if not 0.95 <= sg <= OG + 0.015 or not 32 <= temp <= 110:
+            if not 0.95 <= sg <= min(1.25, og + 0.015) or not 32 <= temp <= 110:
                 rejected += 1
                 continue
             # Invalid timestamp format is a schema/clock error, not data to guess.
-            stamp = utc_stamp(stamp_text)
-            if stamp < dt.datetime(2026, 11, 28, tzinfo=UTC):
+            stamp = utc_stamp(stamp_text, zone)
+            if stamp < start:
                 raise ValueError("Sheet reading predates this batch")
             if stamp in candidate and candidate[stamp] != (sg, temp):
                 raise ValueError("Conflicting readings at the same sheet timestamp")
@@ -111,8 +122,8 @@ def parse_sheet(path):
     return candidate, rejected
 
 
-def merge(feed, candidate, now):
-    if feed.get("og") != OG or not isinstance(feed.get("points"), list):
+def merge(feed, candidate, now, *, og=OG, allow_bootstrap=False):
+    if feed.get("og") != og or not isinstance(feed.get("points"), list):
         raise ValueError("Target feed metadata changed or points missing")
     if not feed.get("fg_target") or not feed.get("ferm_band"):
         raise ValueError("Target feed metadata missing")
@@ -125,8 +136,10 @@ def merge(feed, candidate, now):
                    for k in ("sg", "temp")):
             raise ValueError("Invalid historical point")
         old[stamp] = point
-    if not old:
+    if not old and not allow_bootstrap:
         raise ValueError("Empty archive; cannot verify timezone")
+    if not old and len(candidate) < 2:
+        raise ValueError("New batch needs at least two credible readings before initialization")
     overlap = old.keys() & candidate.keys()
     for t in overlap:
         if (old[t]["sg"], old[t]["temp"]) != candidate[t]:
@@ -134,7 +147,7 @@ def merge(feed, candidate, now):
     start, end = min(candidate), max(candidate)
     comparable = sum(start <= t <= end for t in old)
     # Require broad historical agreement, not a coincidental timestamp match.
-    if len(overlap) < min(10, len(old)) or len(overlap) < 0.90 * comparable:
+    if old and (len(overlap) < min(10, len(old)) or len(overlap) < 0.90 * comparable):
         raise ValueError("Insufficient historical agreement; check sheet timezone/identity")
     if end > now + dt.timedelta(minutes=15):
         raise ValueError("Sheet latest timestamp is in the future; review clock")
