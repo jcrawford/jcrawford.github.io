@@ -1,0 +1,125 @@
+name: Sync Bee Sting Tilt readings
+
+on:
+  schedule:
+    # Every eight hours, off the top of the hour (UTC).
+    - cron: '25 */8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bee-sting-tilt-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      FEED: static/images/content/brewing/the-bee-sting/gravity.json
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+          sparse-checkout-cone: false
+          sparse-checkout: |
+            /scripts/sync-bee-sting-gravity.py
+            /tests/test_bee_sting_sync.py
+            /content/brewing/the-bee-sting.md
+            /static/images/content/brewing/the-bee-sting/gravity.json
+
+      - name: Validate merge code
+        run: python3 -m unittest discover -s tests -p test_bee_sting_sync.py
+
+      - name: Read sheet and commit validated changes
+        env:
+          SHEET_ID: ${{ secrets.BEE_STING_SHEET_ID }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$SHEET_ID" =~ ^[A-Za-z0-9_-]{20,100}$ ]]; then
+            echo "::error::Configure the BEE_STING_SHEET_ID repository secret."
+            exit 1
+          fi
+          csv_file="$(mktemp "$RUNNER_TEMP/bee-sting.XXXXXXXX.csv")"
+          trap 'rm -f "$csv_file"' EXIT
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            --output "$csv_file" \
+            "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=csv&gid=0"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            # Re-read the current master feed and recipe after any push race.
+            git fetch --depth=1 origin master
+            git reset --hard FETCH_HEAD
+            python3 scripts/sync-bee-sting-gravity.py --csv "$csv_file"
+            if git diff --quiet -- "$FEED"; then
+              echo "No new validated readings; no commit needed."
+              exit 0
+            fi
+            git add -- "$FEED"
+            git commit -m "chore: sync Bee Sting Tilt readings"
+            commit="$(git rev-parse HEAD)"
+            blob="$(git rev-parse "HEAD:$FEED")"
+            if git push origin HEAD:master; then
+              remote_blob="$(gh api "repos/$GITHUB_REPOSITORY/contents/$FEED?ref=$commit" --jq '.sha')"
+              test "$remote_blob" = "$blob"
+              echo "Verified committed feed at $commit (blob $blob)."
+              exit 0
+            fi
+            echo "::warning::Push failed on attempt $attempt; re-reading master."
+            sleep 5
+          done
+          echo "::error::Unable to push safely after three attempts."
+          exit 1
+
+      - name: Ensure current feed is deployed
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          deploy="$api/actions/workflows/daily-deploy.yml"
+          # The last feed-changing commit is durable even if a prior dispatch
+          # failed after the push. A later run can retry deployment without
+          # manufacturing another data commit.
+          feed_commit="$(gh api "$api/commits?sha=master&path=$FEED&per_page=1" --jq '.[0].sha')"
+          test -n "$feed_commit"
+          covers_feed() {
+            local comparison
+            comparison="$(gh api "$api/compare/$feed_commit...$1" --jq '.status')"
+            [[ "$comparison" == identical || "$comparison" == ahead ]]
+          }
+          successful="$(gh api "$deploy/runs?branch=master&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')"
+          if [[ -n "$successful" ]] && covers_feed "$successful"; then
+            echo "The latest feed commit is already covered by a successful site deployment."
+            exit 0
+          fi
+          # A bot-token push does not trigger another push workflow. Explicit
+          # dispatch avoids a new token or changes to the existing deploy file.
+          dispatched="$(gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
+            "$deploy/dispatches" -f ref=master)"
+          run_id="$(jq -er '.workflow_run_id' <<< "$dispatched")"
+          echo "Waiting for Daily deploy run $run_id."
+          # Use the exact returned run ID rather than guessing which concurrent
+          # deployment belongs to this dispatch.
+          for attempt in $(seq 1 120); do
+            run="$(gh api "$api/actions/runs/$run_id")"
+            status="$(jq -r '.status' <<< "$run")"
+            if [[ "$status" == completed ]]; then
+              conclusion="$(jq -r '.conclusion' <<< "$run")"
+              head="$(jq -r '.head_sha' <<< "$run")"
+              if [[ "$conclusion" == success ]] && covers_feed "$head"; then
+                echo "Deployment succeeded: $(jq -r '.html_url' <<< "$run")"
+                exit 0
+              fi
+              echo "::error::Site deployment failed or did not cover the verified feed commit: $conclusion."
+              exit 1
+            fi
+            sleep 30
+          done
+          echo "::error::Deployment did not finish within 60 minutes."
+          exit 1
