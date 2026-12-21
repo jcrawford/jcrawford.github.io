@@ -5,6 +5,15 @@ on:
     # Every eight hours, off the top of the hour (UTC).
     - cron: '25 */8 * * *'
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/bee-sting-sync.yml'
+      - 'scripts/sync-bee-sting-gravity.py'
+      - 'scripts/sync-tilt-gravity.py'
+      - 'scripts/tilt-sync-config.json'
+      - 'tests/test_bee_sting_sync.py'
+      - 'tests/test_tilt_sync.py'
 
 permissions:
   contents: write
@@ -21,7 +30,6 @@ jobs:
     timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
-      REPORT: ${{ runner.temp }}/tilt-sync-report.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +54,7 @@ jobs:
           TILT_SHEET_IDS_JSON: ${{ secrets.TILT_SHEET_IDS_JSON }}
         run: |
           set -euo pipefail
+          REPORT="$RUNNER_TEMP/tilt-sync-report.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
@@ -89,6 +98,7 @@ jobs:
       - name: Ensure all current feeds are deployed
         run: |
           set -euo pipefail
+          REPORT="$RUNNER_TEMP/tilt-sync-report.json"
           api="repos/$GITHUB_REPOSITORY"
           deploy="$api/actions/workflows/daily-deploy.yml"
           jq -e '.feeds | type == "array"' "$REPORT" >/dev/null
@@ -146,6 +156,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
+          REPORT="$RUNNER_TEMP/tilt-sync-report.json"
           if [[ ! -f "$REPORT" ]]; then
             echo "::error::No synchronization report was produced."
             exit 1

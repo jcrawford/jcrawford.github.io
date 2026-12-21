@@ -1,7 +1,8 @@
 # Tilt fermentation synchronization
 
 One GitHub Actions workflow, **Sync Tilt fermentation readings**, runs every
-eight hours (00:25, 08:25 and 16:25 UTC) and can be started manually. Its filename
+eight hours (00:25, 08:25 and 16:25 UTC), on registration or sync-code changes,
+and can be started manually. Its filename
 and workflow ID are unchanged from the Bee Sting workflow.
 
 The Tilt app or Tilt Pi must keep recording temperature and gravity into Google
