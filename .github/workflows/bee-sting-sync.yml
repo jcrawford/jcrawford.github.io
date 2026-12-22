@@ -134,9 +134,35 @@ jobs:
             "$deploy/dispatches" -f ref=master)"
           run_id="$(jq -er '.workflow_run_id' <<< "$dispatched")"
           echo "Waiting for Daily deploy run $run_id."
+          # A newly dispatched run can be temporarily invisible to the API.
+          # Retry only the read, never the dispatch, and keep genuine failures fatal.
+          poll_error="$RUNNER_TEMP/tilt-deploy-poll-error.log"
+          retry_delay=2
+          consecutive_failures=0
           for attempt in $(seq 1 120); do
-            run="$(gh api "$api/actions/runs/$run_id")"
-            status="$(jq -r '.status' <<< "$run")"
+            if run="$(gh api "$api/actions/runs/$run_id" 2>"$poll_error")"; then
+              retry_delay=2
+              consecutive_failures=0
+            else
+              error="$(cat "$poll_error")"
+              if [[ ! "$error" =~ HTTP\ (404|408|429|5[0-9][0-9]) ]]; then
+                echo "::error::Unable to read deployment run $run_id."
+                cat "$poll_error" >&2
+                exit 1
+              fi
+              consecutive_failures=$((consecutive_failures + 1))
+              if (( consecutive_failures >= 8 )); then
+                echo "::error::Deployment run $run_id could not be read after eight consecutive attempts."
+                cat "$poll_error" >&2
+                exit 1
+              fi
+              echo "::warning::Deployment run $run_id temporarily unavailable; retrying in ${retry_delay}s."
+              sleep "$retry_delay"
+              retry_delay=$((retry_delay * 2))
+              if (( retry_delay > 30 )); then retry_delay=30; fi
+              continue
+            fi
+            status="$(jq -er '.status | select(type == "string" and length > 0)' <<< "$run")"
             if [[ "$status" == completed ]]; then
               conclusion="$(jq -r '.conclusion' <<< "$run")"
               head="$(jq -r '.head_sha' <<< "$run")"
