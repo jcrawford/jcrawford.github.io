@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:20:07.830Z",
+  "generatedAt": "2026-12-23T15:55:28.912Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -92,9 +92,9 @@
     },
     {
       "id": "/reviews/fried-chicken-ice-cream-review",
-      "views": 56,
+      "views": 57,
       "comments": 0,
-      "score": 56,
+      "score": 57,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -234,7 +234,7 @@
       }
     },
     {
-      "id": "/brewing/dandelion-mead",
+      "id": "/reviews/tilt-hydrometer-review",
       "views": 23,
       "comments": 0,
       "score": 23,
@@ -245,10 +245,10 @@
       }
     },
     {
-      "id": "/reviews/tilt-hydrometer-review",
-      "views": 22,
+      "id": "/brewing/dandelion-mead",
+      "views": 23,
       "comments": 0,
-      "score": 22,
+      "score": 23,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
