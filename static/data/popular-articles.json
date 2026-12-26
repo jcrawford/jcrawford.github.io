@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T02:50:09.454Z",
+  "generatedAt": "2026-12-26T06:20:13.740Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -125,9 +125,9 @@
     },
     {
       "id": "/reviews/huupe-mini-review",
-      "views": 46,
+      "views": 47,
       "comments": 0,
-      "score": 46,
+      "score": 47,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
