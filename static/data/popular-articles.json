@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T20:50:43.618Z",
+  "generatedAt": "2026-12-28T02:44:57.180Z",
   "windowDays": "lifetime",
   "entries": [
     {
@@ -15,9 +15,9 @@
     },
     {
       "id": "/brewing/the-bee-sting",
-      "views": 216,
+      "views": 223,
       "comments": 0,
-      "score": 216,
+      "score": 223,
       "shares": {
         "facebook": 0,
         "linkedin": 0,
@@ -47,6 +47,17 @@
       }
     },
     {
+      "id": "/reviews/capital-one-360-checking",
+      "views": 93,
+      "comments": 0,
+      "score": 93,
+      "shares": {
+        "facebook": 0,
+        "linkedin": 0,
+        "copy": 0
+      }
+    },
+    {
       "id": "/brewing/strawberry-wine",
       "views": 93,
       "comments": 0,
@@ -55,17 +66,6 @@
         "facebook": 8,
         "linkedin": 1,
         "copy": 1
-      }
-    },
-    {
-      "id": "/reviews/capital-one-360-checking",
-      "views": 92,
-      "comments": 0,
-      "score": 92,
-      "shares": {
-        "facebook": 0,
-        "linkedin": 0,
-        "copy": 0
       }
     },
     {
